@@ -635,3 +635,45 @@ now form a **Humanities** cluster on the landing page, before the Standalone gro
 DSA only). The checker reports 20 pages and 49 reciprocal pairs; the `--online` sweep has 0 FAIL,
 and the new page's only non-OK results are nine expected bot-wall SKIPs; a browser pass at 1280px
 and 375px was clean.
+
+---
+
+## 2026-12-07 — Add a World Models topic
+
+> Plan to add a topic on world models.
+
+Planned first. The plan settled four choices up front: a broad scope (model-based RL,
+interactive generative world simulators, JEPA, and the debate over whether LLMs and video models
+learn a world model at all), six reciprocal cross-links (RL, Generative AI, Deep Learning, LLMs,
+Computer Vision, AI), a card between Generative AI and Reinforcement Learning, and committing on
+the session's assigned branch. The user approved the plan as written.
+
+The new page explains a world model as a learned internal simulator: it predicts what happens
+next given the current situation and an action, so an agent can plan and practise in imagination.
+It traces the idea from Craik's "small-scale model" (1943), Tolman's cognitive maps and Sutton's
+Dyna to Ha & Schmidhuber's 2018 paper. It then covers the three lines of work the term names
+today, and why the field is hard: compounding errors, model exploitation, physics that only looks
+right, and no agreed definition. It lists 54 external resources along a learning path:
+
+- **Books:** Bennett and Plaat.
+- **Papers:** 21, from Tolman and Dyna through Dreamer, MuZero, DreamerV3, DayDreamer, TD-MPC2
+  and Dreamer 4; Genie, GameNGen, UniSim, GAIA-1 and Cosmos; LeCun's 2022 position paper,
+  V-JEPA 2 and LeWorldModel; Othello-GPT, Vafa et al.'s taxi-map test and Richens et al.'s
+  proof; and Kang et al. on physical laws.
+- **Articles:** Quanta, Melanie Mitchell, Fei-Fei Li, Genie 3, Waymo, OpenAI's Sora report
+  (noting the app's March 2026 shutdown), BAIR, Schmidhuber, and two Othello-GPT posts.
+- **Videos:** Fei-Fei Li, Yannic Kilcher, LeCun at ETH Zurich, Hafner, and the TWIML podcast on
+  Genie 3.
+- **Courses:** the ICML 2020 model-based RL tutorial, NYU's deep learning course, the NeurIPS 2023
+  tutorial, and Penn's Fall 2026 CIS 6280.
+- **Tools:** DIAMOND, DreamerV3, the Othello-GPT notebook, Genie 4 and Marble.
+- **Further reading:** surveys, a critique, Battaglia et al., Lake et al., and LeCun & Fung's
+  2026 *AI Magazine* paper.
+
+Every link was checked first. The bot-walled ones (OpenReview, Wiley, PNAS) were confirmed
+through search-index hits, Crossref, OpenAlex and Europe PMC.
+
+The page is cross-linked both ways with six AI-cluster pages. Its card sits between Generative
+AI and Reinforcement Learning, the two pages it bridges. The checker reports 21 pages and 55
+reciprocal pairs. In the `--online` sweep the new page has no FAIL, and each of its four non-OK
+results is explained. A browser pass at 1280px and 375px was clean.

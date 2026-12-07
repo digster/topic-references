@@ -78,6 +78,14 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   OpenAlex "bronze" (free-to-read) label can't be confirmed from here. For the classic
   *Machine Learning* papers, the authors' own copies verify cleanly (Sutton's and Dayan's pages);
   a garbled text layer can be checked by rendering page 1 with `uv run --with pymupdf`.
+- **Venues come from the arXiv "Comments" field, or not at all.** "ICLR 2023 oral", "To appear in
+  ICML 2025" and "NeurIPS 2024 (Spotlight)" are stated there by the authors. Where the field is
+  silent (Vafa et al. 2024), leave the venue out of the source line rather than recalling one.
+  An award is worth naming only when the conference itself says so (ICML's session page tags
+  Genie "Best Paper"; ICLR's awards post lists UniSim).
+- **OpenAlex `referenced_works` checks a citation claim behind a bot wall.** Wiley blocks every
+  client here, but `api.openalex.org/works/doi:<doi>?select=referenced_works` listed the works
+  LeCun & Fung's 2026 *AI Magazine* paper cites, which confirmed it cites LeWorldModel.
 - **OpenAlex finds the legitimate free copy.** `https://api.openalex.org/works/doi:<doi>` reports
   whether a paper is open access and where (e.g. a university repository), with no key or email.
   Check it before calling a paper paywalled or hunting for a copy by hand. (`api.github.com`
@@ -94,6 +102,20 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   (incomplete chain) and `vision.stanford.edu` (certificate for another host) fail verification from
   scripts. Link an equivalent that verifies — the course's YouTube playlist, another university's
   copy of the same PDF — rather than adding a known `ERROR`.
+- **OpenReview now challenges every script.** Both `openreview.net/forum?id=…` and the
+  `api2.openreview.net` notes API answer with "Verifying your browser" (a 403
+  `ChallengeRequiredError` from the API). Confirm a forum ID through a search-index hit for the
+  exact URL, as with LeCun's *A Path Towards Autonomous Machine Intelligence* (`BZ5a1r-kVsf`).
+- **Intermittent 503s are not dead links.** `incompleteideas.net` (Sutton's papers and book)
+  alternated 503 and 200 for the same PDF within a minute. Retry with a pause; a 200 that returns
+  the same byte count as the copy you read confirms it is the same file.
+- **Files inside a GitHub repo are a `SKIP`.** `git ls-remote` covers repository URLs, but a
+  `github.com/<o>/<r>/blob/…` file link gets a 403 page load. Verify the file through
+  `raw.githubusercontent.com` (same path, without `blob/`). Its Colab link passes with the generic
+  title "Google Colab", which is no better.
+- **Google Sites pages are titled "Home"**, so the checker `WARN`s on them (the ICML 2020
+  model-based RL tutorial). Confirm them by the body text: the title, presenters and venue are
+  in the page.
 - **Headless Chromium here doesn't trust the session proxy's CA.** Don't work around it by
   ignoring certificate errors. Use curl, `urllib` (which honours `SSL_CERT_FILE`) or `WebFetch`
   instead. Localhost needs no proxy (`--no-proxy-server`) for browser checks of the site itself.
@@ -145,4 +167,10 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   `grpo` when checking that a new card's tags work.
 - **Fast-moving fields need a date check on every refresh**: Ethereum upgrades (Pectra, Fusaka),
   regulation (MiCA, the GENIUS Act), rebrands (MakerDAO → Sky, LM Arena → Arena AI) and retired
-  courses (Coursera's MLOps specialization) all changed after the pages were written.
+  courses (Coursera's MLOps specialization) all changed after the pages were written. Products
+  shut down too: OpenAI discontinued the Sora app and API on 24 March 2026, while its 2024
+  "world simulators" report stays online.
+- **Old books may have no publisher page.** Craik's *The Nature of Explanation* (Cambridge, 1943)
+  survives only as reprint listings and a 1943 review on cambridge.org. When a foundational book
+  has no page that verifies, name it in the prose — the World Models description and the Dyna
+  note both credit Craik — rather than linking a bookseller.
