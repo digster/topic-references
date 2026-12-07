@@ -16,6 +16,15 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   for scripted clients. The status is 200 and a menu item can even contain your keyword. If the
   final URL is the site root, you have not verified anything.
 - **Soft-404s.** Several unrelated paths returning byte-identical pages means an error page.
+  JHU's DSpace repository (`jscholarship.library.jhu.edu`) is the extreme case: a real handle, a
+  made-up one and `1774.2/1` all return the same 2,221-byte 200 page titled "DSpace". Cloudflare
+  blocks its REST API, its OAI-PMH feed and headless Chromium, and the global Handle System
+  doesn't know its prefix, so only a real browser can confirm an item there.
+- **Publishers can route by ISBN and soft-404 unknown ones.** Columbia University Press's
+  `/book/<slug>/<isbn>/` redirects a wrong slug to the right one, and an unknown ISBN returns a 200
+  with an empty title ("| Columbia University Press"), which the title check catches. Its rebuilt
+  site also returned two transient 404s for a live book page on 2026-12-07, so retry a publisher
+  404 before replacing the link.
 - **Lapsed domains redirect somewhere unrelated.** The companion site of a standard textbook
   (`evolutionarycomputation.org`) now lands on a restaurant; `ti.arc.nasa.gov` paper links
   soft-redirect to NASA's home page; `picbreeder.org` now opens a different project. The
@@ -90,6 +99,11 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   whether a paper is open access and where (e.g. a university repository), with no key or email.
   Check it before calling a paper paywalled or hunting for a copy by hand. (`api.github.com`
   403s here; use `git ls-remote` and `raw.githubusercontent.com` instead.)
+- **A host can refuse this environment and still be alive.** Every connection to
+  `www.image-net.org`, root included, was reset from here in December 2026, but the name still
+  resolved and the Wayback Machine had captured the ImageNet PDF with a 200 in October
+  (`https://archive.org/wayback/available?url=<url>`). Treat that as an environment block and
+  list it for a browser check.
 - **Dead domain or bad connection?** Resolve the host (`socket.getaddrinfo`, or DNS-over-HTTPS
   via `https://dns.google/resolve?name=<host>&type=A`). NXDOMAIN (`Status: 3`) means dead, as
   with `docs.circom.io`. A reset or timeout means retry, and several transient resets
@@ -167,9 +181,13 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   `grpo` when checking that a new card's tags work.
 - **Fast-moving fields need a date check on every refresh**: Ethereum upgrades (Pectra, Fusaka),
   regulation (MiCA, the GENIUS Act), rebrands (MakerDAO → Sky, LM Arena → Arena AI) and retired
-  courses (Coursera's MLOps specialization) all changed after the pages were written. Products
-  shut down too: OpenAI discontinued the Sora app and API on 24 March 2026, while its 2024
-  "world simulators" report stays online.
+  courses (Coursera's MLOps specialization) all changed after the pages were written. Whole
+  domains move with a rebrand: a16z crypto became a16z Frontier (`a16zfrontier.com`, October
+  2026) and L2BEAT became ETHBEAT (`ethbeat.org`, November 2026). Confirm a cross-site redirect
+  on the destination itself (ETHBEAT's own title says "formerly L2BEAT"; the a16z articles kept
+  their slugs, titles, authors and dates) and in news coverage, then update the URL and name
+  both brands in the source line. Products shut down too: OpenAI discontinued the Sora app and
+  API on 24 March 2026, while its 2024 "world simulators" report stays online.
 - **Old books may have no publisher page.** Craik's *The Nature of Explanation* (Cambridge, 1943)
   survives only as reprint listings and a 1943 review on cambridge.org. When a foundational book
   has no page that verifies, name it in the prose — the World Models description and the Dyna

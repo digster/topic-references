@@ -677,3 +677,33 @@ The page is cross-linked both ways with six AI-cluster pages. Its card sits betw
 AI and Reinforcement Learning, the two pages it bridges. The checker reports 21 pages and 55
 reciprocal pairs. In the `--online` sweep the new page has no FAIL, and each of its four non-OK
 results is explained. A browser pass at 1280px and 375px was clean.
+
+---
+
+## 2026-12-07 — Refresh the links flagged by the World Models sweep
+
+> work on the follow up task.
+
+The follow-up came from the World Models session's `--online` sweep. It flagged a 404 on the
+Structuralism page, eight cross-site redirects, a generic "DSpace" title, and a present-tense
+Sora mention on the Generative AI page. Each was checked before anything changed:
+
+- **Columbia University Press** (Saussure's *Course in General Linguistics*): the 404 was
+  transient. The same URL now returns the right edition (Baskin's translation, edited by Meisel
+  and Saussy, 336-page paperback), so the link was kept unchanged.
+- **a16z crypto → a16z Frontier** (rebranded October 2026): the four canon and SNARK articles kept
+  their slugs, titles, authors and dates. Their URLs and source lines were updated on the DAO, NFT
+  and ZK pages, and the note naming Kominers's role now says a16z Frontier (his profile confirms
+  it).
+- **L2BEAT → ETHBEAT** (rebranded November 2026; the site's own title says "formerly L2BEAT"):
+  the four Layer 2 page links now point to `ethbeat.org`, the names say both, a dated note
+  records the change, and the landing card's tags gained `ethbeat`.
+- **JHU's Derrida recordings:** couldn't be verified from here. Every handle, real or invented,
+  returns the same "DSpace" shell, and Cloudflare blocks every other route. The link is kept
+  (it was browser-verified in September) and listed for a browser check.
+- **Sora:** the Generative AI page's DiT note now says the Sora app and API were shut down in
+  March 2026.
+
+The transient errors from the sweep were rechecked. Scholarpedia, algorithmsbook.com, otexts.com
+and bishopbook.com load again; image-net.org refuses this environment but still resolves and is
+archived, so it is listed for a browser check.
