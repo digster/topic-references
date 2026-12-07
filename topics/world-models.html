@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Models — Topic References</title>
+  <meta name="description" content="World models — learned simulators an agent can plan and practise inside: Dyna, Ha &amp; Schmidhuber, Dreamer and MuZero, interactive video world models such as Genie and Cosmos, JEPA, and the debate over whether LLMs have one — plus curated books, papers, articles, videos, courses and tools." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="../index.html">📚 Topic References</a>
+      <span class="site-tagline">curated places to study further</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="../index.html">← All topics</a>
+
+    <div class="topic-header">
+      <h1>World Models</h1>
+      <p class="last-updated">Last updated: 2026-12-07</p>
+    </div>
+
+    <section class="description">
+      <p>
+        A <strong>world model</strong> is a learned internal simulator. Given what an agent sees now
+        and an action it might take, it predicts what happens next. With one, an agent can imagine
+        the consequences of its choices before making them: it can plan, learn from imagined
+        experience instead of slow, costly or dangerous real trials, and notice when the world
+        surprises it. The idea is older than computing. In 1943 the psychologist Kenneth Craik
+        proposed that the mind carries a "small-scale model" of external reality, and Edward Tolman's
+        rats behaved as if they had a <em>cognitive map</em> of their maze. In 1990 Richard Sutton's
+        <strong>Dyna</strong> and Jürgen Schmidhuber's recurrent networks put learned models inside
+        reinforcement-learning agents, and David Ha and Schmidhuber's 2018 paper
+        <em>World Models</em> gave the modern field its name.
+      </p>
+      <p>
+        Today the term covers three related lines of work. In <strong>model-based reinforcement
+        learning</strong>, an agent learns compact latent dynamics and trains its behaviour inside
+        them: Dreamer collected diamonds in Minecraft, and MuZero mastered Go, chess, shogi and
+        Atari without being told the rules. <strong>Generative world models</strong> are video
+        generators you can steer with actions. Genie, GameNGen and NVIDIA's Cosmos turn a prompt
+        into a world you can act in, and Google DeepMind's Genie 3 now underlies Waymo's driving
+        simulator. <strong>Joint-embedding predictive architectures</strong> (JEPA), championed by
+        Yann LeCun, predict in an abstract representation rather than in pixels, so the model can
+        ignore details it has no way of predicting. A live debate runs through all three: do large
+        language models and video generators already contain a world model, or only convincing
+        statistics?
+      </p>
+      <p>
+        The appeal is efficiency. Learning inside a model needs far less real experience, which
+        matters most where trial and error is slow, expensive or unsafe — robots, cars, science. The
+        difficulties are just as concrete: small prediction errors compound over long imagined
+        rollouts, an agent will exploit its model's mistakes, generated video can look right while
+        breaking physics, and there is still no agreed definition of what counts as a world model.
+        This page follows the idea from psychology and Dyna through Dreamer and MuZero, the
+        interactive simulators and JEPA, to the tests of whether today's models have world models at
+        all, and keeps the critiques in view.
+      </p>
+      <div class="prereq">
+        <strong>Good to know first:</strong> the reinforcement-learning basics — states, actions,
+        rewards, policies and value functions (the RL page covers them). What an autoencoder, a
+        recurrent network and a transformer are and how they are trained (the deep learning page).
+        For the simulator thread, the basics of diffusion models and video generation from the
+        generative AI page. Probability up to expectations, and Python for the tools.
+      </div>
+    </section>
+
+    <section class="resource-section">
+      <h2>📚 Books</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.harpercollins.com/products/a-brief-history-of-intelligence-max-s-bennett" target="_blank" rel="noopener">A Brief History of Intelligence: Evolution, AI, and the Five Breakthroughs That Made Our Brains</a>
+          <span class="res-source">— Max S. Bennett, Mariner Books (2023)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Paid. The biology behind the idea. The third of the five breakthroughs in brain evolution that the book traces is <em>simulating</em>, which arrived with the first mammals: an inner model used to imagine actions before taking them. Bennett compares each breakthrough with how AI systems are built today.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2201.02135" target="_blank" rel="noopener">Deep Reinforcement Learning</a>
+          <span class="res-source">— Aske Plaat, Springer (2022)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Free preprint, posted with the publisher's permission. Chapter 5, <em>Model-Based Reinforcement Learning</em>, is a textbook treatment of this page's first thread: learned dynamics models, agents that both learn and plan with them, and the latent models that make image inputs workable.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section">
+      <h2>📄 Papers &amp; Primary References</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://psychclassics.yorku.ca/Tolman/Maps/maps.htm" target="_blank" rel="noopener">Cognitive Maps in Rats and Men</a>
+          <span class="res-source">— Edward C. Tolman, <em>Psychological Review</em> (1948)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The behavioural root of the idea. Rats that explored a maze without reward used what they had learned as soon as food appeared, and picked new routes towards a goal — evidence of an inner map, not just learned responses. Free from York University's <em>Classics in the History of Psychology</em>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="http://incompleteideas.net/papers/sutton-90.pdf" target="_blank" rel="noopener">Integrated Architectures for Learning, Planning, and Reacting Based on Approximating Dynamic Programming (Dyna)</a>
+          <span class="res-source">— Richard S. Sutton, ICML (1990)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Dyna: learn a model of the world from real experience, then keep learning from the simulated experience it generates. Sutton presents it as "the old idea that planning is like trial-and-error learning from hypothetical experience", citing Craik — the loop every agent below still runs. Chapter 8 of Sutton &amp; Barto, on the RL page, is the textbook version.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://worldmodels.github.io/" target="_blank" rel="noopener">World Models</a>
+          <span class="res-source">— David Ha &amp; Jürgen Schmidhuber (2018)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The paper that named the field. A VAE compresses each frame, a recurrent network predicts the next one, and a tiny controller learns on top — even trained entirely inside the model's own "hallucinated dream", then transferred back to the real game. Read this interactive edition; the <a href="https://arxiv.org/abs/1803.10122" target="_blank" rel="noopener">arXiv version</a> and the <a href="https://github.com/hardmaru/WorldModelsExperiments" target="_blank" rel="noopener">experiment code</a> are the formal record.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1912.01603" target="_blank" rel="noopener">Dream to Control: Learning Behaviors by Latent Imagination (Dreamer)</a>
+          <span class="res-source">— Danijar Hafner, Timothy Lillicrap, Jimmy Ba &amp; Mohammad Norouzi, ICLR (2020)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The template for latent world models. Learn the dynamics in a compact latent space — the recurrent state-space model from <a href="https://arxiv.org/abs/1811.04551" target="_blank" rel="noopener">PlaNet</a> — then train an actor and a critic purely on imagined trajectories, back-propagating value gradients through the model. Google Research's <a href="https://research.google/blog/introducing-dreamer-scalable-reinforcement-learning-using-world-models/" target="_blank" rel="noopener">introduction</a> is the gentle version.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1911.08265" target="_blank" rel="noopener">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)</a>
+          <span class="res-source">— Julian Schrittwieser et al., <em>Nature</em> (2020)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The other branch: a model that predicts only what planning needs — reward, policy and value — rather than the next observation. Inside AlphaZero's tree search it matched AlphaZero at Go, chess and shogi without being given the rules, and set a new state of the art on 57 Atari games. DeepMind's <a href="https://deepmind.google/blog/muzero-mastering-go-chess-shogi-and-atari-without-rules/" target="_blank" rel="noopener">explainer</a> has the diagrams.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.nature.com/articles/s41586-025-08744-2" target="_blank" rel="noopener">Mastering diverse control tasks through world models (DreamerV3)</a>
+          <span class="res-source">— Danijar Hafner, Jurgis Pasukonis, Jimmy Ba &amp; Timothy Lillicrap, <em>Nature</em> (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">One configuration across more than 150 tasks — and the first algorithm to collect diamonds in Minecraft from scratch, without human data or curricula. This is the open-access <em>Nature</em> version of the preprint on the RL page; the <a href="https://danijar.com/dreamer3" target="_blank" rel="noopener">project page</a> has the videos.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2206.14176" target="_blank" rel="noopener">DayDreamer: World Models for Physical Robot Learning</a>
+          <span class="res-source">— Philipp Wu, Alejandro Escontrela, Danijar Hafner, Ken Goldberg &amp; Pieter Abbeel, CoRL (2022)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Dreamer on four real robots, with no simulator. A quadruped learned to roll off its back, stand up and walk from scratch, without resets, in one hour — strong evidence that a world model saves real-world trial and error. <a href="https://www.youtube.com/watch?v=xAXvfVTgqr0" target="_blank" rel="noopener">Watch it learn</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2310.16828" target="_blank" rel="noopener">TD-MPC2: Scalable, Robust World Models for Continuous Control</a>
+          <span class="res-source">— Nicklas Hansen, Hao Su &amp; Xiaolong Wang, ICLR (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The control-theory branch: a decoder-free latent model used for model-predictive control, optimising a short trajectory at every step. One set of hyperparameters across 104 continuous-control tasks, and a single 317M-parameter agent for 80 tasks across different bodies. <a href="https://github.com/nicklashansen/tdmpc2" target="_blank" rel="noopener">Code</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2509.24527" target="_blank" rel="noopener">Training Agents Inside of Scalable World Models (Dreamer 4)</a>
+          <span class="res-source">— Danijar Hafner, Wilson Yan &amp; Timothy Lillicrap (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Where the RL and video threads meet: a world model that takes most of its knowledge from unlabelled video, runs in real time on one GPU, and predicts Minecraft's object interactions well enough to train an agent entirely inside it. The first agent to obtain diamonds from offline data alone. <a href="https://danijar.com/dreamer4" target="_blank" rel="noopener">Project page</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2402.15391" target="_blank" rel="noopener">Genie: Generative Interactive Environments</a>
+          <span class="res-source">— Jake Bruce et al., Google DeepMind, ICML (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">An 11B-parameter "foundation world model" trained on unlabelled internet video. It infers a latent action space with no action labels at all, then turns a text prompt, a photo or a sketch into a world you can act in frame by frame. An ICML 2024 Best Paper; Genie 3, below, is its real-time successor.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2408.14837" target="_blank" rel="noopener">Diffusion Models Are Real-Time Game Engines (GameNGen)</a>
+          <span class="res-source">— Dani Valevski, Yaniv Leviathan, Moab Arar &amp; Shlomi Fruchter, ICLR (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">DOOM with no game engine. A diffusion model trained on an RL agent's play predicts each frame from past frames and actions at 20 frames per second on one TPU, and human raters were only slightly better than chance at telling short clips from the real game. <a href="https://gamengen.github.io/" target="_blank" rel="noopener">Project page</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2310.06114" target="_blank" rel="noopener">Learning Interactive Real-World Simulators (UniSim)</a>
+          <span class="res-source">— Sherry Yang et al., ICLR (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">From games to the real world. By combining datasets that each cover one aspect of experience — objects in images, actions in robot data, movement in navigation video — one video model simulates the outcome of both "open the drawer" and low-level controls. An ICLR 2024 Outstanding Paper.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2309.17080" target="_blank" rel="noopener">GAIA-1: A Generative World Model for Autonomous Driving</a>
+          <span class="res-source">— Anthony Hu et al., Wayve (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">World modelling as next-token prediction for driving: video, text and actions become tokens, and the model generates realistic scenes with fine-grained control over the car's behaviour and the scene itself — a way to produce the situations a test fleet rarely meets.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener">Cosmos World Foundation Model Platform for Physical AI</a>
+          <span class="res-source">— NVIDIA (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">"Physical AI needs to be trained digitally first." Pretrained world foundation models for robots and vehicles, with the video tokenizers and data-curation pipeline behind them, released as open weights under permissive licences. The <a href="https://www.nvidia.com/en-us/ai/cosmos/" target="_blank" rel="noopener">platform page</a> and <a href="https://github.com/nvidia-cosmos/cosmos-predict2.5" target="_blank" rel="noopener">GitHub</a> have the current models.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://openreview.net/forum?id=BZ5a1r-kVsf" target="_blank" rel="noopener">A Path Towards Autonomous Machine Intelligence</a>
+          <span class="res-source">— Yann LeCun, OpenReview (2022)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The manifesto for the representation-space school: an agent built around a world model that is trained by self-supervision to predict in an abstract embedding (the JEPA) rather than in pixels, and used to plan by searching for actions that minimise a cost. A long position paper, mostly prose.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</a>
+          <span class="res-source">— Mido Assran et al., Meta (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">JEPA at scale. Pretrained without actions on more than a million hours of internet video, then given an action-conditioned predictor trained on under 62 hours of robot video, it plans pick-and-place zero-shot on Franka arms in two labs where it collected no data. Builds on <a href="https://arxiv.org/abs/2301.08243" target="_blank" rel="noopener">I-JEPA</a> (2023); <a href="https://github.com/facebookresearch/vjepa2" target="_blank" rel="noopener">code and checkpoints</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels</a>
+          <span class="res-source">— Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun &amp; Randall Balestriero (2026)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The JEPA recipe made small and stable: two loss terms and a single tunable loss hyperparameter (the only end-to-end alternative needs six), about 15M parameters trained on one GPU in a few hours, and planning up to 48× faster than world models built on foundation models. Its latent space also flags physically implausible events. <a href="https://le-wm.github.io/" target="_blank" rel="noopener">Project page and code</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2210.13382" target="_blank" rel="noopener">Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task (Othello-GPT)</a>
+          <span class="res-source">— Kenneth Li et al., ICLR (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The experiment at the centre of the "do LLMs have world models?" debate. A GPT trained only on sequences of legal Othello moves turned out to hold an internal picture of the board, which probes can read and interventions can edit to change its moves. Two of the articles below tell the story.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2406.03689" target="_blank" rel="noopener">Evaluating the World Model Implicit in a Generative Model</a>
+          <span class="res-source">— Keyon Vafa, Justin Y. Chen, Ashesh Rambachan, Jon Kleinberg &amp; Sendhil Mullainathan (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The sceptical answer, with sharper tests. A transformer trained on New York taxi rides proposes a valid next turn nearly every time, yet the street map implied by its predictions has streets at impossible angles and flyovers above other streets. The follow-up <a href="https://arxiv.org/abs/2507.06952" target="_blank" rel="noopener">inductive-bias probe</a> (ICML 2025) finds the same for planetary orbits: good predictions, no Newtonian mechanics.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2506.01622" target="_blank" rel="noopener">General agents contain world models</a>
+          <span class="res-source">— Jonathan Richens, David Abel, Alexis Bellot &amp; Tom Everitt, ICML (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">A formal answer to whether model-free learning is enough. Any agent that generalises to multi-step, goal-directed tasks must have learned a predictive model of its environment, and that model can be extracted from its policy; the more capable the agent, the more accurate the model has to be.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2411.02385" target="_blank" rel="noopener">How Far is Video Generation from World Model: A Physical Law Perspective</a>
+          <span class="res-source">— Bingyi Kang et al., ICML (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Does a video model discover physics? On a 2D world of moving, colliding objects governed by simple laws, diffusion models generalise perfectly within their training distribution, improve with scale on new combinations, and fail outside it. <a href="https://arxiv.org/abs/2501.09038" target="_blank" rel="noopener">Physics-IQ</a> (Motamed et al., 2025) finds physical understanding in commercial video models severely limited, and unrelated to how realistic they look.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section">
+      <h2>✍️ Articles &amp; Blog Posts</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.quantamagazine.org/world-models-an-old-idea-in-ai-mount-a-comeback-20250902/" target="_blank" rel="noopener">'World Models,' an Old Idea in AI, Mount a Comeback</a>
+          <span class="res-source">— John Pavlus, <em>Quanta Magazine</em> (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The best first read. It runs from Craik's 1943 "small-scale model" of reality and SHRDLU's hand-built blocks world to Brooks's rejection of models and today's race between the big labs, and explains why nobody yet agrees how to build one.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://aiguide.substack.com/p/llms-and-world-models-part-1" target="_blank" rel="noopener">LLMs and World Models, Part 1</a>
+          <span class="res-source">— Melanie Mitchell (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">What people mean by a world model, and why neural networks so often learn surface heuristics instead — the clearest framing of the LLM question. <a href="https://aiguide.substack.com/p/llms-and-world-models-part-2" target="_blank" rel="noopener">Part 2</a> weighs the evidence, starting with Othello. By the author of <em>Artificial Intelligence: A Guide for Thinking Humans</em> on the AI page.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence" target="_blank" rel="noopener">From Words to Worlds: Spatial Intelligence is AI's Next Frontier</a>
+          <span class="res-source">— Fei-Fei Li (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The case for spatial world models from World Labs' co-founder, with a usable definition: a world model should be generative (consistent worlds), multimodal (many kinds of input and output) and interactive (next states from actions). Her TED talk, below, is the short version.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/" target="_blank" rel="noopener">Genie 3: A new frontier for world models</a>
+          <span class="res-source">— Jack Parker-Holder &amp; Shlomi Fruchter, Google DeepMind (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">A text prompt becomes a world you can move through in real time — 24 frames per second at 720p, consistent for a few minutes — with "promptable world events" that change it as you go. The limitations section is as useful as the demos. <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/" target="_blank" rel="noopener">Genie 4</a> (November 2026) adds native audio.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/" target="_blank" rel="noopener">The Waymo World Model: A New Frontier For Autonomous Driving Simulation</a>
+          <span class="res-source">— Waymo (2026)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">A world model in production. Waymo built its driving simulator on Genie 3 to generate everyday scenes and the rare, long-tail events its fleet almost never records — from extreme weather to an elephant in the road — across its sensor types.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://openai.com/index/video-generation-models-as-world-simulators/" target="_blank" rel="noopener">Video generation models as world simulators</a>
+          <span class="res-source">— OpenAI (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The Sora technical report and the boldest statement of the bet that scaling video generation produces a general simulator — with a frank list of failures, such as glass that doesn't shatter. OpenAI <a href="https://www.cbsnews.com/news/sora-ai-openai-discontinues/" target="_blank" rel="noopener">shut the Sora app and API</a> in March 2026, saying the team would focus on world simulation for robotics.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://bair.berkeley.edu/blog/2019/12/12/mbpo/" target="_blank" rel="noopener">Model-Based Reinforcement Learning: Theory and Practice</a>
+          <span class="res-source">— Michael Janner, BAIR Blog (2019)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Why learned models are hard to use: errors compound over long imagined rollouts, so MBPO branches short rollouts off real experience — and the theory of when that trade pays. The short read to pair with Dreamer.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://people.idsia.ch/~juergen/world-models-planning-curiosity-fki-1990.html" target="_blank" rel="noopener">1990: Planning &amp; Reinforcement Learning with Recurrent World Models and Artificial Curiosity</a>
+          <span class="res-source">— Jürgen Schmidhuber (2020, updated 2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The 1990 lineage told by one of its authors: a recurrent network as the world model, a controller that plans through it, and artificial curiosity that rewards the controller for finding what the model cannot yet predict. Partly a priority claim; read it as one.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://thegradient.pub/othello/" target="_blank" rel="noopener">Large Language Model: world models or surface statistics?</a>
+          <span class="res-source">— Kenneth Li, <em>The Gradient</em> (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The Othello-GPT experiment explained by its first author: the probes, the interventions that edit the model's internal board, and what that does and doesn't show about language models.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.neelnanda.io/mechanistic-interpretability/othello" target="_blank" rel="noopener">Actually, Othello-GPT Has A Linear Emergent World Representation</a>
+          <span class="res-source">— Neel Nanda (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The board turns out to be linearly readable once you encode it as "mine" and "theirs" rather than black and white — a lesson in how much a probe's framing matters. It became a <a href="https://arxiv.org/abs/2309.00941" target="_blank" rel="noopener">paper</a> with Andrew Lee and Martin Wattenberg.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section">
+      <h2>🎥 Videos &amp; Talks</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.ted.com/talks/fei_fei_li_with_spatial_intelligence_ai_will_understand_the_real_world" target="_blank" rel="noopener">With spatial intelligence, AI will understand the real world</a>
+          <span class="res-source">— Fei-Fei Li, TED2024</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Why seeing, reasoning about and acting in 3D is the next step after language, told by the scientist behind ImageNet — the non-technical case for spatial world models.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=dPsXxLyqpfs" target="_blank" rel="noopener">World Models</a>
+          <span class="res-source">— Yannic Kilcher</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">A walk through Ha &amp; Schmidhuber's paper at whiteboard pace — the VAE, the recurrent model, the controller and training in the dream — and a good companion to the interactive edition.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=72Xj8k5WQX4" target="_blank" rel="noopener">World Models: Enabling the next AI revolution</a>
+          <span class="res-source">— Yann LeCun, ETH Zurich (May 2026)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">LeCun's 2026 talk of the same name as his <em>AI Magazine</em> paper in Further Reading: the case for JEPA world models and planning over generative next-token prediction, given at ETH Zurich's <em>Frontiers of Embodied AI</em> event.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=OzVC6pT2TBI" target="_blank" rel="noopener">Google DeepMind: World Models and Scalable Objectives for AI Improvement</a>
+          <span class="res-source">— Danijar Hafner, BuzzRobot</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Dreamer's author on world models and the training objectives that let agents keep improving — a technical talk linked from his own site, alongside his robot-learning videos.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://twimlai.com/go/743" target="_blank" rel="noopener">Genie 3: A New Frontier for World Models</a>
+          <span class="res-source">— TWIML AI Podcast with Jack Parker-Holder &amp; Shlomi Fruchter (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">An hour with the two Genie 3 leads on how a real-time world model works: the visual memory that keeps a generated world consistent, and promptable world events that change it on request.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section">
+      <h2>🎓 Courses &amp; Tutorials</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://sites.google.com/view/mbrl-tutorial" target="_blank" rel="noopener">Tutorial on Model-Based Methods in Reinforcement Learning</a>
+          <span class="res-source">— Igor Mordatch &amp; Jessica Hamrick, ICML (2020)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The best single overview of model-based RL, in four recorded parts with slides: learning models, model-based control, control with the model in the loop, and what lies beyond the basic recipe — plus a long bibliography. For a lecture-course version, lectures 15 and 16 of Berkeley's CS 185/285 (on the RL page) cover model-based RL.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://atcold.github.io/NYU-DLSP21/" target="_blank" rel="noopener">Deep Learning (NYU, Spring 2021)</a>
+          <span class="res-source">— Yann LeCun &amp; Alfredo Canziani, NYU</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The course behind the JEPA view. Its energy-based-model themes and its control theme — planning and control, the truck backer-upper, prediction and planning under uncertainty — come with video, slides and notebooks. The deep learning page lists the course as a whole.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://sites.google.com/view/neurips2023law" target="_blank" rel="noopener">Language Models Meet World Models</a>
+          <span class="res-source">— Zhiting Hu &amp; Tianmin Shu, NeurIPS 2023 tutorial</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Where the two ideas meet: the world knowledge language models lack, how they can learn world models from embodied experience beyond text, and how to use those models to guide reasoning and planning.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.cis.upenn.edu/~cis6280/" target="_blank" rel="noopener">CIS 6280: World Models</a>
+          <span class="res-source">— Jiatao Gu, University of Pennsylvania (Fall 2026)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">A full graduate course on the topic: world models for perception, planning and decision making across RL, video and 3D, multimodal agents and robotics. Slides and readings are posted as the semester runs; the instructor's <a href="https://jiataogu.me/cis6280-world-models/" target="_blank" rel="noopener">mirror</a> has the same schedule.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section">
+      <h2>🔧 Tools &amp; Interactive</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/eloialonso/diamond" target="_blank" rel="noopener">DIAMOND</a>
+          <span class="res-source">— diffusion world-model code (Alonso et al., NeurIPS 2024)</span>
+          <p class="resource-note">Play inside a world model on your own machine: watch an RL agent act in its imagined Atari games, or take the controls of a world model of <em>Counter-Strike: Global Offensive</em>. The paper behind it shows that visual detail matters for agents trained in imagination.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/danijar/dreamerv3" target="_blank" rel="noopener">DreamerV3</a>
+          <span class="res-source">— reference implementation in JAX</span>
+          <p class="resource-note">The author's code for the <em>Nature</em> paper above, with many environments built in — the standard starting point for training an agent inside a learned world model.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/TransformerLensOrg/TransformerLens/blob/main/demos/Othello_GPT.ipynb" target="_blank" rel="noopener">Othello-GPT demo notebook</a>
+          <span class="res-source">— TransformerLens</span>
+          <p class="resource-note">Load the Othello model, read the board out of its activations and intervene on it — the experiments behind the world-model debate, runnable in Colab.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://deepmind.google/models/genie/" target="_blank" rel="noopener">Genie 4 (Project Genie)</a>
+          <span class="res-source">— Google DeepMind</span>
+          <p class="resource-note">Paid. Generate and explore worlds in Project Genie with an eligible Google AI Ultra subscription, or call Genie 4 through the Gemini API and Google AI Studio. The model page has worked prompts.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://marble.worldlabs.ai/" target="_blank" rel="noopener">Marble</a>
+          <span class="res-source">— World Labs</span>
+          <p class="resource-note">Spatial world models as a product: build a 3D world from text, images or a panorama and walk around it. A free plan comes with a small monthly allowance; paid plans start at $20 a month.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section">
+      <h2>🔗 Further Reading / Going Deeper</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2411.14499" target="_blank" rel="noopener">Understanding World or Predicting Future? A Comprehensive Survey of World Models</a>
+          <span class="res-source">— Jingtao Ding et al. (2024; extended version of the <em>ACM Computing Surveys</em> paper)</span>
+          <p class="resource-note">Sorts the field by purpose — models that build an internal understanding of the world versus models that predict its future to simulate and guide decisions — then surveys the applications.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2006.16712" target="_blank" rel="noopener">Model-based Reinforcement Learning: A Survey</a>
+          <span class="res-source">— Thomas M. Moerland, Joost Broekens, Aske Plaat &amp; Catholijn M. Jonker (2020)</span>
+          <p class="resource-note">The systematic map of the RL thread: how dynamics models are learned (stochasticity, uncertainty, partial observability) and every way planning and learning can be combined.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2510.16732" target="_blank" rel="noopener">A Comprehensive Survey on World Models for Embodied AI</a>
+          <span class="res-source">— Xinqing Li et al. (2025)</span>
+          <p class="resource-note">A three-axis taxonomy for robotics and driving world models — decision-coupled or general-purpose, how time is modelled, how space is represented — with the datasets, the metrics and the case for judging physical consistency over pixel fidelity.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2507.05169" target="_blank" rel="noopener">Critique of World Model</a>
+          <span class="res-source">— Eric Xing, Mingkai Deng &amp; Jinyu Hou (2025)</span>
+          <p class="resource-note">An essay on what a world model is for — "simulating all actionable possibilities of the real world for purposeful reasoning and acting" — that weighs the design choices (data, representation, architecture, objective, use) and proposes a hybrid architecture.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3831455/" target="_blank" rel="noopener">Simulation as an engine of physical scene understanding</a>
+          <span class="res-source">— Peter W. Battaglia, Jessica B. Hamrick &amp; Joshua B. Tenenbaum, <em>PNAS</em> (2013)</span>
+          <p class="resource-note">The cognitive-science version: people judge whether a stack will topple by running an approximate, probabilistic "intuitive physics engine" in their heads — one model that fits five different experiments. Free in PubMed Central.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1604.00289" target="_blank" rel="noopener">Building Machines That Learn and Think Like People</a>
+          <span class="res-source">— Brenden M. Lake, Tomer D. Ullman, Joshua B. Tenenbaum &amp; Samuel J. Gershman, <em>Behavioral and Brain Sciences</em> (2017)</span>
+          <p class="resource-note">The influential argument that human-like learning needs causal models of the world that support explanation, intuitive physics and psychology, and compositional structure — not pattern recognition alone. Free preprint of the target article.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://onlinelibrary.wiley.com/doi/10.1002/aaai.70110" target="_blank" rel="noopener">World models: Enabling the next AI revolution</a>
+          <span class="res-source">— Yann LeCun &amp; Pascale Fung, <em>AI Magazine</em> (2026)</span>
+          <p class="resource-note">LeCun's latest written statement of the JEPA programme, four years on from <em>A Path Towards Autonomous Machine Intelligence</em>, citing V-JEPA 2 and LeWorldModel as its examples. Open access.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The prerequisite for the first thread: MDPs, value functions and policy gradients, and the model-free methods — DQN, PPO — that world models try to beat on sample efficiency.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The machinery of the simulator thread: diffusion, latent video tokenizers and video generation — the models that Genie, GameNGen and Cosmos turn into worlds you can act in.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="deep-learning.html">Deep Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The building blocks: autoencoders and recurrent networks — the vision and memory parts of Ha &amp; Schmidhuber's model — and the training every model on this page relies on.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="large-language-models.html">Large Language Models</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The other side of the debate: what next-token prediction actually learns, and the interpretability work behind probes like Othello-GPT's.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="computer-vision.html">Computer Vision</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The perception half of JEPA and of spatial world models: self-supervised visual features (DINOv2), 3D reconstruction (VGGT), and the ImageNet story that Fei-Fei Li's essay above continues.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The parent field: model-based agents, search and planning — and Brooks's <em>Intelligence Without Representation</em>, the classic case for doing without a world model at all.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="../index.html">← Back to all topics</a>
+    </div>
+  </footer>
+</body>
+</html>
