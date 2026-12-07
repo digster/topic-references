@@ -16,6 +16,15 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   for scripted clients. The status is 200 and a menu item can even contain your keyword. If the
   final URL is the site root, you have not verified anything.
 - **Soft-404s.** Several unrelated paths returning byte-identical pages means an error page.
+  JHU's DSpace repository (`jscholarship.library.jhu.edu`) is the extreme case: a real handle, a
+  made-up one and `1774.2/1` all return the same 2,221-byte 200 page titled "DSpace". Cloudflare
+  blocks its REST API, its OAI-PMH feed and headless Chromium, and the global Handle System
+  doesn't know its prefix, so only a real browser can confirm an item there.
+- **Publishers can route by ISBN and soft-404 unknown ones.** Columbia University Press's
+  `/book/<slug>/<isbn>/` redirects a wrong slug to the right one, and an unknown ISBN returns a 200
+  with an empty title ("| Columbia University Press"), which the title check catches. Its rebuilt
+  site also returned two transient 404s for a live book page on 2026-12-07, so retry a publisher
+  404 before replacing the link.
 - **Lapsed domains redirect somewhere unrelated.** The companion site of a standard textbook
   (`evolutionarycomputation.org`) now lands on a restaurant; `ti.arc.nasa.gov` paper links
   soft-redirect to NASA's home page; `picbreeder.org` now opens a different project. The
@@ -78,10 +87,23 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   OpenAlex "bronze" (free-to-read) label can't be confirmed from here. For the classic
   *Machine Learning* papers, the authors' own copies verify cleanly (Sutton's and Dayan's pages);
   a garbled text layer can be checked by rendering page 1 with `uv run --with pymupdf`.
+- **Venues come from the arXiv "Comments" field, or not at all.** "ICLR 2023 oral", "To appear in
+  ICML 2025" and "NeurIPS 2024 (Spotlight)" are stated there by the authors. Where the field is
+  silent (Vafa et al. 2024), leave the venue out of the source line rather than recalling one.
+  An award is worth naming only when the conference itself says so (ICML's session page tags
+  Genie "Best Paper"; ICLR's awards post lists UniSim).
+- **OpenAlex `referenced_works` checks a citation claim behind a bot wall.** Wiley blocks every
+  client here, but `api.openalex.org/works/doi:<doi>?select=referenced_works` listed the works
+  LeCun & Fung's 2026 *AI Magazine* paper cites, which confirmed it cites LeWorldModel.
 - **OpenAlex finds the legitimate free copy.** `https://api.openalex.org/works/doi:<doi>` reports
   whether a paper is open access and where (e.g. a university repository), with no key or email.
   Check it before calling a paper paywalled or hunting for a copy by hand. (`api.github.com`
   403s here; use `git ls-remote` and `raw.githubusercontent.com` instead.)
+- **A host can refuse this environment and still be alive.** Every connection to
+  `www.image-net.org`, root included, was reset from here in December 2026, but the name still
+  resolved and the Wayback Machine had captured the ImageNet PDF with a 200 in October
+  (`https://archive.org/wayback/available?url=<url>`). Treat that as an environment block and
+  list it for a browser check.
 - **Dead domain or bad connection?** Resolve the host (`socket.getaddrinfo`, or DNS-over-HTTPS
   via `https://dns.google/resolve?name=<host>&type=A`). NXDOMAIN (`Status: 3`) means dead, as
   with `docs.circom.io`. A reset or timeout means retry, and several transient resets
@@ -94,6 +116,20 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   (incomplete chain) and `vision.stanford.edu` (certificate for another host) fail verification from
   scripts. Link an equivalent that verifies — the course's YouTube playlist, another university's
   copy of the same PDF — rather than adding a known `ERROR`.
+- **OpenReview now challenges every script.** Both `openreview.net/forum?id=…` and the
+  `api2.openreview.net` notes API answer with "Verifying your browser" (a 403
+  `ChallengeRequiredError` from the API). Confirm a forum ID through a search-index hit for the
+  exact URL, as with LeCun's *A Path Towards Autonomous Machine Intelligence* (`BZ5a1r-kVsf`).
+- **Intermittent 503s are not dead links.** `incompleteideas.net` (Sutton's papers and book)
+  alternated 503 and 200 for the same PDF within a minute. Retry with a pause; a 200 that returns
+  the same byte count as the copy you read confirms it is the same file.
+- **Files inside a GitHub repo are a `SKIP`.** `git ls-remote` covers repository URLs, but a
+  `github.com/<o>/<r>/blob/…` file link gets a 403 page load. Verify the file through
+  `raw.githubusercontent.com` (same path, without `blob/`). Its Colab link passes with the generic
+  title "Google Colab", which is no better.
+- **Google Sites pages are titled "Home"**, so the checker `WARN`s on them (the ICML 2020
+  model-based RL tutorial). Confirm them by the body text: the title, presenters and venue are
+  in the page.
 - **Headless Chromium here doesn't trust the session proxy's CA.** Don't work around it by
   ignoring certificate errors. Use curl, `urllib` (which honours `SSL_CERT_FILE`) or `WebFetch`
   instead. Localhost needs no proxy (`--no-proxy-server`) for browser checks of the site itself.
@@ -145,4 +181,14 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   `grpo` when checking that a new card's tags work.
 - **Fast-moving fields need a date check on every refresh**: Ethereum upgrades (Pectra, Fusaka),
   regulation (MiCA, the GENIUS Act), rebrands (MakerDAO → Sky, LM Arena → Arena AI) and retired
-  courses (Coursera's MLOps specialization) all changed after the pages were written.
+  courses (Coursera's MLOps specialization) all changed after the pages were written. Whole
+  domains move with a rebrand: a16z crypto became a16z Frontier (`a16zfrontier.com`, October
+  2026) and L2BEAT became ETHBEAT (`ethbeat.org`, November 2026). Confirm a cross-site redirect
+  on the destination itself (ETHBEAT's own title says "formerly L2BEAT"; the a16z articles kept
+  their slugs, titles, authors and dates) and in news coverage, then update the URL and name
+  both brands in the source line. Products shut down too: OpenAI discontinued the Sora app and
+  API on 24 March 2026, while its 2024 "world simulators" report stays online.
+- **Old books may have no publisher page.** Craik's *The Nature of Explanation* (Cambridge, 1943)
+  survives only as reprint listings and a 1943 review on cambridge.org. When a foundational book
+  has no page that verifies, name it in the prose — the World Models description and the Dyna
+  note both credit Craik — rather than linking a bookseller.

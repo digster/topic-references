@@ -81,7 +81,7 @@ Two properties follow from that and are easy to break:
 
 There are currently three families, and they are shaped differently on purpose:
 
-- The **AI** family has nine pages. The original six (`artificial-intelligence`,
+- The **AI** family has ten pages. The original six (`artificial-intelligence`,
   `deep-learning`, `machine-learning`, `transformers`, `large-language-models`,
   `generative-ai-beyond-llms`) form a **complete graph** — every pair really is a next step for
   the other — and `computer-vision` (added 2026-09-26) joined it as a full member, so those seven
@@ -108,6 +108,18 @@ There are currently three families, and they are shaped differently on purpose:
   (diffusion policies are a niche) or CV (vision is an input to many agents, not a next step
   from either page). An RL ↔ DSA edge (Bellman's dynamic programming is shared) was left out
   for the same reason as GA/GP ↔ DSA.
+  The tenth, `world-models` (added 2026-12-07), sits where three threads cross and has **six**
+  edges: RL (model-based RL is where world models come from — Dyna, Dreamer, MuZero), GenAI
+  (action-conditioned video generators such as Genie, GameNGen and Cosmos are its simulator
+  thread), DL (the VAE and recurrent network of Ha & Schmidhuber's model are its building
+  blocks), LLMs (the "do LLMs have world models?" debate — Othello-GPT, the taxi-map tests —
+  and LeCun's case against text prediction alone), AI (model-based agents and planning, and
+  Brooks's *Intelligence Without Representation*, already on the AI page, as the case for doing
+  without one) and CV. The CV edge was the judgment call: unlike RL ↔ CV, where vision is only
+  an input, here vision is the model itself — JEPA is self-supervised video representation
+  learning, and spatial world models generate the 3D scenes the CV page reconstructs. It does
+  not link ML (a shared grandparent field only), Transformers (an implementation detail, as for
+  RL), GA/GP (CMA-ES trained the 2018 paper's controller, but that is one detail) or DSA.
 - The seven **crypto** pages (`blockchain-and-cryptocurrency`, `ethereum-and-smart-contracts`,
   `decentralized-finance`, `nfts-and-digital-ownership`, `layer-2-and-scaling`,
   `zero-knowledge-proofs`, `crypto-economics-and-daos`) are **deliberately not complete** — 17 of
@@ -146,8 +158,8 @@ because it is a documented argument between the two traditions, not a resemblanc
 cross-link row's four differences from an external row, and derives reciprocity from the actual
 link graph rather than a hardcoded family list — so a new family, or a new bridge like
 DeFi ↔ bank, is checked without editing the validator. It reports the pair count on success
-(49 as of 2026-09-27: 30 AI — 21 among the original six plus Computer Vision, GA/GP's 4 and
-Reinforcement Learning's 5 — 17 crypto, 1 bridge, 1 humanities).
+(55 as of 2026-12-07: 36 AI — 21 among the original six plus Computer Vision, GA/GP's 4,
+Reinforcement Learning's 5 and World Models' 6 — 17 crypto, 1 bridge, 1 humanities).
 
 ### Link health is checked by title, not just by status code
 `tests/check_site.py --online` fetches every external URL, but a `200` is treated as necessary,
@@ -175,7 +187,7 @@ beside the pages it links to. Current order:
 
 | # | Cluster | Pages |
 |---|---|---|
-| 1 | AI & machine learning | `artificial-intelligence` → `machine-learning` → `deep-learning` → `transformers` → `large-language-models` → `computer-vision` → `generative-ai-beyond-llms` → `reinforcement-learning` → `genetic-algorithms-and-genetic-programming` |
+| 1 | AI & machine learning | `artificial-intelligence` → `machine-learning` → `deep-learning` → `transformers` → `large-language-models` → `computer-vision` → `generative-ai-beyond-llms` → `world-models` → `reinforcement-learning` → `genetic-algorithms-and-genetic-programming` |
 | 2 | Crypto & blockchain | `blockchain-and-cryptocurrency` → `ethereum-and-smart-contracts` → `layer-2-and-scaling` → `zero-knowledge-proofs` → `nfts-and-digital-ownership` → `crypto-economics-and-daos` → `decentralized-finance` |
 | 3 | Traditional finance | `starting-a-new-bank` |
 | 4 | Humanities | `structuralism-and-post-structuralism` → `critical-theory` |
@@ -192,7 +204,10 @@ builds on its pieces — U-Net, CLIP, structure-from-motion poses). Reinforcemen
 branch like GA/GP — its deep-RL and RL-for-LLMs material builds on the DL and LLM pages — so it
 also goes after the main path, immediately before GA/GP: the two are the branches that learn from
 a score rather than from labels, RL ↔ GA/GP is an edge (evolution strategies versus policy
-gradients), and adjacency puts that edge side by side on the page. The humanities cluster follows
+gradients), and adjacency puts that edge side by side on the page. World Models goes between
+GenAI and RL, the two pages it bridges: GenAI's video generators are its simulator thread and
+RL's agents are what train inside it, so both of its strongest edges sit next to it, and the
+CV → GenAI and RL → GA/GP adjacencies stay intact. The humanities cluster follows
 the same rule: Structuralism comes first because the last part of the Critical Theory page (its
 feminist, postcolonial and queer heirs) builds on post-structuralism, while nothing on the
 Structuralism page needs Critical Theory first. The cluster sits before Standalone, which stays
@@ -220,10 +235,12 @@ The group sizes used to land well on the grid: with six AI cards the cluster fil
 exactly at 3 columns, and at 2 columns every cluster boundary fell on a row boundary. The
 seventh AI card (GA/GP) ended that, as expected — it was always a bonus, not a constraint to
 preserve. (The eighth, Computer Vision, happened to line the 2-column layout up again; the ninth,
-Reinforcement Learning, fills three full rows at 3 columns and leaves the 2-column boundary
-mid-row.) Linear adjacency is what holds a cluster together at every width: the two humanities
-cards (18th and 19th of 20) straddle a row break at both 3 and 2 columns, with Structuralism
-ending one row and Critical Theory starting the next, and still read as a pair in reading order.
+Reinforcement Learning, filled three full rows at 3 columns; the tenth, World Models, puts
+GenAI, World Models and RL on one row at 3 columns, leaves GA/GP alone at the start of row 4,
+and lands the 2-column boundary on a row break again.) Linear adjacency is what holds a cluster
+together at every width: the two humanities cards straddled a row break as the 18th and 19th of
+20, and still read as a pair in reading order; as the 19th and 20th of 21 they now share a row
+at both 3 and 2 columns.
 
 ## Data flow
 
