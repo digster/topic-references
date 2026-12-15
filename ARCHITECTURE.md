@@ -14,13 +14,14 @@ topic-references/
 ├── templates/
 │   └── topic-template.html   # skeleton copied to create each new topic page
 ├── tests/
-│   ├── check_site.py         # dev-only structure + link checker (stdlib, `uv run`; `--online`)
+│   ├── check_site.py         # dev-only checker: structure, house style, link health (`uv run`)
 │   └── test_check_site.py    # self-tests for the checker
-├── CLAUDE.md                 # the workflow contract for adding topics
+├── CLAUDE.md                 # the contract for adding and maintaining topics
 ├── LEARNINGS.md              # hard-won pitfalls, mostly about verifying links
+├── BACKLOG.md                # the one list of open items and pending owner decisions
 ├── README.md / PROMPT.md / LICENSE
 ├── .nojekyll                 # serve files as-is on GitHub Pages
-├── feedback/                 # dated editorial reviews: work lists for a later session, not site content
+├── feedback/                 # dated reviews: work lists with item IDs, not site content
 └── memory/                   # dated work summaries
 ```
 
@@ -46,6 +47,14 @@ its `data-tags` attribute). Because it never fetches anything, it works offline 
 zero configuration. The filter logic is generic — it reads all `.topic-card` elements — so adding a
 card requires **no JS changes**.
 
+Matching depends on the length of the query. A query of **four characters or more** is a plain
+substring match, so `chain` finds "blockchain". A query of **three or fewer** must match the
+*start* of a word — the start of the text, or any position after a character that is not a letter
+or a digit. Short queries are nearly always acronyms, and a substring match finds them inside
+unrelated words: until 2026-12-15 `ai` returned 16 of 21 cards because of "blockchain", "training"
+and "constraint". The length test, rather than word-start matching for every query, is what keeps
+compound words findable by their second half.
+
 ### One shared stylesheet + CSS custom properties
 All pages link the same `styles.css`. Theming uses CSS variables defined in `:root` (colors,
 hard-offset shadows, fonts, border weight), so restyling the whole site is mostly a token remap and
@@ -61,9 +70,32 @@ identical in light and dark OS modes.
 
 ### Consistent topic-page anatomy
 Every topic page follows the same structure (description block first, then a fixed taxonomy of
-resource sections). The shape is defined once in `templates/topic-template.html` and enforced by
-`CLAUDE.md`. Consistency is what makes the site feel like a trustworthy reference rather than a pile
-of pages.
+resource sections). The shape is defined once in `templates/topic-template.html`, described in
+`CLAUDE.md` and — since 2026-12-15 — enforced by `tests/check_site.py`. Consistency is what makes
+the site feel like a trustworthy reference rather than a pile of pages.
+
+### Rules with a number are checked, not just stated
+A review on 2026-12-15 compared `CLAUDE.md` with the 21 pages and found a clean split. Rules that
+were specific and showed an example — the cross-link row, the section order — had held on every
+page, enforced or not. Rules stated as an adjective or a bare number had all drifted:
+descriptions "of 2–4 sentences" ran to 370 words, "one-line" notes to 60, and the "optional" level
+pill followed three conventions. The checker now has three tiers, and the tier a rule sits in is a
+design decision:
+
+- **Problems** (exit code 1) are structure: a page that breaks one is malformed. Every structural
+  rule in `CLAUDE.md` is here, including the ones that had always held.
+- **Warnings** (never affect the exit code) are the house-style rules that carry a number —
+  description and note length, pills, cross-link order, section and page size, tag count. They
+  are warnings because pages written under the old wording do not meet them yet, and a wall of
+  failures would hide real breakage. The default run prints one count per rule; `--warnings
+  [page]` lists them. A page that is created or refreshed must have none.
+- **Reports** (`--report`) need a reader's judgement and so can never reach zero: the same URL as
+  a row on two pages (allowed for a hinge work), and tag words a page never mentions (a synonym
+  is a fair tag).
+
+The limits are deliberately set at what the best existing pages already do — a ceiling of 60
+rows a page and 15 a section, 80 tag words a card — not at an ideal no page meets. A limit that
+every page breaks is how the old ones came to be ignored.
 
 ### Cross-links reuse the resource row, not a new component
 Topic pages link to each other from the **end of their 🔗 Further Reading section**, as ordinary
@@ -71,96 +103,95 @@ Topic pages link to each other from the **end of their 🔗 Further Reading sect
 `.related-topics` block and no dedicated CSS: a sibling page *is* a further-reading resource, so it
 gets the same visual weight as an external one and the stylesheet stays unchanged.
 
-Two properties follow from that and are easy to break:
+Properties that follow from that and are easy to break:
 
 - Internal links use a **bare sibling filename** (`href="transformers.html"`) and carry **no**
   `target="_blank" rel="noopener"` — they open in the same tab, which is the one attribute-level
   difference from every other link on the site. They also carry no level pill.
-- Within a family of closely related topics, cross-links are kept **symmetric** — if A links to B,
-  B links back to A. Unrelated pages stay isolated; symmetry is a rule *inside* a family, not a
-  requirement that every page link to every other.
+- **Every cross-link is reciprocal** — if A links to B, B links back to A, each with a note
+  written from its own page's point of view.
+- Cross-link rows are **ordered as the landing page orders their cards**, so the list reads as the
+  cluster's learning path rather than as the order pages happened to be written in.
+- A page's **prerequisites box may link a sibling inline**, but only one that also has a
+  cross-link row. Rows stay the single source of truth for the link graph: the checker derives
+  reciprocity from rows alone and fails a prerequisites link that has no row behind it.
 
-There are currently three families, and they are shaped differently on purpose:
-
-- The **AI** family has ten pages. The original six (`artificial-intelligence`,
-  `deep-learning`, `machine-learning`, `transformers`, `large-language-models`,
-  `generative-ai-beyond-llms`) form a **complete graph** — every pair really is a next step for
-  the other — and `computer-vision` (added 2026-09-26) joined it as a full member, so those seven
-  are still complete. Each of CV's six edges has its own reason: DL is its prerequisite, ViT and
-  DETR come from Transformers, GenAI is vision run in reverse (U-Net, CLIP, and NeRF/3DGS start
-  from structure-from-motion camera poses), LLMs meet it in vision-language models, ML supplies
-  the evaluation and the classifiers inside the classical pipelines, and AI's agent loop begins
-  with perception. It does not link GA/GP: the shared field is all they have. The eighth page, `genetic-algorithms-and-genetic-programming` (added 2026-09-25), is a
-  gradient-free side branch wired to **four** of them: AI (GAs are its evolutionary local search;
-  evolution strategies compete with its RL), ML (GP symbolic regression and TPOT-style AutoML are
-  learning by evolving programs), DL (neuroevolution and evolutionary architecture search) and
-  LLMs (an LLM is the mutation operator in FunSearch and AlphaEvolve). It deliberately does not
-  link Transformers or GenAI: evolutionary methods build on neither attention nor diffusion, so
-  the shared field is all those pairs have. A GA/GP ↔ `data-structures-and-algorithms` edge
-  (GAs as a heuristic for NP-hard problems) was considered and left out, because DSA's
-  standalone status has been left to the user since the 2026-09-25 review.
-  The ninth, `reinforcement-learning` (added 2026-09-27), is a second side branch with **five**
-  edges: AI (RL is one of the parent field's pillars — the AI page keeps its own RL rows as
-  the map, and the RL page is the depth), ML (the third kind of learning beside supervised and
-  unsupervised), DL (deep RL's function approximators), LLMs (RLHF and RL with verifiable
-  rewards are how language models are post-trained) and GA/GP (evolution strategies and
-  neuroevolution attack the same reward-driven policy search without gradients). It does not
-  link Transformers (Decision Transformer is one paper; attention is no prerequisite), GenAI
-  (diffusion policies are a niche) or CV (vision is an input to many agents, not a next step
-  from either page). An RL ↔ DSA edge (Bellman's dynamic programming is shared) was left out
-  for the same reason as GA/GP ↔ DSA.
-  The tenth, `world-models` (added 2026-12-07), sits where three threads cross and has **six**
-  edges: RL (model-based RL is where world models come from — Dyna, Dreamer, MuZero), GenAI
-  (action-conditioned video generators such as Genie, GameNGen and Cosmos are its simulator
-  thread), DL (the VAE and recurrent network of Ha & Schmidhuber's model are its building
-  blocks), LLMs (the "do LLMs have world models?" debate — Othello-GPT, the taxi-map tests —
-  and LeCun's case against text prediction alone), AI (model-based agents and planning, and
-  Brooks's *Intelligence Without Representation*, already on the AI page, as the case for doing
-  without one) and CV. The CV edge was the judgment call: unlike RL ↔ CV, where vision is only
-  an input, here vision is the model itself — JEPA is self-supervised video representation
-  learning, and spatial world models generate the 3D scenes the CV page reconstructs. It does
-  not link ML (a shared grandparent field only), Transformers (an implementation detail, as for
-  RL), GA/GP (CMA-ES trained the 2018 paper's controller, but that is one detail) or DSA.
-- The seven **crypto** pages (`blockchain-and-cryptocurrency`, `ethereum-and-smart-contracts`,
-  `decentralized-finance`, `nfts-and-digital-ownership`, `layer-2-and-scaling`,
-  `zero-knowledge-proofs`, `crypto-economics-and-daos`) are **deliberately not complete** — 17 of
-  the 21 possible pairs. `blockchain-and-cryptocurrency` is the hub and links to all six others;
-  the rest are wired only where one page is genuinely the next step from the other. ZK↔DeFi,
-  ZK↔NFTs, ZK↔DAOs and L2↔DAOs are omitted for that reason.
-- The **humanities** family is two pages and one edge: `structuralism-and-post-structuralism` ↔
-  `critical-theory` (added 2026-09-27). The two traditions are in open argument with each other,
-  which is what makes each a next step from the other: Habermas's critique of Foucault and
-  Derrida (*The Philosophical Discourse of Modernity*, listed on the Structuralism page, and his
-  1980 Adorno Prize speech, listed on Critical Theory) is the Frankfurt School's answer to
-  post-structuralism, and the feminist, postcolonial and queer theory at the end of the Critical
-  Theory page builds on post-structuralist ideas (Butler on Foucault, Said's use of "discourse").
-
-**Symmetry is not the same as completeness.** A family being cross-linked never means every page in
-it links to every other — forcing the missing edges would put rows on the page that no reader
+**Reciprocity is not completeness.** A cluster being cross-linked never means every page in it
+links to every other — forcing the missing edges would put rows on the page that no reader
 actually wants, which is the same failure as padding a resource section. Add an edge only when
 `CLAUDE.md`'s test is met ("actually a next step for each other — a shared field is not enough"),
-then make it reciprocal.
+then make it reciprocal and record it below.
 
-Families are also not sealed off from each other: `decentralized-finance` ↔ `starting-a-new-bank`
-is a single edge between the crypto family and an otherwise isolated page, because each really is
-the next step from the other. `data-structures-and-algorithms` remains fully isolated.
+`tests/check_site.py` parses every topic page, checks each cross-link row's four differences from
+an external row, and derives reciprocity from the actual link graph rather than a hardcoded list —
+so a new cluster, or a new bridge between clusters, is checked without editing the validator.
 
-`structuralism-and-post-structuralism` is worth calling out because it is the site's first
-**humanities** topic, and it shows the taxonomy is domain-agnostic rather than tech-only: the same
-seven sections, level pills and prose conventions carry a philosophy page without modification.
-It was isolated until `critical-theory` arrived, and the reason it stayed unlinked to the AI family
-still holds. There is a tempting line from Saussure's "language is a system of differences" to the
-distributional semantics behind word embeddings, but a reader studying structuralism is not
-thereby ready for `large-language-models`, and vice versa — an intellectual resemblance is not a
-next step, so no edge was added in either direction. The Critical Theory edge passes the same test
-because it is a documented argument between the two traditions, not a resemblance.
+#### Clusters
+A cluster is a group of pages that cross-link each other; the same grouping orders the cards on
+the landing page (see *Landing page card order*).
 
-`tests/check_site.py` enforces both properties. It parses every topic page, checks each
-cross-link row's four differences from an external row, and derives reciprocity from the actual
-link graph rather than a hardcoded family list — so a new family, or a new bridge like
-DeFi ↔ bank, is checked without editing the validator. It reports the pair count on success
-(55 as of 2026-12-07: 36 AI — 21 among the original six plus Computer Vision, GA/GP's 4,
-Reinforcement Learning's 5 and World Models' 6 — 17 crypto, 1 bridge, 1 humanities).
+| Cluster | Shape |
+|---|---|
+| AI & machine learning | The six core pages — `artificial-intelligence`, `machine-learning`, `deep-learning`, `transformers`, `large-language-models`, `generative-ai-beyond-llms` — are fully connected: every pair really is a next step for the other. Each later page joined with only the edges in the table below. |
+| Crypto & blockchain | `blockchain-and-cryptocurrency` is the hub and links every other crypto page. The rest are wired only where one page is the next step from the other; the pairs left out are in the rejected table. |
+| Traditional finance | `starting-a-new-bank`, joined to the crypto cluster by one bridge edge. |
+| Humanities | `structuralism-and-post-structuralism` ↔ `critical-theory`. |
+| Standalone | `data-structures-and-algorithms`, with no edges. |
+
+#### Edges with a recorded reason
+**Add one row here for every cross-link a new page creates.** Edges inside the two original
+groups (the AI core and the crypto cluster) predate this table and are covered by the cluster
+descriptions above.
+
+| Edge | Why each is a next step from the other | Added |
+|---|---|---|
+| `computer-vision` ↔ `deep-learning` | DL is CV's prerequisite | 2026-09-26 |
+| `computer-vision` ↔ `transformers` | ViT and DETR come from Transformers | 2026-09-26 |
+| `computer-vision` ↔ `generative-ai-beyond-llms` | GenAI is vision run in reverse: U-Net, CLIP, and NeRF/3DGS starting from structure-from-motion camera poses | 2026-09-26 |
+| `computer-vision` ↔ `large-language-models` | They meet in vision-language models | 2026-09-26 |
+| `computer-vision` ↔ `machine-learning` | ML supplies the evaluation, and the classifiers inside the classical pipelines | 2026-09-26 |
+| `computer-vision` ↔ `artificial-intelligence` | The agent loop begins with perception | 2026-09-26 |
+| `genetic-algorithms-and-genetic-programming` ↔ `artificial-intelligence` | GAs are AI's evolutionary local search; evolution strategies compete with its RL | 2026-09-25 |
+| `genetic-algorithms-and-genetic-programming` ↔ `machine-learning` | GP symbolic regression and TPOT-style AutoML are learning by evolving programs | 2026-09-25 |
+| `genetic-algorithms-and-genetic-programming` ↔ `deep-learning` | Neuroevolution and evolutionary architecture search | 2026-09-25 |
+| `genetic-algorithms-and-genetic-programming` ↔ `large-language-models` | An LLM is the mutation operator in FunSearch and AlphaEvolve | 2026-09-25 |
+| `reinforcement-learning` ↔ `artificial-intelligence` | RL is one of the parent field's pillars; the AI page keeps its own RL rows as the map and the RL page is the depth | 2026-09-27 |
+| `reinforcement-learning` ↔ `machine-learning` | The third kind of learning, beside supervised and unsupervised | 2026-09-27 |
+| `reinforcement-learning` ↔ `deep-learning` | Deep RL's function approximators | 2026-09-27 |
+| `reinforcement-learning` ↔ `large-language-models` | RLHF and RL with verifiable rewards are how language models are post-trained | 2026-09-27 |
+| `reinforcement-learning` ↔ `genetic-algorithms-and-genetic-programming` | Evolution strategies and neuroevolution attack the same reward-driven policy search without gradients | 2026-09-27 |
+| `world-models` ↔ `reinforcement-learning` | Model-based RL is where world models come from — Dyna, Dreamer, MuZero | 2026-12-07 |
+| `world-models` ↔ `generative-ai-beyond-llms` | Action-conditioned video generators (Genie, GameNGen, Cosmos) are its simulator thread | 2026-12-07 |
+| `world-models` ↔ `deep-learning` | The VAE and recurrent network of Ha & Schmidhuber's model are its building blocks | 2026-12-07 |
+| `world-models` ↔ `large-language-models` | The "do LLMs have world models?" debate, and LeCun's case against text prediction alone | 2026-12-07 |
+| `world-models` ↔ `artificial-intelligence` | Model-based agents and planning; Brooks's *Intelligence Without Representation*, on the AI page, is the case for doing without one | 2026-12-07 |
+| `world-models` ↔ `computer-vision` | The judgement call: here vision is the model itself — JEPA is self-supervised video representation learning, and spatial world models generate the 3D scenes the CV page reconstructs | 2026-12-07 |
+| `structuralism-and-post-structuralism` ↔ `critical-theory` | The two traditions argued with each other directly (Habermas against Foucault and Derrida), and the feminist, postcolonial and queer theory at the end of the Critical Theory page builds on post-structuralist ideas | 2026-09-27 |
+| `decentralized-finance` ↔ `starting-a-new-bank` | The same functions — deposits, lending, payments — licensed on one page and rebuilt as contracts on the other. The site's bridge between clusters | — |
+
+#### Edges considered and rejected
+**Add a row here when you consider an edge and decide against it**, so the next session does not
+re-argue it. A shared field is the usual reason.
+
+| Rejected edge | Why not |
+|---|---|
+| `computer-vision` ↔ `genetic-algorithms-and-genetic-programming` | A shared field is all they have |
+| `genetic-algorithms-and-genetic-programming` ↔ `transformers`, ↔ `generative-ai-beyond-llms` | Evolutionary methods build on neither attention nor diffusion |
+| `reinforcement-learning` ↔ `transformers` | Decision Transformer is one paper; attention is no prerequisite |
+| `reinforcement-learning` ↔ `generative-ai-beyond-llms` | Diffusion policies are a niche |
+| `reinforcement-learning` ↔ `computer-vision` | Vision is an input to many agents, not a next step from either page |
+| `world-models` ↔ `machine-learning` | A shared grandparent field only |
+| `world-models` ↔ `transformers` | An implementation detail, as for RL |
+| `world-models` ↔ `genetic-algorithms-and-genetic-programming` | CMA-ES trained the 2018 paper's controller, but that is one detail |
+| `zero-knowledge-proofs` ↔ `decentralized-finance`, ↔ `nfts-and-digital-ownership`, ↔ `crypto-economics-and-daos` | Neither page is the next step from the other |
+| `layer-2-and-scaling` ↔ `crypto-economics-and-daos` | Neither page is the next step from the other |
+| `structuralism-and-post-structuralism` ↔ `large-language-models` | Saussure's "system of differences" resembles distributional semantics, but a reader of one page is not thereby ready for the other. An intellectual resemblance is not a next step |
+| `data-structures-and-algorithms` ↔ `artificial-intelligence`, ↔ `reinforcement-learning`, ↔ `genetic-algorithms-and-genetic-programming`, ↔ `world-models` | Not rejected — left to the owner since the 2026-09-25 review. See `BACKLOG.md` |
+
+`structuralism-and-post-structuralism` is worth one more sentence because it was the site's first
+**humanities** topic, and it showed the taxonomy is domain-agnostic rather than tech-only: the
+same seven sections, level pills and prose conventions carry a philosophy page without
+modification.
 
 ### Link health is checked by title, not just by status code
 `tests/check_site.py --online` fetches every external URL, but a `200` is treated as necessary,
@@ -179,14 +210,14 @@ every change should pass.
 
 ### Landing page card order: clusters, not alphabetical
 Cards in `#topic-grid` are ordered so that **related topics sit next to each other**. The grid was
-alphabetical until 2026-09-15; alphabetical order scattered the families (`Deep Learning` sat
-between `Decentralized Finance` and `Ethereum`, and the six AI pages were split across the whole
-grid), which made a browsable index read as an arbitrary list.
+alphabetical until 2026-09-15; alphabetical order scattered the clusters (`Deep Learning` sat
+between `Decentralized Finance` and `Ethereum`), which made a browsable index read as an arbitrary
+list. The clustering is **read off the cross-link graph rather than invented** — a page belongs
+beside the pages it links to.
 
-The clustering is **read off the cross-link graph above rather than invented** — a page belongs
-beside the pages it links to. Current order:
+**Update this table when a card is added.**
 
-| # | Cluster | Pages |
+| # | Cluster | Pages, in card order |
 |---|---|---|
 | 1 | AI & machine learning | `artificial-intelligence` → `machine-learning` → `deep-learning` → `transformers` → `large-language-models` → `computer-vision` → `generative-ai-beyond-llms` → `world-models` → `reinforcement-learning` → `genetic-algorithms-and-genetic-programming` |
 | 2 | Crypto & blockchain | `blockchain-and-cryptocurrency` → `ethereum-and-smart-contracts` → `layer-2-and-scaling` → `zero-knowledge-proofs` → `nfts-and-digital-ownership` → `crypto-economics-and-daos` → `decentralized-finance` |
@@ -195,27 +226,24 @@ beside the pages it links to. Current order:
 | 5 | Standalone | `data-structures-and-algorithms` |
 
 Within a cluster the order is a **learning path** — the parent field first, then what builds on it
-— mirroring how resources are ordered inside a topic page. A side branch goes after the main
-path rather than inside it: GA/GP closes the AI cluster because its advanced material
-(neuroevolution, LLM-guided evolution) builds on the DL and LLM pages, and placing it there left
-the existing AI → ML → DL → Transformers → LLMs → GenAI path untouched. A main-path page goes
-inside it instead: Computer Vision is an application of the DL and Transformers foundations, like
-its neighbours, so it sits between LLMs (which meet it in vision-language models) and GenAI (which
-builds on its pieces — U-Net, CLIP, structure-from-motion poses). Reinforcement Learning is a side
-branch like GA/GP — its deep-RL and RL-for-LLMs material builds on the DL and LLM pages — so it
-also goes after the main path, immediately before GA/GP: the two are the branches that learn from
-a score rather than from labels, RL ↔ GA/GP is an edge (evolution strategies versus policy
-gradients), and adjacency puts that edge side by side on the page. World Models goes between
-GenAI and RL, the two pages it bridges: GenAI's video generators are its simulator thread and
-RL's agents are what train inside it, so both of its strongest edges sit next to it, and the
-CV → GenAI and RL → GA/GP adjacencies stay intact. The humanities cluster follows
-the same rule: Structuralism comes first because the last part of the Critical Theory page (its
-feminist, postcolonial and queer heirs) builds on post-structuralism, while nothing on the
-Structuralism page needs Critical Theory first. The cluster sits before Standalone, which stays
-last. Two adjacencies are load-bearing and
-should survive future edits: `layer-2-and-scaling` next to `zero-knowledge-proofs` (the strongest
-edge in the crypto family), and `decentralized-finance` immediately before `starting-a-new-bank`,
-which puts the site's only cross-family edge side by side on the page.
+— mirroring how resources are ordered inside a topic page. The placements that were not obvious:
+
+- **A side branch goes after the main path, not inside it.** GA/GP closes the AI cluster because
+  its advanced material (neuroevolution, LLM-guided evolution) builds on the DL and LLM pages.
+  Reinforcement Learning is a side branch for the same reason and sits immediately before GA/GP:
+  the two learn from a score rather than from labels, and adjacency puts their shared edge side by
+  side.
+- **A main-path page goes inside it.** Computer Vision applies the DL and Transformers
+  foundations, so it sits between LLMs (which meet it in vision-language models) and GenAI (which
+  builds on its pieces).
+- **A page that bridges two neighbours goes between them.** World Models sits between GenAI,
+  whose video generators are its simulator thread, and RL, whose agents train inside it.
+- **Humanities:** Structuralism first, because the last part of the Critical Theory page builds on
+  post-structuralism and nothing on the Structuralism page needs Critical Theory first.
+- **Two adjacencies are load-bearing** and should survive future edits: `layer-2-and-scaling` next
+  to `zero-knowledge-proofs` (the strongest edge in the crypto cluster), and
+  `decentralized-finance` immediately before `starting-a-new-bank`, which puts the bridge between
+  clusters side by side on the page.
 
 Three constraints shaped the implementation:
 
@@ -223,25 +251,14 @@ Three constraints shaped the implementation:
   `repeat(auto-fill, minmax(250px, 1fr))` over an 832px content column, so it renders 3 columns on
   desktop, 2 when narrower and 1 below 540px, with cards flowing in document order. Source
   adjacency is the only thing that holds a cluster together at every width; cluster boundaries are
-  marked by HTML comments, which create no boxes and so cannot disturb the layout.
+  marked by HTML comments, which create no boxes and so cannot disturb the layout. Whether a
+  cluster happens to end on a row boundary is a bonus, never a constraint to preserve.
 - **No headings inside the grid.** A `<h2>` in `#topic-grid` would become a grid item, and the
   search filter only toggles `.topic-card` — so filtering would strand headings above hidden
-  cards. Fixing that would mean editing the inline `<script>`, which `CLAUDE.md` forbids. A flat,
-  reordered grid gets the grouping for free and keeps the filter generic.
+  cards. A flat, reordered grid gets the grouping for free and keeps the filter generic.
 - **The filter is order-independent**, indexing cards positionally (`cards[i]` ↔ `haystacks[i]`),
-  so reordering the DOM reorders both together. A side benefit: filtered results now come back in
+  so reordering the DOM reorders both together. A side benefit: filtered results come back in
   cluster order too — searching `attention` lists Deep Learning, Transformers, LLMs in that order.
-
-The group sizes used to land well on the grid: with six AI cards the cluster filled rows 1–2
-exactly at 3 columns, and at 2 columns every cluster boundary fell on a row boundary. The
-seventh AI card (GA/GP) ended that, as expected — it was always a bonus, not a constraint to
-preserve. (The eighth, Computer Vision, happened to line the 2-column layout up again; the ninth,
-Reinforcement Learning, filled three full rows at 3 columns; the tenth, World Models, puts
-GenAI, World Models and RL on one row at 3 columns, leaves GA/GP alone at the start of row 4,
-and lands the 2-column boundary on a row break again.) Linear adjacency is what holds a cluster
-together at every width: the two humanities cards straddled a row break as the 18th and 19th of
-20, and still read as a pair in reading order; as the 19th and 20th of 21 they now share a row
-at both 3 and 2 columns.
 
 ## Data flow
 
@@ -253,17 +270,27 @@ There is none at runtime beyond the search filter:
 4. Clicking a card navigates to a static `topics/<slug>.html` page.
 
 ## Conventions
-- **Slugs** are kebab-case; topic file = `topics/<slug>.html`.
-- **Topic cards** are **grouped by cluster** in `index.html`, not alphabetical — see
-  *Landing page card order* below.
+- **Slugs** are kebab-case and **permanent**: topic file = `topics/<slug>.html`, and a static site
+  cannot redirect an old URL.
+- **Topic cards** are **grouped by cluster** in `index.html`, not alphabetical — see *Landing page
+  card order* above.
 - **External links** use `target="_blank" rel="noopener"`.
 - **Internal cross-links** use a bare sibling filename and *no* `target`/`rel` — same tab.
-- **Level pills** use `data-level="beginner|intermediate|advanced"` (drives pill color).
+- **Level pills** use `data-level="beginner|intermediate|advanced"` (drives pill color). Every
+  external row has one except in Tools & Interactive, where none does.
+- **`Last updated`** is the date the page's own resources were last added to, replaced or
+  re-verified. It is not bumped for a reciprocal cross-link row: doing that re-dated six pages
+  when World Models was added, and left the date unable to say when a page was last looked at.
+- **One home per resource:** a resource is a full row on the page whose subject it is.
+- **Topic pages carry no HTML comments;** `CLAUDE.md` and the template are the documentation.
 - Favicon is an inline SVG emoji data-URI in each page's `<head>` — no asset files.
 
 ## Adding/changing things
-- New topic → follow `CLAUDE.md` (research & verify links, fill the template, add a card).
+- New topic → follow `CLAUDE.md`. In this file it touches the cluster table and the two edge
+  tables, and nothing else.
 - New resource section type or layout change → update `templates/topic-template.html`,
-  `styles.css`, and this file together so they stay in sync.
+  `styles.css`, `tests/check_site.py` and this file together so they stay in sync.
+- A new rule with a number in it → add the limit to `tests/check_site.py` as a warning in the same
+  change, with a self-test.
 - Keep `tests/check_site.py` passing (`uv run tests/check_site.py`); run `--online` when adding or
   refreshing resources, and `uv run tests/test_check_site.py` after changing the checker itself.

@@ -4,8 +4,10 @@ This repo is a **personal study-resources site**. The user gives a *topic*; you 
 that opens with a short description of that topic and then lists curated, real resources (books,
 papers, articles, videos, courses, further reading) to study it further.
 
-This file is the **contract** for how to add content. Follow it exactly so every topic page comes
-out consistent and trustworthy.
+This file is the **contract** for adding and maintaining that content, and it stands on its own:
+nothing outside this repo is needed to follow it. Two habits explain its shape. Where a rule has a
+number in it, `tests/check_site.py` counts for you. Where a rule shows an example, copy the
+example's shape exactly.
 
 ---
 
@@ -14,82 +16,161 @@ out consistent and trustworthy.
 1. **No build step, ever.** Plain HTML + one shared `styles.css` + a tiny inline `<script>` on the
    landing page. No frameworks, bundlers, npm, or JSON-fetch rendering. The site must work by
    double-clicking `index.html` (`file://`) and on GitHub Pages alike.
-2. **Description first.** Every topic page starts with a 2–4 sentence plain-language overview
-   (what it is + why it matters) before any resources.
-3. **Real, verified links only.** Use live web search to find and confirm URLs, combined with your
-   own knowledge of canonical resources (the classic book, the official docs, the seminal paper).
-   **Open/verify every URL before including it.** Drop anything dead or uncertain. A short list of
-   real links beats a long list of guesses.
-4. **Paid is fine — quality is the only filter.** If a resource is genuinely one of the best ways to
-   learn the topic, list it even though it costs money. Say so in the note (e.g. "paid course",
-   "paywalled — free preprint at …") so the reader knows what they're clicking, and link a free
-   equivalent alongside it when a real one exists. Never drop a seminal paper or a definitive book
-   just because it sits behind a paywall.
-5. **Never pad.** Omit any resource section you can't fill with genuinely good links. Quality and
-   accuracy over volume.
+2. **Description first, and short.** Every topic page opens with a plain-language overview (what
+   it is + why it matters) before any resources. On a phone the reader scrolls past it to reach
+   the list, so it has a limit — see *Page anatomy*.
+3. **Real, verified links only.** Search for and fetch every URL with whatever tools the session
+   provides, combined with your own knowledge of canonical resources. **Open and verify every URL
+   before including it** — title, author, edition, not just a `200`. Drop anything dead or
+   uncertain. A short list of real links beats a long list of guesses.
+4. **Paid is fine — quality is the only filter.** If a resource is one of the best ways to learn
+   the topic, list it even though it costs money, say so in the note, and link a free equivalent
+   alongside it when a real one exists. Never drop a seminal paper or a definitive book because it
+   sits behind a paywall.
+5. **Never pad, and choose.** Omit any section you can't fill with good links. A page is a
+   selection, not a bibliography: at the size ceiling (*Page anatomy*), adding a row means cutting
+   the weakest one.
+6. **Free copies must be legitimate.** Link a single paper or essay hosted by its author, a
+   university or a public archive. Never link a scan of an in-print book or chapter, or a copy
+   marked for personal use only; link the publisher or journal record and state the cost.
+7. **Write nothing that expires silently.** Date every status claim ("as of December 2026"), never
+   leave a note-to-self in reader-facing text, and link annual reports at their evergreen address
+   with the year in the source line.
 
 ---
 
-## Workflow: when the user gives a topic
+## Which job is this?
 
-### 1. Derive the slug
-- Slug = kebab-case of the topic, e.g. `Graph Neural Networks` → `graph-neural-networks`.
-- The page lives at `topics/<slug>.html`.
-- If a page for that slug already exists, **update it** (refresh links, add new resources, bump the
-  date) rather than creating a duplicate.
+| The user asks for… | Follow |
+|---|---|
+| a new topic | *Adding a topic*, all six steps |
+| a refresh, or a page for a slug that already exists | *Refreshing a page* |
+| work on a document in `feedback/` | *Acting on a feedback document* |
+| an opinion or a plan, with no change to the site | *Advice only* |
 
-### 2. Research and verify
-- Use `WebSearch` / `WebFetch` to gather candidate resources and **confirm each link resolves**.
-- Combine with your knowledge of canonical/standard resources for the topic (famous books,
-  official documentation, foundational papers, well-known explainers).
-- Prefer primary and authoritative sources. Where a free version of the *same* resource exists
-  (e.g. an author's free draft), link that. Where the best resource is simply paid, list it anyway
-  and flag the cost in its note — cost is a caveat to disclose, not grounds for exclusion.
-- Aim for a useful spread across levels (Beginner → Advanced) and formats.
-- **A `200` is not verification.** Confirm the live page is the resource you mean (title, author,
-  edition). Recycled URLs, soft redirects to home pages and plausible-but-wrong IDs have all
-  shipped before. Read `LEARNINGS.md` for how to verify through bot walls (oEmbed, `git
-  ls-remote`, Crossref, `WebFetch`) and for the free-copy rule; if nothing verifies a link,
-  leave it out and note it for a browser retry.
+**Slugs are permanent.** The site is static, so an old URL cannot redirect. Do not rename, split
+or remove a page without the owner's decision; it is listed in `BACKLOG.md` when one is pending.
 
-### 3. Write the page from the template
-- Copy `templates/topic-template.html` to `topics/<slug>.html` and fill every `{{PLACEHOLDER}}`.
-- **Description block:** 2–4 sentences, plain language, no marketing fluff. Add the optional
-  `Good to know first` prerequisites box only if there are real prerequisites.
-- **Order resources by learning path where sensible** (gentle intro → hands-on → primary source →
-  deep dives), not just alphabetically.
-- Set `Last updated:` to **today's date** (`YYYY-MM-DD`).
-- Confirm the page links `../styles.css`, has the back-to-home link, and keeps the favicon `<link>`.
-- Every external link must be `target="_blank" rel="noopener"`.
-- Remove the template's instructional HTML comments from the finished page.
+### Adding a topic
 
-#### Resource section taxonomy (keep this order; delete empty sections)
+**1. Scope first.**
+- Slug = kebab-case of the topic's name: `Graph Neural Networks` → `graph-neural-networks`. The
+  page lives at `topics/<slug>.html`.
+- Read the sibling pages the topic borders. Decide what this page owns and what stays with them,
+  and say so in a clause of the description.
+- **One home per resource.** A resource is a full row on one page only — the page whose subject it
+  is. Elsewhere, mention it in a note or rely on the cross-link. A hinge work may be a row on two
+  pages if each note says what that page takes from it.
+- If the topic's name has materially different scopes, ask the user once before researching.
+
+**2. Research and verify.**
+- Prefer primary and authoritative sources. Aim for a spread of levels and formats.
+- **A `200` is not verification.** Confirm the live page is the resource you mean. Recycled URLs,
+  soft redirects to home pages and plausible-but-wrong IDs have all shipped before. `LEARNINGS.md`
+  has the techniques for bot walls; if nothing verifies a link, leave it out and add it to
+  `BACKLOG.md` for a browser check.
+- **Freshness.** Your own knowledge is older than today. For every row, search for what changed
+  since: a newer **edition**, the current course **term**, a **rename**, a **shutdown**, a
+  **death**, a change in legal or release **status**.
+
+**3. Write the page** by copying `templates/topic-template.html` to `topics/<slug>.html`, filling
+every `{{PLACEHOLDER}}` and following *Page anatomy*. Remove the template's comments: topic pages
+carry none — this file and the template are the documentation.
+
+**4. Link it from the landing page** — one card, placed as *Landing page* describes.
+
+**5. Verify** — everything in *Verification*.
+
+**6. Housekeeping and the closing report** — *Housekeeping*.
+
+### Refreshing a page
+1. Run `uv run tests/check_site.py --online` and note every non-OK result for the page.
+2. Work the freshness list (step 2 above) on every row, not only the flagged ones.
+3. Bring the page up to this contract: `uv run tests/check_site.py --warnings <slug>` should list
+   nothing when you finish.
+4. Set `Last updated`, verify, do the housekeeping.
+
+### Acting on a feedback document
+Documents in `feedback/` are work lists with item IDs. Work by ID. Tick an item `[x]` when it is
+done, or strike it through with a one-line reason. Verify every item marked `[Lead]` before acting
+on it, and treat a named candidate resource as unverified until you have checked it yourself.
+Leave items marked 👤 for the owner.
+
+### Advice only
+Answer the question. Change nothing on the site. Log the prompt and record the conclusion in the
+memory file, so the next session does not re-derive it.
+
+---
+
+## Page anatomy
+
+### Description and prerequisites
+- **Description:** at most two short paragraphs, about 180 words in all (the checker warns above
+  200 words or at a third paragraph). Paragraph one says what the topic is; paragraph two says why
+  it matters and what the page covers. History, names and dates belong in the notes of the rows
+  that carry them.
+- **`Good to know first` box:** only if there are real prerequisites. It may link a sibling page —
+  `<a href="deep-learning.html">the deep learning page</a>`, bare filename, same tab — provided
+  that sibling also has a cross-link row at the end of the page.
+
+### Resource sections (keep this order; every section is optional)
 | Section | Use for |
 |---|---|
 | 📚 Books | textbooks, definitive references |
-| 📄 Papers & Primary References | seminal/standard papers, specs, RFCs |
-| ✍️ Articles & Blog Posts | explainers, deep-dive posts |
-| 🎥 Videos & Talks | lectures, conference talks, YouTube |
+| 📄 Papers & Primary References | papers, and documents that define or decide something |
+| ✍️ Articles & Blog Posts | explainers, essays, deep-dive posts |
+| 🎥 Videos & Talks | single talks, and stand-alone video series |
 | 🎓 Courses & Tutorials | structured courses, interactive books, guided tutorials |
-| 🔧 Tools & Interactive *(optional)* | playgrounds, visualizers, notebooks, repos |
-| 🔗 Further Reading / Going Deeper | next steps, surveys, related topics |
+| 🔧 Tools & Interactive | software, playgrounds, visualizers, dashboards, reference docs |
+| 🔗 Further Reading / Going Deeper | whatever lies beyond the page's main arc |
 
-Each resource row uses this exact shape:
+**Where things go** — the cases that have gone three ways before:
+- Reference documentation for something you *use* (a library, a toolchain, a dashboard) → Tools.
+- A document that *defines or decides* something — a specification, standard, statute, ruling,
+  regulator's guide, or a project's own maintained account of how it works → Papers & Primary
+  References.
+- A guided tutorial → Courses & Tutorials, even when it lives on a documentation site.
+- A course gets **one row**, in Courses, with its lecture recordings linked from the note.
+- Further Reading is by purpose, not format: adjacent subfields, surveys, critiques, reference
+  lists — whatever kind of thing they are.
+
+Within a section, **order by learning path** (gentle intro → hands-on → primary source → deep
+dives), not alphabetically. **Size:** about 15 rows in a section and 60 external rows on a page is
+the ceiling (the checker warns above both).
+
+### A resource row
 ```html
 <li class="resource-item">
-  <a class="res-title" href="URL" target="_blank" rel="noopener">Title</a>
-  <span class="res-source">— Author / Publisher / Year</span>
+  <a class="res-title" href="URL" target="_blank" rel="noopener">Title (2nd ed.)</a>
+  <span class="res-source">— Author, Publisher (2024)</span>
   <span class="level" data-level="beginner|intermediate|advanced">Level</span>
-  <p class="resource-note">One line on why it's worth your time.</p>
+  <p class="resource-note">Why this and not another. Paid.</p>
 </li>
 ```
-The `level` pill is optional per row but encouraged. Use exactly one of
-`beginner` / `intermediate` / `advanced` in `data-level` (the value styles the pill color).
+- **Every external link** — title links and links inside notes — is `target="_blank"
+  rel="noopener"`.
+- **Source line:** `— Author(s), Publisher or Venue (Year)`. The edition goes in the title; the
+  translator goes in the source line when the work is translated. A talk is `— Speaker, Event
+  (Year)`; a tool is `— Maker, what it is`. Only living documentation may omit the year.
+- **Level pill:** required on every external row except in Tools, where it is never used. Judge
+  the level against this page's own prerequisites box: **Beginner** needs nothing beyond it;
+  **Intermediate** assumes the page's beginner material; **Advanced** assumes working knowledge of
+  the topic or graduate-level maths. A resource listed on two pages keeps one level unless the
+  pages' prerequisites differ.
+- **Note:** one or two sentences, about 35 words (the checker warns above 45). Say why this
+  resource and not another — what it does better, who it suits. Do not summarise its findings; a
+  figure belongs in a note only when it is the reason to read the thing.
+- **Access:** state cost in a final short sentence, in these words — `Paid.` · `Free online; print
+  is paid.` · `Paywalled; free copy: <link>.` · `Metered paywall.` · `Free with registration.` ·
+  `First module free; the rest is paid.` Write `Free.` only where a reader would expect to pay (a
+  book, a course, a journal article), never on a blog post or a preprint.
+- **Note links:** a link inside a note is for a free copy, companion code or a direct successor —
+  two at most. Verify it like any row.
 
-#### Cross-linking to other topic pages
-When a sibling page on this site is a genuine next step, add it as a resource row at the **end of
-the 🔗 Further Reading section**, after the external rows. Internal rows differ from external ones
-in four ways — get all four right:
+### Cross-linking to other topic pages
+When a sibling page is a genuine next step, add it as a row at the **end of 🔗 Further Reading**,
+after every external row. A cross-link row differs from an external row in four ways — get all
+four right:
 
 ```html
 <li class="resource-item">
@@ -103,77 +184,134 @@ in four ways — get all four right:
 3. No `level` pill.
 4. `— on this site` verbatim as the source.
 
-**Keep cross-links symmetric within a family of related topics**: if the new page links to a
-sibling, add a reciprocal row on that sibling and bump its `Last updated:` date. Write each note
-from the *source* page's point of view rather than reusing the same sentence in both directions.
-Only link pages that are actually a next step for each other — a shared field is not enough.
+- **The test:** link only pages that are actually a next step for each other. A shared field is
+  not enough.
+- **Every cross-link is reciprocal.** Add the matching row on the sibling, with a note written
+  from that page's point of view, not the same sentence reversed.
+- **Order** the cross-link rows as the landing page orders their cards.
+- **Record the decision.** Each edge you add, and each one you considered and rejected, gets one
+  row in the edge tables in `ARCHITECTURE.md`.
 
-### 4. Link it from the landing page
-Add **one card** to the `#topic-grid` in `index.html`. Cards are **grouped by cluster, not
-alphabetical** — put the new card in the cluster it belongs to, so related topics sit next to
-each other on the page:
+### `Last updated`
+The date the page's own resources were last added to, replaced or re-verified. Set it to today
+(`YYYY-MM-DD`) when you create or refresh a page or change its rows. **Do not change it when your
+only edit is a reciprocal cross-link row** — that edit is about the other page, and bumping the
+date for it makes every page look freshly reviewed.
+
+---
+
+## Landing page
+
+Add **one card** to `#topic-grid` in `index.html`:
 ```html
-<a class="topic-card" href="topics/<slug>.html" data-tags="lowercase synonyms keywords">
+<a class="topic-card" href="topics/<slug>.html" data-tags="lowercase tags">
   <h3>Topic Title</h3>
   <p>One-line description.</p>
 </a>
 ```
-- **Clusters** are marked by an HTML comment above each group in `#topic-grid`. Today they are:
-  AI & machine learning → crypto & blockchain → traditional finance → humanities → standalone topics.
-  Within a cluster, order by **learning path** (prerequisites first, then what builds on them),
-  the same principle used for resources inside a page.
-- **Which cluster?** Use the page's cross-links as the test — a new page belongs with the pages
-  it links to and that link back to it. A topic with no cross-links goes in the standalone group
-  at the end; a genuinely new area starts a new cluster with its own comment.
-- **Keep the bridge adjacencies.** Where one cluster's page is the next step from another's, put
-  them next to each other (e.g. `decentralized-finance` is immediately followed by
-  `starting-a-new-bank`, the site's one cross-family link).
-- The grid is `repeat(auto-fill, minmax(250px, 1fr))` and flows in source order across 3 / 2 / 1
-  columns, so **source adjacency is the whole mechanism** — there are no per-group containers.
-- `data-tags` feeds the client-side search filter — include lowercase synonyms, acronyms, and
-  related terms a user might type (e.g. for transformers: `attention nlp llm gpt bert`).
-- Do **not** touch the `<script>` filter logic; it reads cards generically. In particular, do not
-  add group headings *inside* `#topic-grid` — the filter only toggles `.topic-card`, so a heading
-  would be left stranded above hidden cards.
-
-### 5. Housekeeping (per the user's global conventions)
-- Append the user's prompt to `PROMPT.md`.
-- Add or update today's work summary at `memory/YYYY-MM-DD.md`.
-- If the change is structural (new section type, new file, layout change), update `ARCHITECTURE.md`.
-- Update `README.md` if the topic list or usage instructions meaningfully change.
-- **Generate a git commit message for the user, but do not commit** (unless running in a remote
-  cloud session). Never list Claude as author or co-author.
+- The `<h3>` is the page's `<h1>`, word for word.
+- **`data-tags`** feed the search filter. A tag is either another name for the topic (synonym,
+  acronym, spelling variant) or the name of something a row on the page actually covers. Do not
+  repeat words already in the card's title or description, and do not add a term the page has no
+  resource for — a search that lands on a page with nothing on the subject is worse than no
+  result. Keep it under about 80 words.
+- **Placement.** Cards are grouped by **cluster**, not alphabetically; an HTML comment above each
+  group names it, and those comments are the list of clusters. A page belongs with the pages it
+  cross-links. Within a cluster, order by learning path. A topic with no cross-links goes in the
+  standalone group at the end; a new area starts a new cluster with its own comment. Where one
+  cluster's page is the next step from another's, keep the two cards adjacent.
+- **No headings inside `#topic-grid`.** The grid flows in source order, so adjacency is the whole
+  grouping mechanism; and the filter only toggles `.topic-card`, so a heading would be left
+  stranded above hidden cards.
+- **The filter script is generic and frozen.** It reads every `.topic-card`, so a new card needs
+  no JavaScript change. Queries of three characters or fewer match the start of a word; longer
+  ones match anywhere. Do not change it without the owner's say-so.
 
 ---
 
-## House style
-- Tone: concise, neutral, helpful. Notes are one line each — say *why* a resource is worth it.
-- Accuracy first: if you're unsure a claim or link is correct, verify it or leave it out.
-- Accessibility: semantic headings, meaningful link text (not "click here").
-- Don't introduce external CSS/JS/CDNs. Keep everything self-contained.
+## Editorial standards
+- **Leave out:** unofficial re-uploads, uploads whose owner you cannot identify, self-published
+  titles of unknown standing, single-lecture slide decks, and quotes known only from press
+  coverage.
+- **Say whose interest a source serves** when it has one — a vendor, an investor, an advocate.
+- **Carry the strongest critique.** Where a topic is contested, the best case against it belongs
+  on the page.
+- **Claims in notes come from the source itself** — its abstract, its own page — not from memory
+  or from coverage of it. If you're unsure a claim is correct, verify it or leave it out.
+- Tone: concise, neutral, helpful. British spelling in running prose; titles and names as
+  published. Semantic headings and meaningful link text (never "click here").
+- No external CSS, JavaScript or CDNs. Everything is self-contained.
 
-## Verifying your work
-- Open `index.html` in a browser: cards render, search filters live, the count updates, and a
-  nonsense query shows the "no matches" message.
-- Open the new `topics/<slug>.html`: description appears first, sections render, the level pills are
-  colored, and the back link returns home. The theme is deliberately **fixed light** — there is no
-  dark mode to check (see `ARCHITECTURE.md`), and the site should look identical in either OS mode.
-- Structural check: `uv run tests/check_site.py` — index ↔ page linkage, `target`/`rel` on every
-  external link, the cross-link row format, cross-link reciprocity, level pills and dates. Run it
-  after every change; it is fast and offline.
-- Link health: `uv run tests/check_site.py --online` fetches every external URL and reports
-  `FAIL` (dead), `ERROR` (couldn't connect), `WARN` (redirected elsewhere, or the live page title no
-  longer matches the listed resource) and `SKIP` (bot-walled — check those in a browser). A `WARN`
-  is a prompt to look, not proof of a problem; a `200` alone never proves a link is right.
-- If you change the checker, run its self-tests: `uv run tests/test_check_site.py`.
+---
+
+## Verification
+
+- **`uv run tests/check_site.py`** — run after every change; fast and offline. It must report no
+  problems. Its docstring lists exactly what it enforces: page structure, link form, cross-link
+  rows and reciprocity, landing cards.
+- **House-style warnings.** The same run counts the rules that carry a number (description and
+  note length, pills, cross-link order, section and page size, tag count). Older pages still have
+  some. A page you create or refresh must have none — list them with
+  `uv run tests/check_site.py --warnings <slug>`.
+- **`--report`** lists URLs that are rows on more than one page, and tag words a page never
+  mentions. Read both for your page; they need judgement, so they are not warnings.
+- **`--online`** fetches every external URL — run it when you add or refresh resources. `FAIL` is
+  dead, `ERROR` could not connect, `WARN` redirected elsewhere or the live title no longer matches,
+  `SKIP` is bot-walled (check in a browser). A `WARN` is a prompt to look, not proof of a problem.
+  Explain every non-OK result on the page you changed in the memory file. Report findings on
+  *other* pages to the user and add them to `BACKLOG.md`; do not fix them unasked.
+- **In a browser, at 1280px and 375px:** on the landing page, cards render, the count updates, an
+  acronym and a distinctive query find the new card, and a nonsense query shows the no-matches
+  line. On the topic page, the description is first, pills are coloured, the back link works and
+  nothing overflows sideways. The theme is deliberately fixed light — there is no dark mode to
+  check. `LEARNINGS.md` says how to run a browser in a cloud session. Delete any screenshots.
+- **What the checker cannot judge is yours:** whether a link is the right resource, whether a
+  level is fair, whether a note says why, whether the page overlaps a sibling, whether the critics
+  are there.
+- If you change the checker, add a self-test and run `uv run tests/test_check_site.py`.
+
+---
+
+## Housekeeping
+
+**At the start of a session** read `README.md`, `ARCHITECTURE.md`, `LEARNINGS.md`, `BACKLOG.md`
+and the two most recent files in `memory/`.
+
+**At the end**, each file gets one kind of thing:
+
+| File | What goes in it |
+|---|---|
+| `PROMPT.md` | Date, a one-line title, and the user's prompt verbatim. Nothing else. |
+| `memory/YYYY-MM-DD.md` | What changed; what was verified and how; what was dropped and why. About 150 lines a session at most. |
+| `BACKLOG.md` | Every open item: owner decisions, browser checks, topic ideas, checker ideas. Add and tick them here — never copy open items into a memory file. |
+| `LEARNINGS.md` | A pitfall that cost time and will recur, stated as a pattern with one example. |
+| `ARCHITECTURE.md` | For a new topic: the cluster table and the edge tables, nothing else. Otherwise only when structure changes (template, stylesheet, checker, a new top-level file). No counts that the next topic would have to edit. |
+| `README.md` | Only when usage or commands change. |
+
+- **Commits.** In a local session, write a commit message for the user and do not commit. In a
+  remote cloud session, commit and push to the session's branch, using the author identity of the
+  repo's existing commits. Never list Claude as author or co-author.
+- **Closing report.** Tell the user what was added or changed, what was dropped and why, what
+  could not be verified from here, and what now needs their decision.
+- **Reading load.** Every session reads the files above before it starts, so keep them lean:
+  tables over prose in `ARCHITECTURE.md`, patterns over anecdotes in `LEARNINGS.md` (merge or
+  prune before it passes about 250 lines), and this file under about 350.
+
+---
 
 ## File map
 ```
-index.html                 landing page (cards + search filter)
-styles.css                 shared styles for all pages
-topics/<slug>.html         one page per topic
+index.html                      landing page (cards + search filter)
+styles.css                      shared styles for all pages
+topics/<slug>.html              one page per topic
 templates/topic-template.html   skeleton to copy for new topics
-tests/check_site.py        dev-only structure + link checker (uv run; --online for link health)
-tests/test_check_site.py   self-tests for the checker
-LEARNINGS.md               link-verification pitfalls — read before researching resources
+tests/check_site.py             structure checks, house-style warnings, link health (uv run)
+tests/test_check_site.py        self-tests for the checker
+ARCHITECTURE.md                 why the site is built this way; cluster and edge tables
+LEARNINGS.md                    link-verification pitfalls — read before researching resources
+BACKLOG.md                      the one list of open items and pending owner decisions
+feedback/                       dated reviews: work lists with item IDs
+memory/                         dated summaries of each session's work
+PROMPT.md                       log of the prompts that shaped the repo
+README.md                       what the site is and how to preview, check and deploy it
 ```

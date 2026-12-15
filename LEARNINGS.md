@@ -151,15 +151,20 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   laureate's lecture script (`kyotoprize.org/wp-content/uploads/2019/07/<year>_<A|B|C>.pdf`,
   C = Arts and Philosophy) and the Tanner Lectures host their texts. The Kyoto files are
   bilingual OCR with the Japanese first — Habermas's English starts on page 13 — so say where.
-- **Free-copy rule.** Link single canonical papers and essays hosted by their author, a
-  university or a legitimate public archive. Don't link scans of whole in-print books or
-  chapters, or copies stamped with JSTOR's "personal use only" terms on a course page. Link the
-  publisher or JSTOR record instead and flag the cost.
+- **Free-copy rule** — now golden rule 6 in `CLAUDE.md`. The cases that tested it: scans of
+  whole in-print books or chapters on course sites, and copies stamped with JSTOR's "personal use
+  only" terms. Link the publisher or JSTOR record instead and state the cost.
 
 ## Content pitfalls
 
 - **Descriptions go stale when they count things.** "The four sibling pages" stayed in two
   descriptions after a fifth page was added. Don't hard-code counts of other pages.
+- **A rule nobody can count is a rule that drifts.** "2–4 sentences" and "one line" were in the
+  contract from the start and no page met them by December 2026, while every rule that showed an
+  HTML example had held. When adding a rule, give it an example or a checker limit — and set the
+  limit at what good pages already do, not at an ideal none of them meets.
+- **A regex `\S` matches a quote.** `content="[^"]*\S[^"]*"` accepted an empty attribute by
+  letting `\S` consume the closing quote. Exclude the delimiter explicitly: `[^"\s]`.
 - **People die; descriptions say "is".** Habermas died on 14 March 2026, which only turned up
   because the Kyoto Prize's notice appeared while verifying his lecture. When a page names
   living thinkers, look for an obituary (the SEP now reads "b. 1929, d. 2026").
@@ -176,9 +181,11 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   and date it in the source line; keep an older recording in the note if it's still the classic.
   The public videos are often from a different term than the page (CS234 is Winter 2026 on its
   site, but its public lectures are Spring 2024), so date the videos separately in the note.
-- **The landing search is a substring match.** Short queries hit inside words: `ppo` already
-  matches "support" (ML) and "opposition" (Structuralism). Pick distinctive queries such as
-  `grpo` when checking that a new card's tags work.
+- **The landing search treats short queries differently.** It used to be a substring match
+  throughout, so `ppo` matched "support" and "opposition", and `ai` matched 16 of 21 cards. Since
+  2026-12-15 a query of three characters or fewer must match the start of a word; longer queries
+  are still substring matches, so a four-letter fragment can still hit inside a word. When
+  checking a new card's tags, try one acronym and one distinctive longer query such as `grpo`.
 - **Fast-moving fields need a date check on every refresh**: Ethereum upgrades (Pectra, Fusaka),
   regulation (MiCA, the GENIUS Act), rebrands (MakerDAO → Sky, LM Arena → Arena AI) and retired
   courses (Coursera's MLOps specialization) all changed after the pages were written. Whole

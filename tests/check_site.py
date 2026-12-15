@@ -7,7 +7,7 @@ Python standard library, so it runs anywhere:
 
     uv run tests/check_site.py                  # offline checks (fast; what CI should run)
     uv run tests/check_site.py --warnings       # also list every house-style warning
-    uv run tests/check_site.py --warnings rl    # ... only for pages whose name contains "rl"
+    uv run tests/check_site.py --warnings world # ... only pages whose name contains "world"
     uv run tests/check_site.py --report         # cross-page reports (duplicates, search tags)
     uv run tests/check_site.py --online         # also fetch every external link (slow)
 
