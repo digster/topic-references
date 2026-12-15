@@ -5,8 +5,11 @@ This is NOT part of the site and is never shipped — it just gives a quick
 sanity check that the hand-maintained links stay consistent. It uses only the
 Python standard library, so it runs anywhere:
 
-    uv run tests/check_site.py            # offline checks (fast; what CI should run)
-    uv run tests/check_site.py --online   # also fetch every external link (slow)
+    uv run tests/check_site.py                  # offline checks (fast; what CI should run)
+    uv run tests/check_site.py --warnings       # also list every house-style warning
+    uv run tests/check_site.py --warnings rl    # ... only for pages whose name contains "rl"
+    uv run tests/check_site.py --report         # cross-page reports (duplicates, search tags)
+    uv run tests/check_site.py --online         # also fetch every external link (slow)
 
 Offline checks (always run):
   1. Every topics/<slug>.html is linked from index.html (no orphan pages).
@@ -24,6 +27,32 @@ Offline checks (always run):
   8. Level pills use data-level beginner|intermediate|advanced, and the label
      text matches the value.
   9. No resource URL is listed twice on the same page.
+ 10. Section headings are the seven named in CLAUDE.md, in that order, once each.
+ 11. The description block exists and comes before the first resource section.
+ 12. No template leftovers: no {{PLACEHOLDER}} and no HTML comments.
+ 13. The <head> has a favicon and a meta description, <title> is
+     "<h1> — Topic References", and the page ends with the site footer.
+ 14. Every resource row has a source line and a note.
+ 15. Cross-link rows sit in Further Reading only, after every external row.
+ 16. The page is self-contained: no <script>, no <style>, no external assets.
+ 17. A sibling linked from the prerequisites box is also cross-linked in a row
+     (so reciprocity, which reads rows, still describes every internal link).
+ 18. Landing cards: one per page, <h3> equal to the page's <h1>, and non-empty
+     lower-case data-tags.
+
+House-style warnings (never change the exit code; a count is always printed,
+`--warnings` lists them). These are the CLAUDE.md rules that carry a number —
+a number with no check behind it is a rule that drifts:
+  - description longer than 200 words or 2 paragraphs;
+  - a note longer than 45 words;
+  - level pills: required on every external row outside Tools, never in Tools;
+  - cross-link rows not in landing-page order;
+  - a section over 15 rows, or a page over 60 external rows;
+  - a landing card with more than 80 tag words.
+
+Reports (`--report`) list things worth a look that are not errors: the same
+URL as a row on more than one page (and whether its level or title differ),
+and search-tag words that never appear on the page they lead to.
 
 Online mode (--online) additionally fetches every unique external URL and
 sorts the results into:
@@ -76,6 +105,30 @@ COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 # The source text that marks a row as an internal cross-link (CLAUDE.md).
 ON_THIS_SITE = "— on this site"
 LEVELS = {"beginner", "intermediate", "advanced"}
+
+# The seven resource sections, in the only order a page may use them (CLAUDE.md,
+# "Resource sections"). A page may omit any of them, never reorder or rename.
+SECTIONS = [
+    "📚 Books",
+    "📄 Papers & Primary References",
+    "✍️ Articles & Blog Posts",
+    "🎥 Videos & Talks",
+    "🎓 Courses & Tutorials",
+    "🔧 Tools & Interactive",
+    "🔗 Further Reading / Going Deeper",
+]
+TOOLS = SECTIONS[5]
+FURTHER = SECTIONS[6]
+TITLE_SUFFIX = " — Topic References"
+
+# House-style limits (CLAUDE.md). Each is the point at which the checker warns;
+# the prose in CLAUDE.md asks for a little less, so there is some slack.
+DESCRIPTION_MAX_WORDS = 200
+DESCRIPTION_MAX_PARAGRAPHS = 2
+NOTE_MAX_WORDS = 45
+SECTION_MAX_ROWS = 15
+PAGE_MAX_ROWS = 60
+TAGS_MAX_WORDS = 80
 # A bare sibling filename, e.g. "machine-learning.html" — no directories.
 SIBLING_RE = re.compile(r"^[a-z0-9-]+\.html$")
 
@@ -127,6 +180,10 @@ class Item:
     source: str = ""
     level: str | None = None  # data-level value; None when the row has no pill
     level_label: str = ""
+    section: str = ""  # text of the <h2> this row sits under ("" if none)
+    note: str = ""  # text of the note, inline links included
+    has_source: bool = False  # the row has a res-source element at all
+    has_note: bool = False  # the row has a resource-note element at all
 
 
 @dataclass
@@ -136,31 +193,79 @@ class Page:
     anchors: list[Anchor] = field(default_factory=list)
     items: list[Item] = field(default_factory=list)
     updated: str = ""
+    title: str = ""  # text of <title>
+    h1: str = ""  # text of the page's <h1>
+    sections: list[tuple[str, int]] = field(default_factory=list)  # (<h2> text, line)
+    description_line: int = 0  # line of the description block; 0 if absent
+    description: str = ""  # description text, prerequisites box excluded
+    description_paragraphs: int = 0
+    prereq_links: list[Anchor] = field(default_factory=list)  # anchors inside the prereq box
+
+
+@dataclass
+class Card:
+    """One landing-page card: <a class="topic-card"> in index.html."""
+
+    href: str  # e.g. "topics/machine-learning.html"
+    tags: str  # raw data-tags value
+    title: str = ""  # <h3> text
+    blurb: str = ""  # <p> text
+    line: int = 0
+
+    @property
+    def page(self) -> str:
+        """The topic filename this card points at, e.g. "machine-learning.html"."""
+        return self.href.rsplit("/", 1)[-1]
 
 
 class _PageParser(HTMLParser):
-    """Collect every anchor and every resource row from a topic page.
+    """Collect what the checks need from a topic page in one pass.
 
     Resource rows never nest, so a flag plus the currently captured field is
-    enough state; comments are ignored by HTMLParser itself.
+    enough state; comments are ignored by HTMLParser itself. Three regions are
+    tracked by a flag each — the description <section>, the prerequisites
+    <div> inside it, and the current resource row — because none of them nests
+    inside another of its own kind.
     """
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.page = Page()
         self._item: Item | None = None
-        self._capture: str | None = None  # "title" | "source" | "level" | "updated"
+        # "title" | "source" | "level" | "note" | "updated" | "h1" | "h2" | "doctitle"
+        self._capture: str | None = None
+        self._section = ""  # heading of the resource section being read
+        self._h2 = ""  # text of the <h2> being read
+        self._in_description = False
+        self._in_prereq = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: (v or "") for k, v in attrs}
         classes = a.get("class", "").split()
         line = self.getpos()[0]
         if tag == "a":
-            self.page.anchors.append(Anchor(a.get("href", ""), a.get("target", ""), a.get("rel", ""), line))
+            anchor = Anchor(a.get("href", ""), a.get("target", ""), a.get("rel", ""), line)
+            self.page.anchors.append(anchor)
+            if self._in_prereq:
+                self.page.prereq_links.append(anchor)
+        if tag == "title":
+            self._capture = "doctitle"
+        elif tag == "h1":
+            self._capture = "h1"
+        elif tag == "h2":
+            self._h2 = ""
+            self._capture = "h2"
+        elif tag == "section" and "description" in classes:
+            self._in_description = True
+            self.page.description_line = line
+        elif tag == "div" and "prereq" in classes:
+            self._in_prereq = True
+        elif tag == "p" and self._in_description and not self._in_prereq:
+            self.page.description_paragraphs += 1
         if tag == "p" and "last-updated" in classes:
             self._capture = "updated"
         elif tag == "li" and "resource-item" in classes:
-            self._item = Item(line=line)
+            self._item = Item(line=line, section=self._section)
         elif self._item is not None:
             if tag == "a" and "res-title" in classes:
                 self._item.href = a.get("href", "")
@@ -168,30 +273,56 @@ class _PageParser(HTMLParser):
                 self._item.rel = a.get("rel", "")
                 self._capture = "title"
             elif tag == "span" and "res-source" in classes:
+                self._item.has_source = True
                 self._capture = "source"
             elif tag == "span" and "level" in classes:
                 self._item.level = a.get("data-level", "")
                 self._capture = "level"
+            elif tag == "p" and "resource-note" in classes:
+                self._item.has_note = True
+                self._capture = "note"
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "li" and self._item is not None:
             self.page.items.append(self._item)
             self._item = None
             self._capture = None
-        elif (tag == "a" and self._capture == "title") or (
-            tag in ("span", "p") and self._capture in ("source", "level", "updated")
+        elif tag == "h2" and self._capture == "h2":
+            self._section = " ".join(self._h2.split())
+            self.page.sections.append((self._section, self.getpos()[0]))
+            self._capture = None
+        elif tag == "section" and self._in_description:
+            self._in_description = False
+        elif tag == "div" and self._in_prereq:
+            self._in_prereq = False
+        elif (
+            (tag == "a" and self._capture == "title")
+            or (tag in ("span", "p") and self._capture in ("source", "level", "updated"))
+            or (tag == "p" and self._capture == "note")  # a note ends at </p>, not at an inline tag
+            or (tag == "h1" and self._capture == "h1")
+            or (tag == "title" and self._capture == "doctitle")
         ):
             self._capture = None
 
     def handle_data(self, data: str) -> None:
         if self._capture == "updated":
             self.page.updated += data
+        elif self._capture == "doctitle":
+            self.page.title += data
+        elif self._capture == "h1":
+            self.page.h1 += data
+        elif self._capture == "h2":
+            self._h2 += data
         elif self._item is not None and self._capture == "title":
             self._item.title += data
         elif self._item is not None and self._capture == "source":
             self._item.source += data
         elif self._item is not None and self._capture == "level":
             self._item.level_label += data
+        elif self._item is not None and self._capture == "note":
+            self._item.note += data
+        elif self._in_description and not self._in_prereq:
+            self.page.description += data
 
 
 def parse_page(html: str) -> Page:
@@ -203,8 +334,53 @@ def parse_page(html: str) -> Page:
         it.title = " ".join(it.title.split())
         it.source = " ".join(it.source.split())
         it.level_label = " ".join(it.level_label.split())
+        it.note = " ".join(it.note.split())
     page.updated = " ".join(page.updated.split())
+    page.title = " ".join(page.title.split())
+    page.h1 = " ".join(page.h1.split())
+    page.description = " ".join(page.description.split())
     return page
+
+
+class _IndexParser(HTMLParser):
+    """Collect the landing-page cards, in source order."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.cards: list[Card] = []
+        self._card: Card | None = None
+        self._capture: str | None = None  # "title" | "blurb"
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {k: (v or "") for k, v in attrs}
+        if tag == "a" and "topic-card" in a.get("class", "").split():
+            self._card = Card(href=a.get("href", ""), tags=a.get("data-tags", ""), line=self.getpos()[0])
+        elif self._card is not None and tag == "h3":
+            self._capture = "title"
+        elif self._card is not None and tag == "p":
+            self._capture = "blurb"
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._card is not None:
+            self._card.title = " ".join(self._card.title.split())
+            self._card.blurb = " ".join(self._card.blurb.split())
+            self.cards.append(self._card)
+            self._card = None
+        if tag in ("h3", "p"):
+            self._capture = None
+
+    def handle_data(self, data: str) -> None:
+        if self._card is not None and self._capture == "title":
+            self._card.title += data
+        elif self._card is not None and self._capture == "blurb":
+            self._card.blurb += data
+
+
+def parse_index(index_html: str) -> list[Card]:
+    """Parse index.html into its cards, in the order they appear."""
+    parser = _IndexParser()
+    parser.feed(strip_comments(index_html))
+    return parser.cards
 
 
 def is_external(href: str) -> bool:
@@ -236,14 +412,97 @@ def check_skeleton(name: str, html: str) -> list[str]:
     return problems
 
 
+def check_structure(name: str, html: str, page: Page) -> list[str]:
+    """Checks 10–17: the parts of the CLAUDE.md contract that are pure structure.
+
+    Every one of these held on all 21 pages before it was enforced; the point of
+    checking them is to keep it that way, not to find anything today.
+    """
+    problems: list[str] = []
+    body = strip_comments(html)
+
+    # 10: section headings — known names, canonical order, no repeats.
+    last = -1
+    for heading, line in page.sections:
+        if heading not in SECTIONS:
+            problems.append(f"{name}:{line}: unknown section heading {heading!r}")
+            continue
+        pos = SECTIONS.index(heading)
+        if pos == last:
+            problems.append(f"{name}:{line}: section {heading!r} appears twice")
+        elif pos < last:
+            problems.append(f"{name}:{line}: section {heading!r} is out of order")
+        last = max(last, pos)
+
+    # 11: description first.
+    if not page.description_line:
+        problems.append(f"{name}: missing the description block")
+    elif page.sections and page.description_line > page.sections[0][1]:
+        problems.append(f"{name}: the description must come before the first resource section")
+
+    # 12: template leftovers. Comments are looked for in the raw HTML, since
+    # everything else here reads the comment-stripped copy.
+    if "{{" in body:
+        problems.append(f"{name}: an unfilled {{{{PLACEHOLDER}}}} is left on the page")
+    if COMMENT_RE.search(html):
+        problems.append(f"{name}: HTML comments left on the page (remove the template's comments)")
+
+    # 13: head and footer.
+    if not re.search(r"<link[^>]+rel=\"icon\"", body):
+        problems.append(f"{name}: missing the favicon <link>")
+    if not re.search(r"<meta\s+name=\"description\"\s+content=\"\s*[^\"\s][^\"]*\"", body):
+        problems.append(f"{name}: missing a non-empty meta description")
+    if "site-footer" not in body:
+        problems.append(f"{name}: missing the site footer")
+    if page.h1 and page.title != page.h1 + TITLE_SUFFIX:
+        problems.append(f"{name}: <title> should be {page.h1 + TITLE_SUFFIX!r}, not {page.title!r}")
+
+    # 14 & 15: rows.
+    cross_link_seen = False
+    for it in page.items:
+        where = f"{name}:{it.line}"
+        if not it.source:
+            problems.append(f"{where}: row {it.title!r} has no source line")
+        if not it.note:
+            problems.append(f"{where}: row {it.title!r} has no note")
+        if is_cross_link(it):
+            if it.section != FURTHER:
+                problems.append(f"{where}: cross-link to {it.href} must sit in {FURTHER!r}")
+            else:
+                cross_link_seen = True
+        elif it.section == FURTHER and cross_link_seen:
+            problems.append(f"{where}: external row {it.title!r} comes after a cross-link; cross-links go last")
+
+    # 16: self-contained — one shared stylesheet, no script, nothing loaded from elsewhere.
+    if re.search(r"<script\b", body):
+        problems.append(f"{name}: topic pages carry no <script> (the only script is the landing-page filter)")
+    if re.search(r"<style\b|@import", body):
+        problems.append(f"{name}: no inline <style> or @import — styles.css is the one stylesheet")
+    external_asset = re.compile(
+        r"<(?:link|img|iframe|source|video|audio|embed|object)\b[^>]*\b(?:href|src|data)=\"(https?://[^\"]+)\""
+    )
+    for m in external_asset.finditer(body):
+        problems.append(f"{name}: loads an external asset ({m.group(1)}); keep the page self-contained")
+
+    # 17: a sibling named in the prerequisites box must also be a cross-link row.
+    linked = cross_link_targets(page)
+    for a in page.prereq_links:
+        if SIBLING_RE.match(a.href) and a.href not in linked:
+            problems.append(
+                f"{name}:{a.line}: the prerequisites box links {a.href}, which has no cross-link row in {FURTHER!r}"
+            )
+    return problems
+
+
 def check_page(name: str, html: str, siblings: set[str]) -> list[str]:
-    """Checks 3–6, 8 and 9 for one topic page.
+    """Checks 3–6 and 8–17 for one topic page.
 
     `siblings` is the set of topic filenames that exist, so cross-links to a
     page that doesn't exist are caught here rather than 404ing in a browser.
     """
     problems = check_skeleton(name, html)
     page = parse_page(html)
+    problems += check_structure(name, html, page)
     own = name.rsplit("/", 1)[-1]
 
     # 3 (date): "Last updated:" must hold a real calendar date.
@@ -320,6 +579,201 @@ def check_reciprocity(graph: dict[str, set[str]]) -> list[str]:
             if dst in graph and src not in graph[dst]:
                 problems.append(f"topics/{src} links {dst}, but topics/{dst} does not link back")
     return problems
+
+
+def check_cards(cards: list[Card], pages: dict[str, Page]) -> list[str]:
+    """Check 18: the landing cards agree with the pages they point at.
+
+    `pages` maps a topic filename ("machine-learning.html") to its parsed page.
+    """
+    problems: list[str] = []
+    seen: dict[str, int] = {}
+    for card in cards:
+        where = f"index.html:{card.line}"
+        if card.page in seen:
+            problems.append(f"{where}: second card for {card.href} (first on line {seen[card.page]})")
+        seen.setdefault(card.page, card.line)
+        if not card.tags.strip():
+            problems.append(f"{where}: card for {card.href} has no data-tags")
+        elif card.tags != card.tags.lower():
+            problems.append(f"{where}: data-tags for {card.href} must be lower-case")
+        page = pages.get(card.page)
+        if page is not None and page.h1 and card.title != page.h1:
+            problems.append(f"{where}: card title {card.title!r} differs from the page's <h1> {page.h1!r}")
+    return problems
+
+
+# --------------------------------------------------------------------------
+# House-style warnings — the CLAUDE.md rules that carry a number
+# --------------------------------------------------------------------------
+
+# Rule key -> the line printed in the summary. Order here is the print order.
+WARNING_RULES = {
+    "pill": "level pill missing outside Tools, or present in Tools",
+    "note": f"note longer than {NOTE_MAX_WORDS} words",
+    "description": f"description over {DESCRIPTION_MAX_WORDS} words or {DESCRIPTION_MAX_PARAGRAPHS} paragraphs",
+    "order": "cross-link rows not in landing-page order",
+    "size": f"section over {SECTION_MAX_ROWS} rows, or page over {PAGE_MAX_ROWS} external rows",
+    "tags": f"landing card with more than {TAGS_MAX_WORDS} tag words",
+}
+
+
+@dataclass
+class Warning_:
+    """One house-style warning. (Trailing underscore: `Warning` is a builtin.)"""
+
+    where: str  # "topics/x.html:123" or "index.html:45"
+    rule: str  # a key of WARNING_RULES
+    message: str
+
+
+def page_warnings(name: str, page: Page, card_order: list[str]) -> list[Warning_]:
+    """House-style warnings for one topic page.
+
+    `card_order` is the list of topic filenames in landing-page order; cross-link
+    rows are expected to follow it (CLAUDE.md, "Cross-linking").
+    """
+    out: list[Warning_] = []
+
+    # Description: the block that has grown most, and the reader scrolls past it
+    # on a phone before reaching a single resource.
+    words = len(page.description.split())
+    if words > DESCRIPTION_MAX_WORDS or page.description_paragraphs > DESCRIPTION_MAX_PARAGRAPHS:
+        out.append(
+            Warning_(name, "description", f"description is {words} words in {page.description_paragraphs} paragraph(s)")
+        )
+
+    external = [it for it in page.items if not is_cross_link(it)]
+    for it in external:
+        where = f"{name}:{it.line}"
+        n = len(it.note.split())
+        if n > NOTE_MAX_WORDS:
+            out.append(Warning_(where, "note", f"note on {it.title!r} is {n} words"))
+        # Pills: a level means something for a thing you read, watch or take;
+        # it means little for a library or a dashboard.
+        if it.section == TOOLS and it.level is not None:
+            out.append(Warning_(where, "pill", f"Tools row {it.title!r} carries a level pill"))
+        elif it.section != TOOLS and it.level is None:
+            out.append(Warning_(where, "pill", f"{it.title!r} has no level pill"))
+
+    # Size: a soft ceiling, set at what the largest good pages already are.
+    per_section: dict[str, int] = {}
+    for it in external:
+        per_section[it.section] = per_section.get(it.section, 0) + 1
+    for section, n in per_section.items():
+        if n > SECTION_MAX_ROWS:
+            out.append(Warning_(name, "size", f"{section!r} has {n} rows"))
+    if len(external) > PAGE_MAX_ROWS:
+        out.append(Warning_(name, "size", f"page has {len(external)} external rows"))
+
+    # Cross-link order: the landing page's order is the cluster's learning path.
+    links = [it.href for it in page.items if is_cross_link(it) and it.href in card_order]
+    if links != sorted(links, key=card_order.index):
+        out.append(Warning_(name, "order", "cross-link rows are not in landing-page order"))
+    return out
+
+
+def card_warnings(cards: list[Card]) -> list[Warning_]:
+    """House-style warnings for the landing cards."""
+    out: list[Warning_] = []
+    for card in cards:
+        n = len(card.tags.split())
+        if n > TAGS_MAX_WORDS:
+            out.append(Warning_(f"index.html:{card.line}", "tags", f"card for {card.page} has {n} tag words"))
+    return out
+
+
+def print_warnings(warnings: list[Warning_], show: str | None) -> None:
+    """Print the warning summary, and the full list when `show` is not None.
+
+    `show` is the --warnings argument: None (summary only), "" (list all), or a
+    substring that the warning's location must contain (list one page).
+    """
+    if not warnings:
+        print("✓ No house-style warnings.")
+        return
+    places = {w.where.split(":")[0] for w in warnings}
+    print(f"⚠ {len(warnings)} house-style warning(s) in {len(places)} file(s) — list them with --warnings [page]:")
+    for rule, label in WARNING_RULES.items():
+        n = sum(1 for w in warnings if w.rule == rule)
+        if n:
+            print(f"  {n:4d}  {label}")
+    if show is None:
+        return
+    chosen = [w for w in warnings if show in w.where or (w.rule == "tags" and show in w.message)]
+    print(f"\n{len(chosen)} warning(s)" + (f" matching {show!r}:" if show else ":"))
+    for w in sorted(chosen, key=lambda w: (w.where.split(":")[0], list(WARNING_RULES).index(w.rule))):
+        print(f"  - {w.where}: {w.message}")
+
+
+# --------------------------------------------------------------------------
+# Reports — worth a look, never an error
+# --------------------------------------------------------------------------
+
+
+def duplicate_rows(pages: dict[str, Page]) -> list[str]:
+    """Report lines for every external URL that is a full row on more than one page.
+
+    CLAUDE.md asks for one home per resource; a hinge work may be on two pages
+    when each note says what that page takes from it, which only a reader can
+    judge — hence a report, not a warning. Level and title differences are
+    flagged because the same resource should be described the same way.
+    """
+    by_url: dict[str, list[tuple[str, Item]]] = {}
+    for name, page in pages.items():
+        for it in page.items:
+            if is_external(it.href):
+                by_url.setdefault(it.href.rstrip("/"), []).append((name, it))
+    lines: list[str] = []
+    for url, rows in sorted(by_url.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        if len({name for name, _ in rows}) < 2:
+            continue
+        notes = []
+        if len({it.level for _, it in rows}) > 1:
+            notes.append("levels differ")
+        if len({it.title for _, it in rows}) > 1:
+            notes.append("titles differ")
+        lines.append(f"  {url}" + (f"   [{', '.join(notes)}]" if notes else ""))
+        for name, it in rows:
+            lines.append(f"      {name:<52} {it.level or '-':<13} {it.title}")
+    return lines
+
+
+def tag_report(cards: list[Card], raw: dict[str, str]) -> list[str]:
+    """Report lines for search-tag words a page never mentions.
+
+    `raw` maps a topic filename to its HTML. The comparison is word by word,
+    so it is a prompt to look, not a verdict: a synonym or acronym is a fair
+    tag, and a phrase whose words appear separately is not caught.
+    """
+    lines: list[str] = []
+    for card in cards:
+        html = raw.get(card.page)
+        if html is None:
+            continue
+        text = re.sub(r"[^a-z0-9]+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", html)).lower())
+        hrefs = " ".join(re.findall(r'href="([^"]+)"', html)).lower()
+        squashed = text.replace(" ", "")
+        missing = []
+        for tag in dict.fromkeys(card.tags.split()):
+            norm = re.sub(r"[^a-z0-9]+", " ", tag).strip()
+            if not norm or len(norm) < 3:
+                continue  # one- and two-letter tags are acronyms; nothing to compare
+            if norm in text or tag in hrefs or norm.rstrip("s") in text or norm.replace(" ", "") in squashed:
+                continue
+            missing.append(tag)
+        if missing:
+            lines.append(f"  {card.page}: {' '.join(missing)}")
+    return lines
+
+
+def print_report(pages: dict[str, Page], cards: list[Card], raw: dict[str, str]) -> None:
+    dup = duplicate_rows(pages)
+    print("\nSame URL as a row on more than one page (one home per resource — CLAUDE.md):")
+    print("\n".join(dup) if dup else "  none")
+    tags = tag_report(cards, raw)
+    print("\nSearch-tag words that never appear on the page (synonyms are fine; check the rest):")
+    print("\n".join(tags) if tags else "  none")
 
 
 # --------------------------------------------------------------------------
@@ -537,6 +991,15 @@ def run_online(pages: dict[str, Page], workers: int = 8) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--online", action="store_true", help="also fetch every external link (slow)")
+    ap.add_argument(
+        "--warnings",
+        nargs="?",
+        const="",
+        default=None,
+        metavar="PAGE",
+        help="list every house-style warning, or only those for pages whose name contains PAGE",
+    )
+    ap.add_argument("--report", action="store_true", help="print the cross-page reports (duplicate rows, search tags)")
     args = ap.parse_args(argv)
 
     if not INDEX.is_file():
@@ -544,9 +1007,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     errors: list[str] = []
-    index_html = strip_comments(INDEX.read_text(encoding="utf-8"))
+    raw_index = INDEX.read_text(encoding="utf-8")
+    index_html = strip_comments(raw_index)
     linked = linked_topics(index_html)
     present = existing_topics()
+    cards = parse_index(raw_index)
+    card_order = [c.page for c in cards]
 
     # 1 & 2: cross-check index links against files on disk.
     for missing in sorted(linked - present):
@@ -554,15 +1020,22 @@ def main(argv: list[str] | None = None) -> int:
     for orphan in sorted(present - linked):
         errors.append(f"topics/{orphan} exists but is not linked from index.html")
 
-    # 3–6, 8, 9 per page; 7 across pages.
+    # 3–6 and 8–17 per page; 7 and 18 across pages. Warnings are gathered in
+    # the same pass and never affect the exit code.
     pages: dict[str, Page] = {}
+    by_file: dict[str, Page] = {}
+    raw: dict[str, str] = {}
     graph: dict[str, set[str]] = {}
+    warnings: list[Warning_] = []
     for fname in sorted(present):
-        html = (TOPICS_DIR / fname).read_text(encoding="utf-8")
+        html = raw[fname] = (TOPICS_DIR / fname).read_text(encoding="utf-8")
         errors += check_page(f"topics/{fname}", html, present)
-        page = pages[f"topics/{fname}"] = parse_page(html)
+        page = pages[f"topics/{fname}"] = by_file[fname] = parse_page(html)
         graph[fname] = cross_link_targets(page)
+        warnings += page_warnings(f"topics/{fname}", page, card_order)
     errors += check_reciprocity(graph)
+    errors += check_cards(cards, by_file)
+    warnings += card_warnings(cards)
 
     if errors:
         print(f"✗ {len(errors)} problem(s) found:\n")
@@ -571,6 +1044,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         edges = sum(len(v) for v in graph.values()) // 2
         print(f"✓ OK — {len(present)} topic page(s), all linked and well-formed; {edges} reciprocal cross-link pair(s).")
+    print_warnings(warnings, args.warnings)
+    if args.report:
+        print_report(pages, cards, raw)
 
     failed = run_online(pages) if args.online else 0
     return 1 if errors or failed else 0
