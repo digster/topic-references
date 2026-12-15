@@ -741,3 +741,21 @@ ships on a guessed URL.
   crypto cluster mentions FTX.
 - **Owner decisions (7)**, new-topic suggestions (8) and checker ideas (9).
 
+---
+
+## 2026-12-15 — Review of the project's `CLAUDE.md` (feedback document only)
+
+> Similarly, also give a feedback/improvements for the project's claude file. Do not update it
+> yet.
+
+`CLAUDE.md` was read against what the repo actually does and the findings were written to
+`feedback/2026-12-15-claude-md-review.md`. `CLAUDE.md` itself was not changed.
+
+The main finding: rules that are specific, show the exact shape and are checked have held on all
+21 pages; rules stated as an adjective or a bare number (description and note length, "optional"
+pills, open-ended search tags, what `Last updated` means) have drifted. The document also lists
+situations the file does not cover (refreshes, overlap between pages, freshness, where
+documentation and courses go), statements in it that are stale, a housekeeping section that
+depends on a file outside the repo, eleven rules the checker could enforce today, and nine
+decisions for the owner.
+
