@@ -707,3 +707,37 @@ Sora mention on the Generative AI page. Each was checked before anything changed
 The transient errors from the sweep were rechecked. Scholarpedia, algorithmsbook.com, otexts.com
 and bishopbook.com load again; image-net.org refuses this environment but still resolves and is
 archived, so it is listed for a browser check.
+
+---
+
+## 2026-12-15 — Editorial review of every topic (feedback document only, no site changes)
+
+> Think of yourself as an editor and go through the repo and see if there are any improvements or
+> updates that can be done to the various topics. Do not edit but create a new feedback
+> document/artifact which can be worked on by an AI model later on to act on the feedback.
+
+All 21 topic pages, the landing page and the docs were read as an editor would read them, and the
+findings were written up as a work list at `feedback/2026-12-15-editorial-review.md`. No topic
+page, `index.html`, `styles.css`, the template or the checker was changed.
+
+The document is built for a later session to act on: every item has an ID, a priority and a
+checkbox, and an evidence label — `[Checked]` (confirmed against a live source on the day) or
+`[Lead]` (unverified). Candidate resources are named but deliberately not linked, so nothing
+ships on a guessed URL.
+
+- **Corrections (12):** a figure count on the LLM page that contradicts the Transformers page and
+  the book's own site; an editor's "check whether…" left in a bank-page note; the Yellow Paper
+  called "the authority" although its repo says it is out of date; an "HTTP-only" note for a site
+  that now serves HTTPS; Gitcoin described as it was before its 2025 wind-down; a newer PyTorch
+  edition of Géron's book; and six smaller ones.
+- **Refresh calendar (7):** Willison's year-in-review, *Algorithms for Optimization* 2nd ed.
+  (5 January 2027), Ethereum's Glamsterdam upgrade (tentatively 26 January 2027, four pages),
+  course terms, and the annual reports.
+- **Site-wide (18):** three level-pill conventions; cross-links ordered by creation date;
+  descriptions and notes that have outgrown the contract's limits; 11 rows shared by the
+  Transformers and LLM pages; Coursera cost claims after the audit option changed; search tags
+  with no matching content; five links that can move to HTTPS.
+- **Page by page:** gaps and candidates for all 21 pages, the largest being that no page in the
+  crypto cluster mentions FTX.
+- **Owner decisions (7)**, new-topic suggestions (8) and checker ideas (9).
+

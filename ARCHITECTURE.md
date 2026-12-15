@@ -20,6 +20,7 @@ topic-references/
 ├── LEARNINGS.md              # hard-won pitfalls, mostly about verifying links
 ├── README.md / PROMPT.md / LICENSE
 ├── .nojekyll                 # serve files as-is on GitHub Pages
+├── feedback/                 # dated editorial reviews: work lists for a later session, not site content
 └── memory/                   # dated work summaries
 ```
 
