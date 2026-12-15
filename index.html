@@ -47,8 +47,10 @@
          The grid is `auto-fill minmax(250px, 1fr)`, so cards flow in source
          order across 3 / 2 / 1 columns; source adjacency is what keeps a
          cluster reading as a block at every width.
-         The data-tags attribute feeds the search filter (lowercase keywords /
-         synonyms, space-separated).
+         The data-tags attribute feeds the search filter: lowercase,
+         space-separated. A tag is another name for the topic (synonym,
+         acronym) or the name of something a row on the page covers — see
+         CLAUDE.md, "Landing page".
          Pattern:
            <a class="topic-card" href="topics/<slug>.html" data-tags="kw1 kw2">
              <h3>Title</h3>
@@ -186,6 +188,15 @@
     Client-side search filter.
     Works purely on the static DOM (no fetch), so the page filters correctly
     whether opened via file:// locally or served from GitHub Pages.
+
+    Matching depends on the length of the query:
+      - 4 characters or more: a plain substring match, so "chain" finds
+        "blockchain" and "currency" finds "cryptocurrency".
+      - 3 characters or fewer: the query must match the START of a word.
+        Short queries are nearly always acronyms ("ai", "rl", "nft"), and a
+        substring match finds those inside unrelated words — "ai" used to
+        return 16 of 21 cards because of "blockchain", "training" and
+        "constraint".
   -->
   <script>
     (function () {
@@ -200,12 +211,26 @@
         return (card.textContent + " " + tags).toLowerCase();
       });
 
+      // Longest query that is treated as an acronym (matched at word starts only).
+      const SHORT_QUERY = 3;
+
+      // Returns a test function for one query. A "word start" is the start of
+      // the text or any position after a character that is not a letter or a
+      // digit, so "learning" in "q-learning" and "2" in "layer 2" both count.
+      function matcher(q) {
+        if (q.length > SHORT_QUERY) return (hay) => hay.includes(q);
+        const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const wordStart = new RegExp("(^|[^\\p{L}\\p{N}])" + escaped, "u");
+        return (hay) => wordStart.test(hay);
+      }
+
       function render(query) {
         const q = query.trim().toLowerCase();
+        const matches = matcher(q);
         let visible = 0;
 
         cards.forEach((card, i) => {
-          const match = q === "" || haystacks[i].includes(q);
+          const match = q === "" || matches(haystacks[i]);
           card.style.display = match ? "" : "none";
           if (match) visible++;
         });
