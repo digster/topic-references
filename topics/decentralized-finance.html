@@ -21,27 +21,27 @@
 
     <div class="topic-header">
       <h1>Decentralized Finance (DeFi)</h1>
-      <p class="last-updated">Last updated: 2026-09-25</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
       <p>
-        <strong>DeFi</strong> is what happens when you rebuild financial primitives — exchange,
-        lending, margin, derivatives — as public smart contracts instead of companies. An
-        <em>automated market maker</em> replaces the order book with a formula over two token
-        reserves; a lending pool replaces underwriting with over-collateralisation and automatic
-        liquidation; an <em>oracle</em> pipes in the outside prices all of it depends on. Anyone can
-        call any of it, and every protocol can call every other, which is where the phrase "money
-        legos" comes from.
+        DeFi is what happens when you rebuild financial primitives — exchange, lending, margin,
+        derivatives, staking — as public smart contracts instead of companies. An <em>automated
+        market maker</em> replaces the order book with a formula over two token reserves; a lending
+        pool replaces underwriting with over-collateralisation and automatic liquidation; an
+        <em>oracle</em> pipes in the outside prices all of it depends on; a liquid-staking token
+        turns locked stake into something you can trade. Anyone can call any of it, and every
+        protocol can call every other — hence "money legos".
       </p>
       <p>
-        It matters because it is the only part of crypto operating at real scale with real
-        mechanisms worth studying, and because composability turns out to cut both ways: the same
-        property that lets protocols stack lets an attacker chain them together inside a single
-        transaction. Flash loans, oracle manipulation and MEV are not edge cases here, they are the
-        native failure modes. The resources below cover the mechanism design and the exploits as one
-        subject, because that is what they are.
+        It matters because it is the part of crypto operating at real scale with mechanisms worth
+        studying, and because composability cuts both ways: the property that lets protocols stack
+        lets an attacker chain them together inside a single transaction. Flash loans, oracle
+        manipulation and MEV are not edge cases here but the native failure modes, so the resources
+        below treat mechanism design and exploits as one subject.
       </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> smart contracts and how a transaction executes (see
         <a href="ethereum-and-smart-contracts.html">the Ethereum page</a>), plus enough finance
@@ -56,7 +56,7 @@
           <a class="res-title" href="https://www.wiley.com/en-us/DeFi+and+the+Future+of+Finance-p-9781119836018" target="_blank" rel="noopener">DeFi and the Future of Finance</a>
           <span class="res-source">— Campbell R. Harvey, Ashwin Ramachandran &amp; Joey Santoro, Wiley (2021)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The one book on this that a finance academic wrote — problem statement, mechanisms, then risks, without promotion. Paid; the authors' free companion course is <a href="https://www.coursera.org/learn/decentralized-finance-infrastructure-duke" target="_blank" rel="noopener">Decentralized Finance Infrastructure</a> on Coursera.</p>
+          <p class="resource-note">The one book on this that a finance academic wrote — problem statement, mechanisms, then risks, without promotion. Paid; the authors' companion course is <a href="https://www.coursera.org/learn/decentralized-finance-infrastructure-duke" target="_blank" rel="noopener">Decentralized Finance Infrastructure</a> on Coursera.</p>
         </li>
       </ul>
     </section>
@@ -68,7 +68,7 @@
           <a class="res-title" href="https://app.uniswap.org/whitepaper.pdf" target="_blank" rel="noopener">Uniswap v2 Core</a>
           <span class="res-source">— Adams, Zinsmeister &amp; Robinson (2020)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The constant-product AMM specified properly. Short, and the single most load-bearing design in DeFi — read it before any explainer about "liquidity pools".</p>
+          <p class="resource-note">The constant-product AMM specified properly — short, and the most load-bearing design in DeFi. For assets meant to trade at par, Curve's <a href="https://www.curve.finance/files/stableswap-paper.pdf" target="_blank" rel="noopener">StableSwap</a> (2019) flattens the curve near the peg.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://app.uniswap.org/whitepaper-v3.pdf" target="_blank" rel="noopener">Uniswap v3 Core</a>
@@ -119,6 +119,12 @@
           <p class="resource-note">Formal framework for reasoning about composed protocols, and it finds attacks automatically. Where DeFi security stops being pattern-matching and starts being verification.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2404.00644" target="_blank" rel="noopener">SoK: Liquid Staking Tokens (LSTs) and Emerging Trends in Restaking</a>
+          <span class="res-source">— Gogol, Velner, Kraner &amp; Tessone (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Staked tokens made tradable, then pledged again to secure other protocols: a framework for how liquid staking and restaking work and where they fail. The <a href="https://www.esma.europa.eu/sites/default/files/2025-01/EBA-ESMA_crypto_lending_and_staking.pdf" target="_blank" rel="noopener">EBA–ESMA report</a> (2025) is the regulators' view.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://www.bis.org/publ/qtrpdf/r_qt2112b.htm" target="_blank" rel="noopener">DeFi risks and the decentralisation illusion</a>
           <span class="res-source">— Aramonte, Huang &amp; Schrimpf, BIS Quarterly Review (2021)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -140,7 +146,7 @@
           <a class="res-title" href="https://www.govinfo.gov/app/details/PLAW-119publ27" target="_blank" rel="noopener">Guiding and Establishing National Innovation for U.S. Stablecoins (GENIUS) Act</a>
           <span class="res-source">— U.S. Congress, Public Law 119-27 (2025)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The US stablecoin law signed in July 2025: payment stablecoins must be backed at least 1:1 by cash-like reserves and issued by licensed issuers, and are defined as neither securities nor commodities. Read it after the Terra paper to see what its reserve rules rule out.</p>
+          <p class="resource-note">The US stablecoin law signed in July 2025: payment stablecoins must be backed at least 1:1 by cash-like reserves and issued by licensed issuers, and are neither securities nor commodities. Read it after the Terra paper to see what its reserve rules rule out.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2212.06888" target="_blank" rel="noopener">Fundamentals of Perpetual Futures</a>
@@ -155,7 +161,7 @@
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/defi/" target="_blank" rel="noopener">Decentralized Finance (DeFi)</a>
+          <a class="res-title" href="https://ethereum.org/defi/" target="_blank" rel="noopener">Decentralized Finance (DeFi)</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The plain-language overview of what each category of protocol does, with the traditional-finance equivalent named next to it. The right first read.</p>
@@ -173,7 +179,7 @@
           <p class="resource-note">The bridge between the v3 whitepaper and the code — ticks, square-root prices, and why the implementation looks nothing like the equations at first.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/developers/docs/mev/" target="_blank" rel="noopener">Maximal Extractable Value (MEV)</a>
+          <a class="res-title" href="https://ethereum.org/developers/docs/mev/" target="_blank" rel="noopener">Maximal Extractable Value (MEV)</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The maintained explanation of sandwich attacks, backrunning, proposer-builder separation and why MEV is a consensus-layer problem, not just a trading one.</p>
@@ -224,7 +230,7 @@
           <a class="res-title" href="https://www.coursera.org/learn/decentralized-finance-infrastructure-duke" target="_blank" rel="noopener">Decentralized Finance Infrastructure</a>
           <span class="res-source">— Campbell Harvey, Duke University (Coursera)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Free to audit, and the gentler on-ramp of the two: the plumbing explained by a finance professor rather than a cryptographer.</p>
+          <p class="resource-note">The gentler on-ramp of the two: the plumbing explained by a finance professor rather than a cryptographer. First module free; the rest is paid, with financial aid.</p>
         </li>
       </ul>
     </section>
@@ -255,7 +261,7 @@
         <li class="resource-item">
           <a class="res-title" href="https://developers.skyeco.com/" target="_blank" rel="noopener">Sky Protocol Documentation (formerly MakerDAO)</a>
           <span class="res-source">— Sky, protocol documentation</span>
-          <p class="resource-note">The original crypto-collateralised stablecoin, renamed Sky in 2024: DAI now sits beside its successor USDS, and MKR is being upgraded to SKY. Vaults, collateral liquidation and flash minting are all still documented here, with emergency shutdown moved to the archive. Dense, but still the definitive worked example.</p>
+          <p class="resource-note">The original crypto-collateralised stablecoin, renamed Sky in 2024: DAI now sits beside its successor USDS, and SKY beside MKR. Vaults, liquidation and flash minting are still documented here — dense, but the definitive worked example.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.chain.link/" target="_blank" rel="noopener">Chainlink Documentation</a>

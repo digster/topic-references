@@ -56,6 +56,12 @@
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The standard developer's book — accounts, transactions, the EVM, contract patterns and security. Free online under Creative Commons; source at <a href="https://github.com/ethereumbook/ethereumbook" target="_blank" rel="noopener">ethereumbook/ethereumbook</a>. Print is paid.</p>
         </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.hachettebookgroup.com/titles/laura-shin/the-cryptopians/9781541763029/" target="_blank" rel="noopener">The Cryptopians: Idealism, Greed, Lies, and the Making of the First Big Cryptocurrency Craze</a>
+          <span class="res-source">— Laura Shin, PublicAffairs (2022)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">A journalist's history of Ethereum's founding years — Buterin, Hoskinson, Lubin and the people around them. Read it for why the protocol and its culture look the way they do. Paid.</p>
+        </li>
       </ul>
     </section>
 
@@ -63,7 +69,7 @@
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/whitepaper/" target="_blank" rel="noopener">Ethereum Whitepaper</a>
+          <a class="res-title" href="https://ethereum.org/whitepaper/" target="_blank" rel="noopener">Ethereum Whitepaper</a>
           <span class="res-source">— Vitalik Buterin (2014)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The original pitch for a general-purpose blockchain, written before any of it existed. Still the clearest statement of why programmability was the point.</p>
@@ -75,16 +81,22 @@
           <p class="resource-note">The formal specification of the EVM, in full mathematical notation — but frozen at Shanghai (2023), as its repo says. For current behaviour the authority is the executable <a href="https://github.com/ethereum/execution-specs" target="_blank" rel="noopener">execution-layer</a> and <a href="https://github.com/ethereum/consensus-specs" target="_blank" rel="noopener">consensus-layer</a> specs.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/developers/docs/" target="_blank" rel="noopener">Ethereum Developer Documentation</a>
+          <a class="res-title" href="https://ethereum.org/developers/docs/" target="_blank" rel="noopener">Ethereum Developer Documentation</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">The maintained reference for the whole stack, and the correct default answer to most "how does X work" questions. Start with <a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener">accounts</a>, <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener">gas</a> and <a href="https://ethereum.org/en/developers/docs/evm/" target="_blank" rel="noopener">the EVM</a>.</p>
+          <p class="resource-note">The maintained reference for the whole stack, and the correct default answer to most "how does X work" questions. Start with <a href="https://ethereum.org/developers/docs/accounts/" target="_blank" rel="noopener">accounts</a>, <a href="https://ethereum.org/developers/docs/gas/" target="_blank" rel="noopener">gas</a> and <a href="https://ethereum.org/developers/docs/evm/" target="_blank" rel="noopener">the EVM</a>.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener">EIP-20: Token Standard</a>
           <span class="res-source">— Fabian Vogelsteller &amp; Vitalik Buterin (2015)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Six functions and two events that became the interface every fungible token implements. A short, instructive example of how a standard beats a protocol change.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://eips.ethereum.org/EIPS/eip-1559" target="_blank" rel="noopener">EIP-1559: Fee market change for ETH 1.0 chain</a>
+          <span class="res-source">— Buterin et al. (2019)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">How gas is priced since the London upgrade (2021): a base fee that tracks demand and is burned, plus a tip to the block proposer. Roughgarden's analysis, on the DAOs page, checks its incentives.</p>
         </li>
       </ul>
     </section>
@@ -93,7 +105,7 @@
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/developers/docs/smart-contracts/" target="_blank" rel="noopener">Introduction to Smart Contracts</a>
+          <a class="res-title" href="https://ethereum.org/developers/docs/smart-contracts/" target="_blank" rel="noopener">Introduction to Smart Contracts</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">What a contract is, what it can and can't do, and the limitations people usually discover the hard way — no randomness, no scheduled execution, no outside data.</p>
@@ -160,7 +172,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=ei3tDRMjw6k" target="_blank" rel="noopener">Ethereum in 30 minutes</a>
-          <span class="res-source">— Vitalik Buterin, Devcon SEA (Ethereum Foundation)</span>
+          <span class="res-source">— Vitalik Buterin, Devcon SEA (2024)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The whole system explained by its founder in one sitting — what it is, what it's for, and which parts he thinks are still unsolved.</p>
         </li>
@@ -206,6 +218,11 @@
     <section class="resource-section">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://remix.ethereum.org/" target="_blank" rel="noopener">Remix IDE</a>
+          <span class="res-source">— Remix Project, in-browser Solidity IDE</span>
+          <p class="resource-note">Write, compile, deploy and debug a contract in the browser with nothing installed — the usual first IDE, and still the quickest way to try an idea. <a href="https://remix-ide.readthedocs.io/en/latest/" target="_blank" rel="noopener">Documentation</a>.</p>
+        </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.soliditylang.org/en/latest/" target="_blank" rel="noopener">Solidity Documentation</a>
           <span class="res-source">— Solidity team, language documentation</span>
@@ -264,6 +281,12 @@
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Every upgrade from Frontier through the Merge, Dencun, Pectra and Fusaka, each with what it changed. The quickest way to date any tutorial you find — and to see which of its assumptions have since shipped away.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://eth2book.info/" target="_blank" rel="noopener">Upgrading Ethereum</a>
+          <span class="res-source">— Ben Edgington, eth2book.info (continuously updated)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">A technical handbook on Ethereum's proof-of-stake consensus layer — validators, attestations, fork choice, finality — with the specification annotated. The half of the protocol this page otherwise leaves out. Free.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://ethresear.ch/" target="_blank" rel="noopener">Ethereum Research</a>

@@ -99,6 +99,12 @@
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The protocol behind Zcash: a SNARK proves each payment valid without revealing sender, receiver or amount. The canonical privacy application, and the first large deployment of the machinery on this page.</p>
         </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://eprint.iacr.org/2021/370" target="_blank" rel="noopener">Nova: Recursive Zero-Knowledge Arguments from Folding Schemes</a>
+          <span class="res-source">— Kothapalli, Setty &amp; Tzialla, IACR ePrint (2021)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Folding: merge two claims into one without proving either, so long or recursive computations cost far less than proving each step. The paper behind the folding schemes in much recent recursion work.</p>
+        </li>
       </ul>
     </section>
 
@@ -106,7 +112,7 @@
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/zero-knowledge-proofs/" target="_blank" rel="noopener">Zero-Knowledge Proofs</a>
+          <a class="res-title" href="https://ethereum.org/zero-knowledge-proofs/" target="_blank" rel="noopener">Zero-Knowledge Proofs</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">What the guarantee is, what the trade-offs between SNARKs and STARKs are, and where they're actually used. The right orientation before anything heavier.</p>
@@ -142,6 +148,12 @@
           <p class="resource-note">The payoff post that assembles the previous two into a working scheme, including what the trusted setup's "toxic waste" actually is and why it matters.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html" target="_blank" rel="noopener">KZG polynomial commitments</a>
+          <span class="res-source">— Dankrad Feist (2020)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Commit to a whole polynomial with one group element and open it anywhere with one more — and see exactly where the trusted setup comes in. The commitment under PLONK and Ethereum's blobs.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://vitalik.eth.limo/general/2021/01/26/snarks.html" target="_blank" rel="noopener">An approximate introduction to how zk-SNARKs are possible</a>
           <span class="res-source">— Vitalik Buterin (2021)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -152,6 +164,12 @@
           <span class="res-source">— RareSkills</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Walks the whole pipeline — circuit to R1CS to QAP to the final pairing check — with the algebra written out. The best companion to Groth's paper.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://vitalik.eth.limo/general/2022/11/19/proof_of_solvency.html" target="_blank" rel="noopener">Having a safe CEX: proof of solvency and beyond</a>
+          <span class="res-source">— Vitalik Buterin (2022)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">How an exchange can prove it holds enough to cover every customer without revealing their balances, from Merkle sum trees to ZK-SNARKs. The clearest worked application on this page.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://a16zfrontier.com/posts/article/zero-knowledge-canon/" target="_blank" rel="noopener">Zero Knowledge Canon</a>
@@ -201,6 +219,12 @@
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Practitioner-oriented material on circuit programming and applications, including the halo2 and Circom course notes. Aimed at building rather than proving theorems.</p>
         </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://starkware.co/stark-101/" target="_blank" rel="noopener">STARK 101</a>
+          <span class="res-source">— StarkWare, video and notebook course</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">StarkWare's course on writing a STARK prover from scratch — the hands-on route into the STARK branch, as Circom is for SNARKs. Free.</p>
+        </li>
       </ul>
     </section>
 
@@ -238,6 +262,12 @@
     <section class="resource-section">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://home.treasury.gov/news/press-releases/sb0057" target="_blank" rel="noopener">Tornado Cash Delisting</a>
+          <span class="res-source">— U.S. Department of the Treasury (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Treasury lifted its 2022 sanctions on the Tornado Cash mixer in March 2025, citing "novel legal and policy issues". The legal chapter of the privacy story that Zerocash began.</p>
+        </li>
         <li class="resource-item">
           <a class="res-title" href="https://a16zfrontier.com/posts/article/17-misconceptions-about-snarks/" target="_blank" rel="noopener">17 misconceptions about SNARKs (and why they hold us back)</a>
           <span class="res-source">— Justin Thaler, a16z crypto (2023; now a16z Frontier)</span>

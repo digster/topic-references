@@ -21,30 +21,28 @@
 
     <div class="topic-header">
       <h1>Layer 2 and Scaling</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
       <p>
         A blockchain is slow on purpose: every node re-executes every transaction, so throughput is
-        capped by the weakest machine you want to be able to verify the chain. A <strong>layer 2</strong>
-        breaks that trade-off by moving execution off the main chain while still posting enough data
-        back to it that anyone can reconstruct and challenge the result. The dominant design is the
-        <em>rollup</em>, in two flavours — <em>optimistic</em> rollups assume batches are valid and
-        allow a fraud proof during a challenge window, <em>ZK</em> rollups post a validity proof so
-        there is nothing to challenge. Earlier designs moved activity off-chain too — payment
-        channels such as Bitcoin's Lightning Network, and Plasma — but each fit only narrow use
-        cases; rollups generalised them.
+        capped by the weakest machine you want to be able to verify the chain. A layer 2 breaks that
+        trade-off by moving execution off the main chain while still posting enough data back that
+        anyone can reconstruct and challenge the result. The dominant design is the <em>rollup</em>,
+        in two flavours — <em>optimistic</em> rollups assume batches are valid and allow a fraud
+        proof during a challenge window, <em>ZK</em> rollups post a validity proof so there is
+        nothing to challenge.
       </p>
       <p>
-        This is where Ethereum's roadmap actually went: since 2020 the base layer has been optimised
-        to be a settlement and data-availability layer for rollups rather than an execution layer for
-        users, with EIP-4844's blobs cutting L2 costs by orders of magnitude in 2024 and PeerDAS
-        (December 2025) raising blob capacity by letting nodes sample data rather than download all
-        of it. It matters because it
-        determines where applications get deployed, what a transaction costs, and — through
-        sequencers, upgrade keys and escape hatches — how much of the security story is real.
+        This is where Ethereum's roadmap went: since 2020 the base layer has been optimised as a
+        settlement and data-availability layer for rollups, with EIP-4844's blobs cutting L2 costs
+        by orders of magnitude in 2024 and PeerDAS (December 2025) letting nodes sample blob data
+        rather than download it all. It matters because it decides where applications are deployed,
+        what a transaction costs, and — through sequencers, upgrade keys and escape hatches — how
+        much of the security story is real.
       </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> how Ethereum executes transactions and what gas pays for.
         The ZK rollup material is much easier after a first pass at zero-knowledge proofs, but you can
@@ -86,19 +84,19 @@
           <p class="resource-note">Each node custodies and samples only part of every blob's erasure-coded data, so blob capacity can grow without every node downloading everything. Live since the Fusaka upgrade in December 2025 — the first real step of the danksharding plan below.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/developers/docs/scaling/" target="_blank" rel="noopener">Scaling — Ethereum developer docs</a>
+          <a class="res-title" href="https://ethereum.org/developers/docs/scaling/" target="_blank" rel="noopener">Scaling — Ethereum developer docs</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">The maintained map of every approach and how they compare, with dedicated pages on <a href="https://ethereum.org/en/developers/docs/scaling/optimistic-rollups/" target="_blank" rel="noopener">optimistic rollups</a> and <a href="https://ethereum.org/en/developers/docs/scaling/zk-rollups/" target="_blank" rel="noopener">ZK rollups</a>. Start here.</p>
+          <p class="resource-note">The maintained map of every approach and how they compare, with dedicated pages on <a href="https://ethereum.org/developers/docs/scaling/optimistic-rollups/" target="_blank" rel="noopener">optimistic rollups</a> and <a href="https://ethereum.org/developers/docs/scaling/zk-rollups/" target="_blank" rel="noopener">ZK rollups</a>. Start here.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/developers/docs/data-availability/" target="_blank" rel="noopener">Data Availability</a>
+          <a class="res-title" href="https://ethereum.org/developers/docs/data-availability/" target="_blank" rel="noopener">Data Availability</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The problem that decides whether a rollup is a rollup: proving data was actually published without downloading it. Covers sampling and the committee designs.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/roadmap/danksharding/" target="_blank" rel="noopener">Danksharding</a>
+          <a class="res-title" href="https://ethereum.org/roadmap/danksharding/" target="_blank" rel="noopener">Danksharding</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The full plan the blob design is working towards — many more blobs per block, secured by data-availability sampling rather than by every node downloading everything. PeerDAS, above, shipped the sampling; the rest is still roadmap.</p>
@@ -110,10 +108,16 @@
           <p class="resource-note">The TrueBit paper, where interactive dispute resolution — bisecting a disagreement down to a single step — was worked out. Every optimistic rollup's fraud proof is a descendant.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2404.10491" target="_blank" rel="noopener">BoLD: Fast and Cheap Dispute Resolution</a>
+          <span class="res-source">— Alvarez et al., Offchain Labs (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The fraud-proof protocol built to replace Arbitrum's original one: resistant to delay attacks without much more on-chain computation, and with lower staking costs. Where TrueBit's bisection game ended up.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://ethbeat.org/stages" target="_blank" rel="noopener">The Stages Framework</a>
           <span class="res-source">— ETHBEAT (formerly L2BEAT)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Grades each rollup from Stage 0 (controlled by a few entities) to Stage 2 (controlled by code), based on who can override the proof system and how long users get to exit. Grew out of Vitalik Buterin's <a href="https://ethereum-magicians.org/t/proposed-milestones-for-rollups-taking-off-training-wheels/11571" target="_blank" rel="noopener">"training wheels" milestones</a>; the honest answer to "is this L2 actually secured by Ethereum?"</p>
+          <p class="resource-note">Grades each rollup from Stage 0 (controlled by a few entities) to Stage 2 (controlled by code), by who can override the proof system and how long users get to exit. Grew out of Buterin's <a href="https://ethereum-magicians.org/t/proposed-milestones-for-rollups-taking-off-training-wheels/11571" target="_blank" rel="noopener">"training wheels" milestones</a>.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://lightning.network/lightning-network-paper.pdf" target="_blank" rel="noopener">The Bitcoin Lightning Network: Scalable Off-Chain Instant Payments</a>
@@ -134,7 +138,7 @@
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/layer-2/" target="_blank" rel="noopener">Layer 2</a>
+          <a class="res-title" href="https://ethereum.org/layer-2/" target="_blank" rel="noopener">Layer 2</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The user-facing version: what an L2 is, what bridging means, and what you're actually trusting when you move funds onto one.</p>
@@ -158,10 +162,22 @@
           <p class="resource-note">Why "just raise the block size" fails — bandwidth, storage growth and the number of people who can still run a node. The constraint every design on this page is working around.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://dankradfeist.de/ethereum/2019/12/20/data-availability-checks.html" target="_blank" rel="noopener">Data availability checks</a>
+          <span class="res-source">— Dankrad Feist (2019)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">A primer on the problem the blob roadmap exists to solve: how a node can be sure data was published without downloading it, using erasure coding and random sampling. By one of the designers of danksharding.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://vitalik.eth.limo/general/2021/12/06/endgame.html" target="_blank" rel="noopener">Endgame</a>
           <span class="res-source">— Vitalik Buterin (2021)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The argument that block production centralises regardless of the design, so the goal should be keeping <em>validation</em> cheap and censorship-resistant. Shapes how to read every L2's roadmap.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://ethresear.ch/t/based-rollups-superpowers-from-l1-sequencing/15016" target="_blank" rel="noopener">Based rollups—superpowers from L1 sequencing</a>
+          <span class="res-source">— Justin Drake, Ethereum Research (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Let Ethereum's own block proposers sequence a rollup, and it inherits the base layer's liveness and censorship resistance. The post that named "based" rollups — the alternative to a rollup's own sequencer.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://vitalik.eth.limo/general/2022/09/17/layer_3.html" target="_blank" rel="noopener">What kind of layer 3s make sense?</a>
@@ -177,7 +193,7 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=BWvThjrjTmw" target="_blank" rel="noopener">Ethereum (Roadmap) in 30min</a>
-          <span class="res-source">— Vitalik Buterin, Devconnect (Ethereum Foundation)</span>
+          <span class="res-source">— Vitalik Buterin, Devconnect (2025)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The current state of the scaling roadmap straight from the source — what shipped, what blobs changed, and which parts of the L2 security story are still incomplete.</p>
         </li>
@@ -190,7 +206,7 @@
         <li class="resource-item">
           <a class="res-title" href="https://ethbeat.org/layer2s/summary" target="_blank" rel="noopener">ETHBEAT (formerly L2BEAT)</a>
           <span class="res-source">— ETHBEAT, L2 risk analytics</span>
-          <p class="resource-note">Independent analytics on every L2, and far more useful than the TVL numbers: the <a href="https://ethbeat.org/layer2s/risk" target="_blank" rel="noopener">risk framework</a> grades each one on proof systems, sequencer failure and upgrade keys, and its <a href="https://ethbeat.org/interop/summary" target="_blank" rel="noopener">interoperability section</a> does the same for bridges, historically the costliest place to get this wrong. The reality check on marketing claims. Renamed ETHBEAT in November 2026 as its coverage widened beyond L2s.</p>
+          <p class="resource-note">Independent analytics on every L2, far more useful than TVL: the <a href="https://ethbeat.org/layer2s/risk" target="_blank" rel="noopener">risk framework</a> grades proof systems, sequencer failure and upgrade keys, and the <a href="https://ethbeat.org/interop/summary" target="_blank" rel="noopener">interoperability section</a> does the same for bridges. Renamed from L2BEAT in November 2026.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://growthepie.com/" target="_blank" rel="noopener">growthepie</a>
