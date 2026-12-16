@@ -292,6 +292,18 @@ class Reports(unittest.TestCase):
         # A URL on one page only, or only inside a note, is not a duplicate.
         self.assertEqual(cs.duplicate_rows({"topics/a.html": pages["topics/a.html"]}), [])
 
+    def test_staleness_report(self) -> None:
+        termed = EXTERNAL_ROW.replace("https://example.org/book", "https://example.edu/cs101/fa26/")
+        dated = EXTERNAL_ROW.replace("https://example.org/book", "https://example.org/x").replace(
+            "Good.", "A second edition is due in January.")
+        lines = cs.staleness_report({"topics/a.html": cs.parse_page(page(termed + dated))})
+        text = "\n".join(lines)
+        self.assertIn("2026-09-25", text)
+        self.assertIn("topics/a.html:10  A Book", text)  # the term-scoped row
+        self.assertIn("is due in", text)
+        clean = cs.staleness_report({"topics/a.html": cs.parse_page(page(EXTERNAL_ROW))})
+        self.assertEqual(clean.count("    none"), 2)
+
     def test_tag_words_absent_from_the_page(self) -> None:
         card = cs.Card(href="topics/a.html", tags="book books example zebra ml", line=1)
         lines = cs.tag_report([card], {"a.html": page(EXTERNAL_ROW)})
@@ -345,6 +357,21 @@ class OnlineHelpers(unittest.TestCase):
         self.assertEqual(cs.classify_http_error(503, "")[0], "ERROR")
         # A redirect loop (urllib reports it as the 3xx) is a bot/cookie symptom, not a dead page.
         self.assertEqual(cs.classify_http_error(302, "")[0], "SKIP")
+
+    def test_hosting_interstitial_is_a_bot_wall(self) -> None:
+        self.assertTrue(cs.CHALLENGE_RE.search("One moment, please..."))
+
+    def test_untrustworthy_200_pages(self) -> None:
+        self.assertIn("no <title>", cs.page_signal_problem("", "<html><body>x</body></html>", "text/html"))
+        self.assertIn("redirect", cs.page_signal_problem("Redirecting…", "", "text/html"))
+        refresh = '<meta http-equiv="refresh" content="0; url=/new">'
+        self.assertIn("redirect", cs.page_signal_problem("Old page", refresh, "text/html"))
+        self.assertIsNone(cs.page_signal_problem("A Real Title", "<p>body</p>", "text/html"))
+        self.assertIsNone(cs.page_signal_problem("", "%PDF", "application/pdf"))
+
+    def test_https_variant(self) -> None:
+        self.assertEqual(cs.https_variant("http://example.org/a?b=1"), "https://example.org/a?b=1")
+        self.assertIsNone(cs.https_variant("https://example.org/"))
 
     def test_youtube_and_github_routing(self) -> None:
         self.assertIsNotNone(cs.youtube_oembed_url("https://www.youtube.com/watch?v=bBC-nXj3Ng4"))

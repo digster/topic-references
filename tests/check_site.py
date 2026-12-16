@@ -52,7 +52,9 @@ a number with no check behind it is a rule that drifts:
 
 Reports (`--report`) list things worth a look that are not errors: the same
 URL as a row on more than one page (and whether its level or title differ),
-and search-tag words that never appear on the page they lead to.
+search-tag words that never appear on the page they lead to, and a staleness
+list — pages by date, rows tied to a course term or a dated URL, and notes
+whose wording dates them ("is due in", "was offline", "check whether").
 
 Online mode (--online) additionally fetches every unique external URL and
 sorts the results into:
@@ -64,7 +66,12 @@ sorts the results into:
          that now shows *different content* shows up; a status check alone
          passes it).
   SKIP   unverifiable from a script — bot walls (Cloudflare challenges,
-         403/429 access blocks). Check these in a browser.
+         403/429 access blocks, "One moment, please..." hosting challenges).
+         Check these in a browser.
+A 200 HTML page with no <title>, or one titled "Redirecting…" or carrying a
+meta refresh, is a WARN: the title check has nothing to compare, or the page
+is pointing somewhere else. Every http:// link is also tried over https://,
+and those that work are listed so the link can be upgraded.
 YouTube links are checked through the oEmbed endpoint and GitHub repos through
 `git ls-remote`, because both hosts block scripted page requests.
 
@@ -767,6 +774,41 @@ def tag_report(cards: list[Card], raw: dict[str, str]) -> list[str]:
     return lines
 
 
+# A row tied to one course term or one year's edition goes stale on a schedule.
+TERM_RE = re.compile(
+    r"(?:/|\b)(?:fa|sp|su|wi)\d{2}\b|(?:autumn|fall|spring|summer|winter)[-_ ]?20\d{2}|/20\d{2}-[a-z-]*report", re.I
+)
+TERM_SOURCE_RE = re.compile(r"\b(?:Autumn|Fall|Spring|Summer|Winter) 20\d{2}\b")
+# Wording that dates a note the day it is written (CLAUDE.md golden rule 7).
+DATED_PHRASE_RE = re.compile(
+    r"\b(?:is due (?:in|on)|was offline|check whether|is being (?:upgraded|rewritten|migrated|replaced|renamed)"
+    r"|currently|recently|this year|last year"
+    r"|not yet|as of now|at the time of writing)\b",
+    re.I,
+)
+
+
+def staleness_report(pages: dict[str, Page]) -> list[str]:
+    """Report lines: pages by date, term-scoped rows, and notes with dating phrases."""
+    lines = ["  Pages, oldest first:"]
+    for name, page in sorted(pages.items(), key=lambda kv: kv[1].updated):
+        lines.append(f"    {page.updated.removeprefix('Last updated:').strip():<12} {name}")
+    term_rows = []
+    dated_notes = []
+    for name, page in pages.items():
+        for it in page.items:
+            if TERM_RE.search(it.href) or TERM_SOURCE_RE.search(it.source):
+                term_rows.append(f"    {name}:{it.line}  {it.title[:60]}  ({it.source[:50]})")
+            m = DATED_PHRASE_RE.search(it.note)
+            if m:
+                dated_notes.append(f"    {name}:{it.line}  {it.title[:50]!r}: …{it.note[max(0, m.start() - 40):m.end() + 40]}…")
+    lines.append("  Rows tied to a course term or a dated URL — recheck each new term:")
+    lines += term_rows or ["    none"]
+    lines.append("  Notes whose wording dates them — date the claim or remove it:")
+    lines += dated_notes or ["    none"]
+    return lines
+
+
 def print_report(pages: dict[str, Page], cards: list[Card], raw: dict[str, str]) -> None:
     dup = duplicate_rows(pages)
     print("\nSame URL as a row on more than one page (one home per resource — CLAUDE.md):")
@@ -774,6 +816,8 @@ def print_report(pages: dict[str, Page], cards: list[Card], raw: dict[str, str])
     tags = tag_report(cards, raw)
     print("\nSearch-tag words that never appear on the page (synonyms are fine; check the rest):")
     print("\n".join(tags) if tags else "  none")
+    print("\nStaleness:")
+    print("\n".join(staleness_report(pages)))
 
 
 # --------------------------------------------------------------------------
@@ -789,7 +833,9 @@ HEADERS = {
 # Phrases that identify a bot challenge rather than the real page.
 CHALLENGE_RE = re.compile(
     r"just a moment|attention required|access denied|client challenge|checking your browser"
-    r"|captcha|cf-chl|verify you are human|establishing a secure connection",
+    r"|captcha|cf-chl|verify you are human|establishing a secure connection"
+    # Hosting-provider interstitial (seen on harpers.org, norvig.com and others, Dec 2026).
+    r"|one moment, please",
     re.I,
 )
 STOPWORDS = set(
@@ -804,6 +850,7 @@ class Result:
     status: str  # OK | WARN | SKIP | ERROR | FAIL
     detail: str
     pages: list[str] = field(default_factory=list)
+    https_ok: bool = False  # an http:// URL that also answers over https://
 
 
 def title_words(text: str) -> set[str]:
@@ -891,6 +938,30 @@ def _fetch(url: str, timeout: int = 30) -> tuple[int, str, str, str]:
         return resp.status, resp.geturl(), resp.headers.get("Content-Type", ""), body
 
 
+REFRESH_RE = re.compile(r"<meta[^>]+http-equiv=[\"']?refresh", re.I)
+
+
+def page_signal_problem(live_title: str, body: str, ctype: str) -> str | None:
+    """Why a 200 HTML page cannot be trusted on its title alone, or None.
+
+    A page with no <title> passes a title comparison vacuously (fpcv.cs.columbia.edu,
+    politybooks.com); a "Redirecting…" title or a meta refresh means the content is
+    elsewhere (marcuse.org's old URLs). LEARNINGS.md has both cases.
+    """
+    if "html" not in ctype:
+        return None
+    if re.match(r"redirect", live_title, re.I) or REFRESH_RE.search(body[:20_000]):
+        return f"page redirects by meta refresh or says {live_title[:40]!r} — link the destination"
+    if not live_title:
+        return "page has no <title> — confirm it by its body text"
+    return None
+
+
+def https_variant(url: str) -> str | None:
+    """The https:// form of an http:// URL, or None for anything else."""
+    return "https://" + url[len("http://"):] if url.startswith("http://") else None
+
+
 def check_url(url: str, listed: tuple[str, str]) -> Result:
     """Fetch one external URL and classify it (see the module docstring)."""
     oembed = youtube_oembed_url(url)
@@ -945,6 +1016,9 @@ def check_url(url: str, listed: tuple[str, str]) -> Result:
         return Result(url, "SKIP", f"HTTP {status} bot challenge — check in a browser")
     if not same_site(url, final):
         return Result(url, "WARN", f"redirected to another site: {final}")
+    signal = page_signal_problem(live_title, body, ctype)
+    if signal:
+        return Result(url, "WARN", signal)
     title, source = listed
     if "html" in ctype and title and live_title and not titles_match(title, source, live_title):
         return Result(url, "WARN", f"page title {live_title[:90]!r} shares little with the listed {title[:60]!r}")
@@ -970,6 +1044,20 @@ def run_online(pages: dict[str, Page], workers: int = 8) -> int:
     for r in results:
         r.pages = sorted(where.get(r.url, ()))
 
+    # Probe https:// for every working http:// link: a 200 over TLS means the link can be
+    # upgraded. A connection failure proves nothing (a host can refuse this environment).
+    def probe(r: Result) -> None:
+        alt = https_variant(r.url)
+        if alt and r.status == "OK":
+            try:
+                status, _, _, _ = _fetch(alt, timeout=20)
+                r.https_ok = status == 200
+            except (urllib.error.URLError, OSError):
+                pass
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(probe, results))
+
     counts = {s: 0 for s in ("OK", "WARN", "SKIP", "ERROR", "FAIL")}
     for r in results:
         counts[r.status] += 1
@@ -979,6 +1067,11 @@ def run_online(pages: dict[str, Page], workers: int = 8) -> int:
             print(f"\n{status} ({len(group)}):")
             for r in group:
                 print(f"  - {r.url}\n      {r.detail}  [{', '.join(r.pages)}]")
+    upgradable = [r for r in results if r.https_ok]
+    if upgradable:
+        print(f"\nHTTPS available ({len(upgradable)}) — switch these links to https://:")
+        for r in upgradable:
+            print(f"  - {r.url}  [{', '.join(r.pages)}]")
     print("\n" + "  ".join(f"{k}: {v}" for k, v in counts.items()))
     return counts["FAIL"]
 
