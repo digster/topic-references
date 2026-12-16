@@ -36,6 +36,7 @@ def page(
     description: str = "<p>What it is.</p><p>Why it matters.</p>",
     prereq: str = "",
     before: str = "",
+    jump: str | None = None,
     footer: str = '<footer class="site-footer"><a href="../index.html">← Back to all topics</a></footer>',
 ) -> str:
     """A minimal topic page that passes every check, wrapping the given rows.
@@ -43,18 +44,24 @@ def page(
     Each keyword replaces one piece of the page, so a test can break exactly
     one rule: `section` is the heading the rows sit under, `before` is markup
     placed ahead of the description (for ordering tests), `prereq` is the
-    inside of the prerequisites box.
+    inside of the prerequisites box, and `jump` replaces the jump list (which
+    otherwise links the one section). The jump list shares the description's
+    line, so row line numbers stay where the tests expect them.
     """
     box = f'<div class="prereq"><strong>Good to know first:</strong> {prereq}</div>' if prereq else ""
+    sid, label = cs.SECTION_ANCHORS.get(section, ("", ""))
+    if jump is None:
+        jump = f'<nav class="jump-list"><ul><li><a href="#{sid}">{label}</a></li></ul></nav>'
+    id_attr = f' id="{sid}"' if sid else ""
     return f"""<!DOCTYPE html><html><head><title>{title}</title>{head}
 <link rel="stylesheet" href="../styles.css" /></head>
 <body><a class="site-title" href="../index.html">Home</a>
 <main><a class="back-link" href="../index.html">← All topics</a>
 <h1>Topic</h1><p class="last-updated">Last updated: {updated}</p>
 {before}
-<section class="description">{description}{box}</section>
+<section class="description">{description}{box}</section>{jump}
 {extra}
-<section class="resource-section"><h2>{section}</h2>
+<section class="resource-section"{id_attr}><h2>{section}</h2>
 <ul class="resource-list">{rows}</ul></section></main>{footer}</body></html>"""
 
 
@@ -141,7 +148,7 @@ class OfflineChecks(unittest.TestCase):
 
 
 class Structure(unittest.TestCase):
-    """Checks 10–17: the structural half of the CLAUDE.md contract."""
+    """Checks 10–17 and 19: the structural half of the CLAUDE.md contract."""
 
     def has(self, text: str, html: str) -> None:
         found = problems(html)
@@ -190,6 +197,42 @@ class Structure(unittest.TestCase):
         self.has("external asset", page(EXTERNAL_ROW, head=FAVICON + META + cdn))
         # The favicon's data: URI mentions http://www.w3.org inside its value and must not trip this.
         self.assertEqual(problems(page(EXTERNAL_ROW)), [])
+
+    def test_section_needs_its_fixed_id(self) -> None:
+        self.has('needs id="further-reading"', page(EXTERNAL_ROW).replace(' id="further-reading"', ""))
+        wrong = page(EXTERNAL_ROW).replace('id="further-reading"', 'id="more"')
+        self.has("not id='more'", wrong)
+
+    def test_jump_list_exists_once_between_description_and_sections(self) -> None:
+        nav = '<nav class="jump-list"><ul><li><a href="#further-reading">Further reading</a></li></ul></nav>'
+        self.has("missing the jump list", page(EXTERNAL_ROW, jump=""))
+        self.has("must come after the description", page(EXTERNAL_ROW, jump="", before=nav))
+        late = page(EXTERNAL_ROW, jump="").replace("</main>", nav + "</main>")
+        self.has("must come before the first resource section", late)
+        self.has("a second jump list", page(EXTERNAL_ROW, extra=nav))
+
+    def test_jump_list_matches_the_sections_present(self) -> None:
+        def nav(*links: tuple[str, str]) -> str:
+            items = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in links)
+            return f'<nav class="jump-list"><ul>{items}</ul></nav>'
+
+        self.has("must link, in order: Further reading (#further-reading)",
+                 page(EXTERNAL_ROW, jump=nav(("#further-reading", "Going deeper"))))
+        # A link to a section the page does not have is wrong twice over.
+        extra_link = nav(("#books", "Books"), ("#further-reading", "Further reading"))
+        self.has("#books names no section", page(EXTERNAL_ROW, jump=extra_link))
+        self.has("must link, in order", page(EXTERNAL_ROW, jump=extra_link))
+        # Two sections: both linked, in page order.
+        books = f'<section class="resource-section" id="books"><h2>{cs.SECTIONS[0]}</h2><ul></ul></section>'
+        two = page(EXTERNAL_ROW, extra=books, jump=extra_link)
+        self.assertEqual(problems(two), [])
+        reversed_ = nav(("#further-reading", "Further reading"), ("#books", "Books"))
+        self.has("must link, in order", page(EXTERNAL_ROW, extra=books, jump=reversed_))
+
+    def test_fragment_link_must_name_a_section(self) -> None:
+        to_section = EXTERNAL_ROW.replace("Good.", 'See <a href="#further-reading">below</a>.')
+        self.assertEqual(problems(page(to_section)), [])
+        self.has("#nowhere names no section", page(EXTERNAL_ROW.replace("Good.", '<a href="#nowhere">x</a>.')))
 
     def test_prereq_link_needs_a_cross_link_row(self) -> None:
         link = 'see <a href="b.html">Topic B</a>'
@@ -273,6 +316,27 @@ class Warnings(unittest.TestCase):
         self.assertEqual(self.rules(page(rows(cs.SECTION_MAX_ROWS))), [])
         self.assertEqual(self.rules(page(rows(cs.SECTION_MAX_ROWS + 1))), ["size"])
 
+    def test_raised_ceiling_applies_to_its_page_and_section_only(self) -> None:
+        def rows(n: int) -> str:
+            return "".join(EXTERNAL_ROW.replace("example.org/book", f"example.org/book{i}") for i in range(n))
+
+        saved = cs.CEILING_EXCEPTIONS
+        cs.CEILING_EXCEPTIONS = {
+            "a.html": {"page": 18, "sections": {"further-reading": 17}, "reason": "r", "granted": "2026-12-16"}
+        }
+        try:
+            sixteen = cs.parse_page(page(rows(16)))
+            self.assertEqual(self.rules(page(rows(16))), [])  # a.html: within its raised ceiling
+            other = [w.rule for w in cs.page_warnings("topics/b.html", sixteen, self.ORDER)]
+            self.assertEqual(other, ["size"])  # b.html: the default still holds
+            self.assertEqual(self.rules(page(rows(18))), ["size"])  # over the raised section ceiling
+            books = page(rows(16), section=cs.SECTIONS[0])
+            self.assertEqual(self.rules(books), ["size"])  # Books was not raised
+            self.assertEqual(self.rules(page(rows(17))), [])  # exactly at both raised ceilings
+            self.assertEqual(self.rules(page(rows(19))), ["size", "size"])  # section 19 > 17 and page 19 > 18
+        finally:
+            cs.CEILING_EXCEPTIONS = saved
+
     def test_tag_count(self) -> None:
         many = cs.Card(href="topics/a.html", tags=" ".join(f"t{i}" for i in range(cs.TAGS_MAX_WORDS + 1)), line=3)
         few = cs.Card(href="topics/b.html", tags="one two", line=4)
@@ -310,6 +374,39 @@ class Reports(unittest.TestCase):
         # "book" is on the page, "books" matches by its stem, "example" is in a link target,
         # "ml" is too short to compare; only "zebra" is reported.
         self.assertEqual(lines, ["  a.html: zebra"])
+
+
+class CeilingExceptions(unittest.TestCase):
+    """Check 20 and the --report line for owner-raised ceilings."""
+
+    def setUp(self) -> None:
+        self.saved = cs.CEILING_EXCEPTIONS
+
+    def tearDown(self) -> None:
+        cs.CEILING_EXCEPTIONS = self.saved
+
+    def test_entries_must_name_real_pages_and_sections_and_say_why(self) -> None:
+        cs.CEILING_EXCEPTIONS = {
+            "a.html": {"page": 70, "sections": {"papers": 20}, "reason": "four sub-areas", "granted": "2026-12-16"},
+            "zzz.html": {"page": 70, "reason": "x", "granted": "2026-12-16"},
+            "b.html": {"sections": {"paper": 20}, "reason": "", "granted": ""},
+        }
+        found = cs.check_ceiling_exceptions(SIBLINGS)
+        self.assertEqual(len(found), 3, found)
+        self.assertTrue(any("'zzz.html'" in p and "no such page" in p for p in found))
+        self.assertTrue(any("unknown section id 'paper'" in p for p in found))
+        self.assertTrue(any("'b.html'" in p and "reason" in p for p in found))
+
+    def test_report_shows_how_much_of_the_ceiling_is_used(self) -> None:
+        cs.CEILING_EXCEPTIONS = {
+            "a.html": {"page": 70, "sections": {"further-reading": 20}, "reason": "why", "granted": "2026-12-16"}
+        }
+        lines = cs.ceiling_report({"topics/a.html": cs.parse_page(page(EXTERNAL_ROW + CROSS_ROW))})
+        self.assertEqual(lines, ["a.html: page 1/70, further-reading 1/20 — why (granted 2026-12-16)"])
+
+    def test_the_real_exceptions_are_well_formed(self) -> None:
+        cs.CEILING_EXCEPTIONS = self.saved
+        self.assertEqual(cs.check_ceiling_exceptions(cs.existing_topics()), [])
 
 
 class Reciprocity(unittest.TestCase):

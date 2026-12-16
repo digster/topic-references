@@ -52,7 +52,19 @@
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -82,7 +94,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -175,175 +187,6 @@
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Rectified flow (straight-line flow matching) plus a transformer that keeps separate weights for text and image tokens, in one production model — the convergence described above, backed by a large-scale study of which choices matter.</p>
         </li>
-      </ul>
-    </section>
-
-    <section class="resource-section">
-      <h2>✍️ Articles &amp; Blog Posts</h2>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://jalammar.github.io/illustrated-stable-diffusion/" target="_blank" rel="noopener">The Illustrated Stable Diffusion</a>
-          <span class="res-source">— Jay Alammar</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Picture by picture through text encoder, U-Net and decoder, with no maths required. Start here before any paper above.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/" target="_blank" rel="noopener">What are Diffusion Models?</a>
-          <span class="res-source">— Lilian Weng, Lil'Log</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The canonical written explainer — every derivation spelled out, and kept updated through guidance, latent diffusion and consistency models.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://huggingface.co/blog/annotated-diffusion" target="_blank" rel="noopener">The Annotated Diffusion Model</a>
-          <span class="res-source">— Rogge &amp; Rasul, Hugging Face</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">DDPM reimplemented in PyTorch line by line beside the equations. The fastest way to convert reading into working code.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://lilianweng.github.io/posts/2017-08-20-gan/" target="_blank" rel="noopener">From GAN to WGAN</a>
-          <span class="res-source">— Lilian Weng, Lil'Log</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Why GANs are so hard to train — mode collapse, vanishing gradients — and how Wasserstein distance addresses it. The best single post on GAN failure modes.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://yang-song.net/blog/2021/score/" target="_blank" rel="noopener">Generative Modeling by Estimating Gradients of the Data Distribution</a>
-          <span class="res-source">— Yang Song</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The score-based view written by the author of the SDE paper, with animations. Read this and the SDE paper stops being intimidating.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://sander.ai/2023/07/20/perspectives.html" target="_blank" rel="noopener">Perspectives on diffusion</a>
-          <span class="res-source">— Sander Dieleman</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Diffusion models as autoencoders, latent variable models, score predictors, SDE solvers and flows — all at once. Read it once the mechanics are familiar.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://lilianweng.github.io/posts/2024-04-12-diffusion-video/" target="_blank" rel="noopener">Diffusion Models for Video Generation</a>
-          <span class="res-source">— Lilian Weng, Lil'Log (2024)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">What actually changes when you add a time axis — temporal consistency, joint training, and adapting a pretrained image model to video.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="resource-section">
-      <h2>🎥 Videos &amp; Talks</h2>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/watch?v=1CIpzeNxIhU" target="_blank" rel="noopener">How AI Image Generators Work (Stable Diffusion / Dall-E)</a>
-          <span class="res-source">— Mike Pound, Computerphile</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Seventeen minutes, a whiteboard, and no equations — the clearest short answer to "how does this actually work?"</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/watch?v=iv-5mZ_9CPY" target="_blank" rel="noopener">But how do AI images and videos actually work?</a>
-          <span class="res-source">— Welch Labs, guest video on 3Blue1Brown (2025)</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Diffusion models, CLIP and the maths of turning text into images, animated in 3Blue1Brown's style — the visual intuition the papers above assume, without needing to follow the derivations.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/watch?v=Dmm4UG-6jxA" target="_blank" rel="noopener">MIT 6.S191: Deep Generative Modeling</a>
-          <span class="res-source">— Alexander Amini, MIT (2024)</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">One lecture that places autoencoders, VAEs, GANs and diffusion in a single frame. The best hour for seeing how the families relate.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/watch?v=HoKDTa5jHvg" target="_blank" rel="noopener">Diffusion Models | Paper Explanation | Math Explained</a>
-          <span class="res-source">— Outlier</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Walks the DDPM derivation with animation, at exactly the pace the paper doesn't. Watch it with the paper open.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/watch?v=wMmqCMwuM2Q" target="_blank" rel="noopener">Diffusion and Score-Based Generative Models</a>
-          <span class="res-source">— Yang Song, MIT CBMM</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The score-based framework straight from its author, including where the SDE view buys you things the discrete view can't.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://cvpr2022-tutorial-diffusion-models.github.io/" target="_blank" rel="noopener">Denoising Diffusion-based Generative Modeling: Foundations and Applications</a>
-          <span class="res-source">— Karras, Kreis &amp; Vahdat, CVPR tutorial (2022)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Three hours of slides and recordings from people who wrote the key papers. The most thorough free treatment anywhere, and the closest thing to a graduate course.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="resource-section">
-      <h2>🎓 Courses &amp; Tutorials</h2>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://www.deeplearning.ai/short-courses/how-diffusion-models-work/" target="_blank" rel="noopener">How Diffusion Models Work</a>
-          <span class="res-source">— Sharon Zhou, DeepLearning.AI</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Free, about an hour, and you build a small diffusion model end to end in notebooks. The cheapest useful first step.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://huggingface.co/learn/diffusion-course/" target="_blank" rel="noopener">Hugging Face Diffusion Models Course</a>
-          <span class="res-source">— Hugging Face</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Free and code-first: theory, then notebooks covering fine-tuning, guidance and Stable Diffusion with the library everyone actually uses.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.coursera.org/specializations/generative-adversarial-networks-gans" target="_blank" rel="noopener">Generative Adversarial Networks (GANs) Specialization</a>
-          <span class="res-source">— Sharon Zhou et al., DeepLearning.AI</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Three courses building GANs in PyTorch, including evaluation and bias — still the most structured GAN treatment. First module free; the rest is paid, with financial aid.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://course.fast.ai/Lessons/part2.html" target="_blank" rel="noopener">From Deep Learning Foundations to Stable Diffusion</a>
-          <span class="res-source">— Jeremy Howard et al., fast.ai</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Thirty hours that rebuild Stable Diffusion from matrix multiplication upward, made with Stability.ai and Hugging Face. Free, and the deepest hands-on option here.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://deepgenerativemodels.github.io/" target="_blank" rel="noopener">Stanford CS236: Deep Generative Models</a>
-          <span class="res-source">— Stefano Ermon, Stanford</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Free lecture notes covering every family with the probability done properly. The academic spine under everything else on this page.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://sites.google.com/view/berkeley-cs294-158-sp24/home" target="_blank" rel="noopener">Berkeley CS294-158: Deep Unsupervised Learning</a>
-          <span class="res-source">— Pieter Abbeel et al., UC Berkeley (Spring 2024)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Slides and lecture videos free, taught partly by DDPM's own authors. Go here when you want research-level depth across autoregressive, flow and diffusion models.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="resource-section">
-      <h2>🔧 Tools &amp; Interactive</h2>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://poloclub.github.io/diffusion-explainer/" target="_blank" rel="noopener">Diffusion Explainer</a>
-          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser explainer</span>
-          <p class="resource-note">Watch a real Stable Diffusion run in the browser, stepping through the prompt embedding and each denoising pass. Change the prompt and see what moves.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://poloclub.github.io/ganlab/" target="_blank" rel="noopener">GAN Lab</a>
-          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser GAN trainer</span>
-          <p class="resource-note">Train a GAN in your browser and watch generator and discriminator fight in 2D. Mode collapse stops being an abstraction once you've caused it.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener">🤗 Diffusers</a>
-          <span class="res-source">— Hugging Face, PyTorch diffusion library</span>
-          <p class="resource-note">The standard library for image, video and audio diffusion in PyTorch — pretrained pipelines for inference, swappable schedulers, and training scripts.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener">ComfyUI</a>
-          <span class="res-source">— Comfy Org, node-based workflow editor</span>
-          <p class="resource-note">Wire up samplers, ControlNets and upscalers as a visual graph. Makes the pipeline structure obvious in a way a one-line API call hides.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://github.com/facebookresearch/audiocraft" target="_blank" rel="noopener">AudioCraft</a>
-          <span class="res-source">— Meta AI, audio generation library (MusicGen, AudioGen, EnCodec)</span>
-          <p class="resource-note">Inference and training code for text-to-music and text-to-sound, plus the EnCodec tokenizer underneath. Code is MIT; model weights are non-commercial.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="resource-section">
-      <h2>🔗 Further Reading / Going Deeper</h2>
-      <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2302.05543" target="_blank" rel="noopener">Adding Conditional Control to Text-to-Image Diffusion Models</a>
           <span class="res-source">— Zhang, Rao &amp; Agrawala, ICCV (2023)</span>
@@ -410,6 +253,175 @@
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Genuinely generative 3D with no 3D training data — distil a 2D image model into a NeRF via score distillation sampling. Results on the <a href="https://dreamfusion3d.github.io/" target="_blank" rel="noopener">project page</a>.</p>
         </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="articles">
+      <h2>✍️ Articles &amp; Blog Posts</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://jalammar.github.io/illustrated-stable-diffusion/" target="_blank" rel="noopener">The Illustrated Stable Diffusion</a>
+          <span class="res-source">— Jay Alammar</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Picture by picture through text encoder, U-Net and decoder, with no maths required. Start here before any paper above.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/" target="_blank" rel="noopener">What are Diffusion Models?</a>
+          <span class="res-source">— Lilian Weng, Lil'Log</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The canonical written explainer — every derivation spelled out, and kept updated through guidance, latent diffusion and consistency models.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://huggingface.co/blog/annotated-diffusion" target="_blank" rel="noopener">The Annotated Diffusion Model</a>
+          <span class="res-source">— Rogge &amp; Rasul, Hugging Face</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">DDPM reimplemented in PyTorch line by line beside the equations. The fastest way to convert reading into working code.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lilianweng.github.io/posts/2017-08-20-gan/" target="_blank" rel="noopener">From GAN to WGAN</a>
+          <span class="res-source">— Lilian Weng, Lil'Log</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Why GANs are so hard to train — mode collapse, vanishing gradients — and how Wasserstein distance addresses it. The best single post on GAN failure modes.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://yang-song.net/blog/2021/score/" target="_blank" rel="noopener">Generative Modeling by Estimating Gradients of the Data Distribution</a>
+          <span class="res-source">— Yang Song</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The score-based view written by the author of the SDE paper, with animations. Read this and the SDE paper stops being intimidating.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://sander.ai/2023/07/20/perspectives.html" target="_blank" rel="noopener">Perspectives on diffusion</a>
+          <span class="res-source">— Sander Dieleman</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Diffusion models as autoencoders, latent variable models, score predictors, SDE solvers and flows — all at once. Read it once the mechanics are familiar.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lilianweng.github.io/posts/2024-04-12-diffusion-video/" target="_blank" rel="noopener">Diffusion Models for Video Generation</a>
+          <span class="res-source">— Lilian Weng, Lil'Log (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">What actually changes when you add a time axis — temporal consistency, joint training, and adapting a pretrained image model to video.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="videos">
+      <h2>🎥 Videos &amp; Talks</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=1CIpzeNxIhU" target="_blank" rel="noopener">How AI Image Generators Work (Stable Diffusion / Dall-E)</a>
+          <span class="res-source">— Mike Pound, Computerphile</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Seventeen minutes, a whiteboard, and no equations — the clearest short answer to "how does this actually work?"</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=iv-5mZ_9CPY" target="_blank" rel="noopener">But how do AI images and videos actually work?</a>
+          <span class="res-source">— Welch Labs, guest video on 3Blue1Brown (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Diffusion models, CLIP and the maths of turning text into images, animated in 3Blue1Brown's style — the visual intuition the papers above assume, without needing to follow the derivations.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=Dmm4UG-6jxA" target="_blank" rel="noopener">MIT 6.S191: Deep Generative Modeling</a>
+          <span class="res-source">— Alexander Amini, MIT (2024)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">One lecture that places autoencoders, VAEs, GANs and diffusion in a single frame. The best hour for seeing how the families relate.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=HoKDTa5jHvg" target="_blank" rel="noopener">Diffusion Models | Paper Explanation | Math Explained</a>
+          <span class="res-source">— Outlier</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Walks the DDPM derivation with animation, at exactly the pace the paper doesn't. Watch it with the paper open.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=wMmqCMwuM2Q" target="_blank" rel="noopener">Diffusion and Score-Based Generative Models</a>
+          <span class="res-source">— Yang Song, MIT CBMM</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The score-based framework straight from its author, including where the SDE view buys you things the discrete view can't.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://cvpr2022-tutorial-diffusion-models.github.io/" target="_blank" rel="noopener">Denoising Diffusion-based Generative Modeling: Foundations and Applications</a>
+          <span class="res-source">— Karras, Kreis &amp; Vahdat, CVPR tutorial (2022)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Three hours of slides and recordings from people who wrote the key papers. The most thorough free treatment anywhere, and the closest thing to a graduate course.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="courses">
+      <h2>🎓 Courses &amp; Tutorials</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.deeplearning.ai/short-courses/how-diffusion-models-work/" target="_blank" rel="noopener">How Diffusion Models Work</a>
+          <span class="res-source">— Sharon Zhou, DeepLearning.AI</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Free, about an hour, and you build a small diffusion model end to end in notebooks. The cheapest useful first step.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://huggingface.co/learn/diffusion-course/" target="_blank" rel="noopener">Hugging Face Diffusion Models Course</a>
+          <span class="res-source">— Hugging Face</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Free and code-first: theory, then notebooks covering fine-tuning, guidance and Stable Diffusion with the library everyone actually uses.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.coursera.org/specializations/generative-adversarial-networks-gans" target="_blank" rel="noopener">Generative Adversarial Networks (GANs) Specialization</a>
+          <span class="res-source">— Sharon Zhou et al., DeepLearning.AI</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Three courses building GANs in PyTorch, including evaluation and bias — still the most structured GAN treatment. First module free; the rest is paid, with financial aid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://course.fast.ai/Lessons/part2.html" target="_blank" rel="noopener">From Deep Learning Foundations to Stable Diffusion</a>
+          <span class="res-source">— Jeremy Howard et al., fast.ai</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Thirty hours that rebuild Stable Diffusion from matrix multiplication upward, made with Stability.ai and Hugging Face. Free, and the deepest hands-on option here.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://deepgenerativemodels.github.io/" target="_blank" rel="noopener">Stanford CS236: Deep Generative Models</a>
+          <span class="res-source">— Stefano Ermon, Stanford</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Free lecture notes covering every family with the probability done properly. The academic spine under everything else on this page.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://sites.google.com/view/berkeley-cs294-158-sp24/home" target="_blank" rel="noopener">Berkeley CS294-158: Deep Unsupervised Learning</a>
+          <span class="res-source">— Pieter Abbeel et al., UC Berkeley (Spring 2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Slides and lecture videos free, taught partly by DDPM's own authors. Go here when you want research-level depth across autoregressive, flow and diffusion models.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="tools">
+      <h2>🔧 Tools &amp; Interactive</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://poloclub.github.io/diffusion-explainer/" target="_blank" rel="noopener">Diffusion Explainer</a>
+          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser explainer</span>
+          <p class="resource-note">Watch a real Stable Diffusion run in the browser, stepping through the prompt embedding and each denoising pass. Change the prompt and see what moves.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://poloclub.github.io/ganlab/" target="_blank" rel="noopener">GAN Lab</a>
+          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser GAN trainer</span>
+          <p class="resource-note">Train a GAN in your browser and watch generator and discriminator fight in 2D. Mode collapse stops being an abstraction once you've caused it.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener">🤗 Diffusers</a>
+          <span class="res-source">— Hugging Face, PyTorch diffusion library</span>
+          <p class="resource-note">The standard library for image, video and audio diffusion in PyTorch — pretrained pipelines for inference, swappable schedulers, and training scripts.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener">ComfyUI</a>
+          <span class="res-source">— Comfy Org, node-based workflow editor</span>
+          <p class="resource-note">Wire up samplers, ControlNets and upscalers as a visual graph. Makes the pipeline structure obvious in a way a one-line API call hides.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/facebookresearch/audiocraft" target="_blank" rel="noopener">AudioCraft</a>
+          <span class="res-source">— Meta AI, audio generation library (MusicGen, AudioGen, EnCodec)</span>
+          <p class="resource-note">Inference and training code for text-to-music and text-to-sound, plus the EnCodec tokenizer underneath. Code is MIT; model weights are non-commercial.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="further-reading">
+      <h2>🔗 Further Reading / Going Deeper</h2>
+      <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2209.00796" target="_blank" rel="noopener">Diffusion Models: A Comprehensive Survey of Methods and Applications</a>
           <span class="res-source">— Yang et al. (2022, revised since)</span>

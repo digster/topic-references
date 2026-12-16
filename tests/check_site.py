@@ -19,8 +19,9 @@ Offline checks (always run):
      link to the index.
   4. Every external link — including links nested inside a resource note —
      opens in a new tab: target="_blank" rel="noopener".
-  5. Every relative link is either ../index.html or a bare sibling filename
-     that exists in topics/ (never ./slug.html or ../topics/slug.html).
+  5. Every relative link is either ../index.html, a bare sibling filename
+     that exists in topics/ (never ./slug.html or ../topics/slug.html), or a
+     #fragment naming a section on the same page.
   6. Cross-link rows follow the CLAUDE.md contract: bare sibling href, no
      target/rel, "— on this site" as the source, and no level pill.
   7. Cross-links are reciprocal: if page A links to sibling B, B links back.
@@ -39,6 +40,13 @@ Offline checks (always run):
      (so reciprocity, which reads rows, still describes every internal link).
  18. Landing cards: one per page, <h3> equal to the page's <h1>, and non-empty
      lower-case data-tags.
+ 19. Every resource <section> carries its fixed id (books, papers, articles,
+     videos, courses, tools, further-reading), and one jump list
+     (<nav class="jump-list">) sits between the description and the first
+     section, linking exactly the sections on the page, in order, with their
+     fixed labels.
+ 20. Every entry in CEILING_EXCEPTIONS names a page that exists and section ids
+     that are real, and gives a reason.
 
 House-style warnings (never change the exit code; a count is always printed,
 `--warnings` lists them). These are the CLAUDE.md rules that carry a number —
@@ -47,14 +55,16 @@ a number with no check behind it is a rule that drifts:
   - a note longer than 45 words;
   - level pills: required on every external row outside Tools, never in Tools;
   - cross-link rows not in landing-page order;
-  - a section over 15 rows, or a page over 60 external rows;
+  - a section over 15 rows, or a page over 60 external rows — unless the
+    owner has raised that page's ceiling in CEILING_EXCEPTIONS;
   - a landing card with more than 80 tag words.
 
 Reports (`--report`) list things worth a look that are not errors: the same
 URL as a row on more than one page (and whether its level or title differ),
 search-tag words that never appear on the page they lead to, and a staleness
 list — pages by date, rows tied to a course term or a dated URL, and notes
-whose wording dates them ("is due in", "was offline", "check whether").
+whose wording dates them ("is due in", "was offline", "check whether"); and
+each raised ceiling with how much of it the page uses.
 
 Online mode (--online) additionally fetches every unique external URL and
 sorts the results into:
@@ -127,6 +137,18 @@ SECTIONS = [
 ]
 TOOLS = SECTIONS[5]
 FURTHER = SECTIONS[6]
+# Each section's fixed anchor id and its label in the page's jump list
+# (CLAUDE.md, "Page anatomy"). The id goes on the <section>; the jump list
+# links "#<id>" with exactly this label, so every page reads the same.
+SECTION_ANCHORS = {
+    SECTIONS[0]: ("books", "Books"),
+    SECTIONS[1]: ("papers", "Papers"),
+    SECTIONS[2]: ("articles", "Articles"),
+    SECTIONS[3]: ("videos", "Videos"),
+    SECTIONS[4]: ("courses", "Courses"),
+    SECTIONS[5]: ("tools", "Tools"),
+    SECTIONS[6]: ("further-reading", "Further reading"),
+}
 TITLE_SUFFIX = " — Topic References"
 
 # House-style limits (CLAUDE.md). Each is the point at which the checker warns;
@@ -137,6 +159,27 @@ NOTE_MAX_WORDS = 45
 SECTION_MAX_ROWS = 15
 PAGE_MAX_ROWS = 60
 TAGS_MAX_WORDS = 80
+# Owner-approved exceptions to the two size ceilings, keyed by page filename;
+# "sections" is keyed by section id. This is the only place a page may be
+# given more room, and only the owner grants it (CLAUDE.md, "Page anatomy"):
+# the reason must be that the topic spans distinct sub-areas, each with its own
+# canonical sources — not that good resources exist. Check 20 keeps entries
+# well-formed; `--report` shows how much of each raised ceiling is used.
+CEILING_EXCEPTIONS: dict[str, dict] = {
+    "generative-ai-beyond-llms.html": {
+        "page": 75,
+        "sections": {"papers": 30},
+        "granted": "2026-12-16",
+        "reason": "four modalities (image, audio, video, 3D), each with its own landmark papers",
+    },
+}
+
+
+def page_ceilings(fname: str) -> tuple[int, dict[str, int]]:
+    """The page ceiling and per-section ceilings (by section id) for one page."""
+    exc = CEILING_EXCEPTIONS.get(fname, {})
+    sections = {sid: exc.get("sections", {}).get(sid, SECTION_MAX_ROWS) for sid, _ in SECTION_ANCHORS.values()}
+    return exc.get("page", PAGE_MAX_ROWS), sections
 # A bare sibling filename, e.g. "machine-learning.html" — no directories.
 SIBLING_RE = re.compile(r"^[a-z0-9-]+\.html$")
 
@@ -204,6 +247,9 @@ class Page:
     title: str = ""  # text of <title>
     h1: str = ""  # text of the page's <h1>
     sections: list[tuple[str, int]] = field(default_factory=list)  # (<h2> text, line)
+    section_ids: list[str] = field(default_factory=list)  # id of each section's <section>, "" if none
+    jump_lines: list[int] = field(default_factory=list)  # line of each <nav class="jump-list">
+    jump_links: list[tuple[str, str]] = field(default_factory=list)  # (href, link text) in the jump list
     description_line: int = 0  # line of the description block; 0 if absent
     description: str = ""  # description text, prerequisites box excluded
     description_paragraphs: int = 0
@@ -246,6 +292,9 @@ class _PageParser(HTMLParser):
         self._h2 = ""  # text of the <h2> being read
         self._in_description = False
         self._in_prereq = False
+        self._in_jump = False  # inside <nav class="jump-list">
+        self._section_id: str | None = None  # id of the resource <section> just opened
+        self._jump_text = ""  # text of the jump-list link being read
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: (v or "") for k, v in attrs}
@@ -256,6 +305,10 @@ class _PageParser(HTMLParser):
             self.page.anchors.append(anchor)
             if self._in_prereq:
                 self.page.prereq_links.append(anchor)
+            if self._in_jump:
+                self.page.jump_links.append((anchor.href, ""))
+                self._jump_text = ""
+                self._capture = "jump"
         if tag == "title":
             self._capture = "doctitle"
         elif tag == "h1":
@@ -263,6 +316,11 @@ class _PageParser(HTMLParser):
         elif tag == "h2":
             self._h2 = ""
             self._capture = "h2"
+        elif tag == "section" and "resource-section" in classes:
+            self._section_id = a.get("id", "")
+        elif tag == "nav" and "jump-list" in classes:
+            self._in_jump = True
+            self.page.jump_lines.append(line)
         elif tag == "section" and "description" in classes:
             self._in_description = True
             self.page.description_line = line
@@ -298,7 +356,15 @@ class _PageParser(HTMLParser):
         elif tag == "h2" and self._capture == "h2":
             self._section = " ".join(self._h2.split())
             self.page.sections.append((self._section, self.getpos()[0]))
+            self.page.section_ids.append(self._section_id or "")
+            self._section_id = None
             self._capture = None
+        elif tag == "a" and self._capture == "jump":
+            href, _ = self.page.jump_links[-1]
+            self.page.jump_links[-1] = (href, " ".join(self._jump_text.split()))
+            self._capture = None
+        elif tag == "nav" and self._in_jump:
+            self._in_jump = False
         elif tag == "section" and self._in_description:
             self._in_description = False
         elif tag == "div" and self._in_prereq:
@@ -321,6 +387,8 @@ class _PageParser(HTMLParser):
             self.page.h1 += data
         elif self._capture == "h2":
             self._h2 += data
+        elif self._capture == "jump":
+            self._jump_text += data
         elif self._item is not None and self._capture == "title":
             self._item.title += data
         elif self._item is not None and self._capture == "source":
@@ -421,10 +489,11 @@ def check_skeleton(name: str, html: str) -> list[str]:
 
 
 def check_structure(name: str, html: str, page: Page) -> list[str]:
-    """Checks 10–17: the parts of the CLAUDE.md contract that are pure structure.
+    """Checks 10–17 and 19: the parts of the CLAUDE.md contract that are pure structure.
 
-    Every one of these held on all 21 pages before it was enforced; the point of
-    checking them is to keep it that way, not to find anything today.
+    Checks 10–17 held on all 21 pages before they were enforced; the point of
+    checking them is to keep it that way. Check 19 arrived with the jump list
+    and was satisfied by adding it to every page.
     """
     problems: list[str] = []
     body = strip_comments(html)
@@ -492,6 +561,31 @@ def check_structure(name: str, html: str, page: Page) -> list[str]:
     for m in external_asset.finditer(body):
         problems.append(f"{name}: loads an external asset ({m.group(1)}); keep the page self-contained")
 
+    # 19: section anchors and the jump list. The jump list is generated by hand,
+    # so the check derives what it must say from the sections actually present.
+    expected: list[tuple[str, str]] = []
+    for (heading, line), sid in zip(page.sections, page.section_ids):
+        if heading not in SECTION_ANCHORS:
+            continue  # already reported by check 10
+        want, label = SECTION_ANCHORS[heading]
+        if sid != want:
+            found = f", not id={sid!r}" if sid else ""
+            problems.append(f'{name}:{line}: the {heading!r} <section> needs id="{want}"{found}')
+        expected.append((f"#{want}", label))
+    if page.sections and not page.jump_lines:
+        problems.append(f'{name}: missing the jump list (<nav class="jump-list">) after the description')
+    elif len(page.jump_lines) > 1:
+        problems.append(f"{name}:{page.jump_lines[1]}: a second jump list; a page has one")
+    elif page.jump_lines:
+        line = page.jump_lines[0]
+        if page.description_line and line < page.description_line:
+            problems.append(f"{name}:{line}: the jump list must come after the description")
+        if page.sections and line > page.sections[0][1]:
+            problems.append(f"{name}:{line}: the jump list must come before the first resource section")
+        if page.jump_links != expected:
+            want_text = ", ".join(f"{label} ({href})" for href, label in expected)
+            problems.append(f"{name}:{line}: the jump list must link, in order: {want_text}")
+
     # 17: a sibling named in the prerequisites box must also be a cross-link row.
     linked = cross_link_targets(page)
     for a in page.prereq_links:
@@ -503,7 +597,7 @@ def check_structure(name: str, html: str, page: Page) -> list[str]:
 
 
 def check_page(name: str, html: str, siblings: set[str]) -> list[str]:
-    """Checks 3–6 and 8–17 for one topic page.
+    """Checks 3–6, 8–17 and 19 for one topic page.
 
     `siblings` is the set of topic filenames that exist, so cross-links to a
     page that doesn't exist are caught here rather than 404ing in a browser.
@@ -531,13 +625,18 @@ def check_page(name: str, html: str, siblings: set[str]) -> list[str]:
                 problems.append(f'{where}: external link needs target="_blank" rel="noopener": {a.href}')
         elif a.href == "../index.html":
             continue
+        elif a.href.startswith("#"):
+            if a.href[1:] not in page.section_ids:
+                problems.append(f"{where}: {a.href} names no section on this page")
         elif SIBLING_RE.match(a.href):
             if a.href not in siblings:
                 problems.append(f"{where}: links sibling {a.href}, which does not exist")
             elif a.href == own:
                 problems.append(f"{where}: page links to itself")
         else:
-            problems.append(f"{where}: relative link must be ../index.html or a bare sibling filename: {a.href!r}")
+            problems.append(
+                f"{where}: relative link must be ../index.html, a bare sibling filename or a #section: {a.href!r}"
+            )
 
     seen: dict[str, int] = {}
     for it in page.items:
@@ -589,6 +688,26 @@ def check_reciprocity(graph: dict[str, set[str]]) -> list[str]:
     return problems
 
 
+def check_ceiling_exceptions(present: set[str]) -> list[str]:
+    """Check 20: a raised ceiling must name a real page and real sections, and say why.
+
+    A typo in a filename or a section id would otherwise leave the default in
+    force without a word, which is the opposite of what the owner asked for.
+    """
+    problems: list[str] = []
+    ids = {sid for sid, _ in SECTION_ANCHORS.values()}
+    for fname, exc in CEILING_EXCEPTIONS.items():
+        where = f"CEILING_EXCEPTIONS[{fname!r}]"
+        if fname not in present:
+            problems.append(f"{where}: no such page in topics/")
+        for sid in exc.get("sections", {}):
+            if sid not in ids:
+                problems.append(f"{where}: unknown section id {sid!r}")
+        if not str(exc.get("reason", "")).strip() or not str(exc.get("granted", "")).strip():
+            problems.append(f"{where}: give the owner's reason and the date it was granted")
+    return problems
+
+
 def check_cards(cards: list[Card], pages: dict[str, Page]) -> list[str]:
     """Check 18: the landing cards agree with the pages they point at.
 
@@ -621,7 +740,7 @@ WARNING_RULES = {
     "note": f"note longer than {NOTE_MAX_WORDS} words",
     "description": f"description over {DESCRIPTION_MAX_WORDS} words or {DESCRIPTION_MAX_PARAGRAPHS} paragraphs",
     "order": "cross-link rows not in landing-page order",
-    "size": f"section over {SECTION_MAX_ROWS} rows, or page over {PAGE_MAX_ROWS} external rows",
+    "size": f"section over {SECTION_MAX_ROWS} rows, or page over {PAGE_MAX_ROWS} external rows (or a raised ceiling)",
     "tags": f"landing card with more than {TAGS_MAX_WORDS} tag words",
 }
 
@@ -664,15 +783,18 @@ def page_warnings(name: str, page: Page, card_order: list[str]) -> list[Warning_
         elif it.section != TOOLS and it.level is None:
             out.append(Warning_(where, "pill", f"{it.title!r} has no level pill"))
 
-    # Size: a soft ceiling, set at what the largest good pages already are.
+    # Size: a soft ceiling, set at what the largest good pages already are, and
+    # raised only where the owner has granted a page more room.
+    page_max, section_max = page_ceilings(name.rsplit("/", 1)[-1])
     per_section: dict[str, int] = {}
     for it in external:
         per_section[it.section] = per_section.get(it.section, 0) + 1
     for section, n in per_section.items():
-        if n > SECTION_MAX_ROWS:
-            out.append(Warning_(name, "size", f"{section!r} has {n} rows"))
-    if len(external) > PAGE_MAX_ROWS:
-        out.append(Warning_(name, "size", f"page has {len(external)} external rows"))
+        limit = section_max.get(SECTION_ANCHORS.get(section, ("", ""))[0], SECTION_MAX_ROWS)
+        if n > limit:
+            out.append(Warning_(name, "size", f"{section!r} has {n} rows (ceiling {limit})"))
+    if len(external) > page_max:
+        out.append(Warning_(name, "size", f"page has {len(external)} external rows (ceiling {page_max})"))
 
     # Cross-link order: the landing page's order is the cluster's learning path.
     links = [it.href for it in page.items if is_cross_link(it) and it.href in card_order]
@@ -810,6 +932,22 @@ def staleness_report(pages: dict[str, Page]) -> list[str]:
     return lines
 
 
+def ceiling_report(pages: dict[str, Page]) -> list[str]:
+    """How much of each raised ceiling its page uses — a stale exception shows up here."""
+    out: list[str] = []
+    for fname, exc in sorted(CEILING_EXCEPTIONS.items()):
+        page = pages.get(f"topics/{fname}")
+        if page is None:
+            continue
+        external = [it for it in page.items if not is_cross_link(it)]
+        used = [f"page {len(external)}/{exc.get('page', PAGE_MAX_ROWS)}"]
+        for sid, limit in exc.get("sections", {}).items():
+            heading = next((h for h, (i, _) in SECTION_ANCHORS.items() if i == sid), "")
+            used.append(f"{sid} {sum(1 for it in external if it.section == heading)}/{limit}")
+        out.append(f"{fname}: {', '.join(used)} — {exc.get('reason', '')} (granted {exc.get('granted', '?')})")
+    return out
+
+
 def print_report(pages: dict[str, Page], cards: list[Card], raw: dict[str, str]) -> None:
     dup = duplicate_rows(pages)
     print("\nSame URL as a row on more than one page (one home per resource — CLAUDE.md):")
@@ -819,6 +957,9 @@ def print_report(pages: dict[str, Page], cards: list[Card], raw: dict[str, str])
     print("\n".join(tags) if tags else "  none")
     print("\nStaleness:")
     print("\n".join(staleness_report(pages)))
+    raised = ceiling_report(pages)
+    print("\nRaised ceilings (owner-granted; CEILING_EXCEPTIONS):")
+    print("\n".join(f"  {line}" for line in raised) if raised else "  none")
 
 
 # --------------------------------------------------------------------------
@@ -1126,7 +1267,7 @@ def main(argv: list[str] | None = None) -> int:
     for orphan in sorted(present - linked):
         errors.append(f"topics/{orphan} exists but is not linked from index.html")
 
-    # 3–6 and 8–17 per page; 7 and 18 across pages. Warnings are gathered in
+    # 3–6, 8–17 and 19 per page; 7, 18 and 20 across pages. Warnings are gathered in
     # the same pass and never affect the exit code.
     pages: dict[str, Page] = {}
     by_file: dict[str, Page] = {}
@@ -1141,6 +1282,7 @@ def main(argv: list[str] | None = None) -> int:
         warnings += page_warnings(f"topics/{fname}", page, card_order)
     errors += check_reciprocity(graph)
     errors += check_cards(cards, by_file)
+    errors += check_ceiling_exceptions(present)
     warnings += card_warnings(cards)
 
     if errors:

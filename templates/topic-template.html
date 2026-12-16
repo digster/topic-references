@@ -13,6 +13,8 @@
       two-sentence note that ends with the cost if there is one.
     - Level pill on every external row except in Tools & Interactive.
     - Cross-links to sibling pages go last in Further Reading.
+    - Each section keeps its fixed id; the jump list links the sections the
+      page has, in order — delete the <li> of every section you delete.
     - Set "Last updated" to today (YYYY-MM-DD).
   REMOVE EVERY HTML COMMENT from the finished page: topic pages carry none,
   and the checker fails a page that still has one.
@@ -56,9 +58,26 @@
       </div>
     </section>
 
+    <!-- JUMP LIST: one link per section on the page, in page order, with exactly these ids and
+         labels. Delete the <li> of every section you delete; the checker compares the two. -->
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
     <!-- ===================== RESOURCE SECTIONS ===========================
          Keep this order. Every section is optional: DELETE any you can't fill
-         with quality links. About 15 rows a section, 60 a page, at most.
+         with quality links. About 15 rows a section, 60 a page, at most
+         (only the owner raises a page's ceiling — CLAUDE.md, "Page anatomy").
+         Each <section> keeps its fixed id: books, papers, articles, videos,
+         courses, tools, further-reading.
          Resource row pattern:
            <li class="resource-item">
              <a class="res-title" href="URL" target="_blank" rel="noopener">Title (2nd ed.)</a>
@@ -71,7 +90,7 @@
          working knowledge of the topic or graduate-level maths.
     ==================================================================== -->
 
-    <section class="resource-section">
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -83,7 +102,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -95,7 +114,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -107,7 +126,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -119,7 +138,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -132,7 +151,7 @@
     </section>
 
     <!-- Tools rows carry NO level pill. Reference documentation belongs here. -->
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -143,7 +162,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">

@@ -112,6 +112,11 @@ memory file, so the next session does not re-derive it.
 - **`Good to know first` box:** only if there are real prerequisites. It may link a sibling page —
   `<a href="deep-learning.html">the deep learning page</a>`, bare filename, same tab — provided
   that sibling also has a cross-link row at the end of the page.
+- **Jump list:** right after the description, one link per section the page has, in page order.
+  Each section's `<section>` carries a fixed `id`, and the link uses a fixed label: `books` Books ·
+  `papers` Papers · `articles` Articles · `videos` Videos · `courses` Courses · `tools` Tools ·
+  `further-reading` Further reading. Copy the template's `<nav class="jump-list">` and delete the
+  links for the sections you deleted; the checker compares the two.
 
 ### Resource sections (keep this order; every section is optional)
 | Section | Use for |
@@ -138,7 +143,11 @@ memory file, so the next session does not re-derive it.
 
 Within a section, **order by learning path** (gentle intro → hands-on → primary source → deep
 dives), not alphabetically. **Size:** about 15 rows in a section and 60 external rows on a page is
-the ceiling (the checker warns above both).
+the ceiling (the checker warns above both). Only the owner raises a page's ceiling, and only where
+the topic spans distinct sub-areas that each have their own canonical sources — not because good
+resources exist. A raised ceiling is an entry in `CEILING_EXCEPTIONS` in `tests/check_site.py`,
+with its reason and date; never add or widen one yourself, and `--report` shows how much of each
+is used.
 
 ### A resource row
 ```html
@@ -264,9 +273,10 @@ Add **one card** to `#topic-grid` in `index.html`:
   *other* pages to the user and add them to `BACKLOG.md`; do not fix them unasked.
 - **In a browser, at 1280px and 375px:** on the landing page, cards render, the count updates, an
   acronym and a distinctive query find the new card, and a nonsense query shows the no-matches
-  line. On the topic page, the description is first, pills are coloured, the back link works and
-  nothing overflows sideways. The theme is deliberately fixed light — there is no dark mode to
-  check. `LEARNINGS.md` says how to run a browser in a cloud session. Delete any screenshots.
+  line. On the topic page, the description is first, each jump-list chip lands on its section,
+  pills are coloured, the back link works and nothing overflows sideways. The theme is
+  deliberately fixed light — there is no dark mode to check. `LEARNINGS.md` says how to run a
+  browser in a cloud session. Delete any screenshots.
 - **What the checker cannot judge is yours:** whether a link is the right resource, whether a
   level is fair, whether a note says why, whether the page overlaps a sibling, whether the critics
   are there.

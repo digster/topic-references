@@ -74,6 +74,13 @@ resource sections). The shape is defined once in `templates/topic-template.html`
 `CLAUDE.md` and — since 2026-12-15 — enforced by `tests/check_site.py`. Consistency is what makes
 the site feel like a trustworthy reference rather than a pile of pages.
 
+Since 2026-12-16 each resource `<section>` has a fixed `id` (`books`, `papers` … `further-reading`)
+and a `<nav class="jump-list">` under the description links the sections a page has. The long
+pages ran to 27 phone screens, and a reader after courses scrolled past every paper. The jump list
+is plain `#` anchors styled as chips (`styles.css`, smooth scrolling unless the reader asks for
+reduced motion), so it needs no script and works over `file://`. It is written by hand on each
+page; check 19 derives what it must say from the sections present, so it cannot drift.
+
 ### Rules with a number are checked, not just stated
 A review on 2026-12-15 compared `CLAUDE.md` with the 21 pages and found a clean split. Rules that
 were specific and showed an example — the cross-link row, the section order — had held on every
@@ -96,6 +103,14 @@ design decision:
 The limits are deliberately set at what the best existing pages already do — a ceiling of 60
 rows a page and 15 a section, 80 tag words a card — not at an ideal no page meets. A limit that
 every page breaks is how the old ones came to be ignored.
+
+A flat ceiling also treats a broad topic like a narrow one: on Generative AI it pushed the audio,
+video and 3D papers — the page's subject — into Further Reading. So the owner can raise one page's
+ceilings, page-wide or for one section, in `CEILING_EXCEPTIONS` (`tests/check_site.py`), with a
+reason and a date. The checker is the single place an exception lives: check 20 rejects one that
+names a missing page or section or gives no reason, and `--report` shows how much of each is used,
+so a stale one is visible. The rule for granting one — a topic made of distinct sub-areas, each
+with its own canonical sources — is in `CLAUDE.md`; "there are many good resources" is not it.
 
 ### Cross-links reuse the resource row, not a new component
 Topic pages link to each other from the **end of their 🔗 Further Reading section**, as ordinary
@@ -291,6 +306,8 @@ There is none at runtime beyond the search filter:
   when World Models was added, and left the date unable to say when a page was last looked at.
 - **One home per resource:** a resource is a full row on the page whose subject it is.
 - **Topic pages carry no HTML comments;** `CLAUDE.md` and the template are the documentation.
+- **Section anchors** are fixed: `#books`, `#papers`, `#articles`, `#videos`, `#courses`,
+  `#tools`, `#further-reading`. A `#` link anywhere on a page must name one of its sections.
 - Favicon is an inline SVG emoji data-URI in each page's `<head>` — no asset files.
 
 ## Adding/changing things

@@ -37,8 +37,8 @@ Open questions and pending decisions live in one place, [`BACKLOG.md`](BACKLOG.m
 
 **Prefer to do it by hand?**
 1. Copy [`templates/topic-template.html`](templates/topic-template.html) to `topics/<slug>.html`.
-2. Fill in the description and resource sections (delete sections you can't fill well), and
-   remove the template's comments.
+2. Fill in the description and resource sections (delete sections you can't fill well, and their
+   links in the jump list under the description), and remove the template's comments.
 3. Add a card for it in `index.html`, inside the cluster it belongs to — cards are grouped so
    related topics sit together, not sorted alphabetically. Each cluster is marked by an HTML
    comment in the grid.
@@ -67,19 +67,19 @@ not required to view the site:
 uv run tests/check_site.py                   # fast, offline: structure, plus a warning count
 uv run tests/check_site.py --warnings        # list every house-style warning
 uv run tests/check_site.py --warnings world  # ... only for pages whose name contains "world"
-uv run tests/check_site.py --report          # duplicate rows, unused search tags, stale dates
+uv run tests/check_site.py --report          # duplicate rows, unused tags, stale dates, raised ceilings
 uv run tests/check_site.py --online          # also fetch every external link (a few minutes)
 uv run tests/test_check_site.py              # self-tests for the checker itself
 ```
 
 The offline run has two tiers. **Problems** fail the run: a page missing from `index.html` or the
-reverse, a section out of order, an unfilled placeholder, a row with no source or note, an
-external link that does not open in a new tab, a cross-link that is malformed or not answered by
-the other page. **Warnings** never fail it: they count the house-style limits — description and
-note length, level pills, cross-link order, page size, tag count — so you can see where a page
-has drifted. `--online` additionally reports links that are dead, redirected to another site, or
-now showing a page whose title no longer matches the resource, and lists the hosts that block
-scripts so you can check them in a browser.
+reverse, a section out of order, a jump list that doesn't match the page's sections, an unfilled
+placeholder, a row with no source or note, an external link that does not open in a new tab, a
+cross-link that is malformed or not answered by the other page. **Warnings** never fail it: they
+count the house-style limits — description and note length, level pills, cross-link order, page
+size, tag count — so you can see where a page has drifted. `--online` additionally reports links
+that are dead, redirected to another site, or now showing a page whose title no longer matches the
+resource, and lists the hosts that block scripts so you can check them in a browser.
 
 ## Deploy to GitHub Pages
 
