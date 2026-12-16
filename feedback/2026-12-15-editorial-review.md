@@ -28,7 +28,7 @@ few where no candidate verified; **"Rev. 3 — open"** marks what is left, all o
 | URLs that are a row on two or more pages | 20 | 9, each a deliberate hinge with its own note |
 | Longest description | 370 words | under 200 on every page |
 | First resource on a phone (worst page) | 3.4 screens | 2.2 screens |
-| External rows on all pages | 854 | 877 — 72 links new to their page, 49 cut, re-homed or replaced |
+| External rows on all pages | 854 | 877 — 72 links new to their page; 49 left one (*Appendix E*: one resource left the site) |
 
 What is left is of three kinds: **owner decisions** (`D-3`, `D-5`, `D-6`, `D-7`, `GA-02`),
 **dated items not yet due** (`CAL-01` to `CAL-05`), and **checks that need a real browser**
@@ -1319,3 +1319,84 @@ a reciprocal cross-link row, so a new topic will not re-date its siblings again.
 - Candidate resources were not verified — see the evidence labels.
 - Claims about events after mid-2026 that are not marked `[Checked]` rest on the pages' own
   statements.
+
+### E. What rev. 3 took off each page
+
+Every row link that left a page between `bfaa639` (the pages before rev. 3) and the end of rev. 3:
+**49**. Only **one** resource left the site. Each link below is the address the row used, so a row
+can be restored as it was. The moves and note links are in commit `c0afd47`; the address
+changes are in `0398fc6` and `29757b8`.
+
+**Removed from the site (1)**
+
+| Page | Resource | Why | Item |
+|---|---|---|---|
+| LLMs | [*ChatGPT Prompt Engineering for Developers*](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) — Isa Fulford & Andrew Ng, DeepLearning.AI (2023) | The weakest row: its note already apologised for its age, and Anthropic's interactive tutorial and the DAIR guide cover the same ground | `LLM-03` |
+
+**Replaced by a newer edition (1)**
+
+| Page | Resource | Now | Item |
+|---|---|---|---|
+| Machine Learning | [*Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow* (3rd ed.)](https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/) — Géron, O'Reilly (2022) | The row is the PyTorch edition; this edition's notebooks (`ageron/handson-ml3`) are a note link | `FIX-06` |
+
+**Moved to the page whose subject it is (15)** — one home per resource (`SITE-05`)
+
+| From | Resource | Now a row on |
+|---|---|---|
+| LLMs | [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762) | Transformers and Deep Learning |
+| LLMs | [*The Illustrated Transformer*](https://jalammar.github.io/illustrated-transformer/) | Transformers |
+| LLMs | [3Blue1Brown, "Transformers, the tech behind LLMs"](https://www.youtube.com/watch?v=wjZofJX0v4M) | Transformers |
+| LLMs | [Karpathy, "Let's build GPT"](https://www.youtube.com/watch?v=kCc8FmEb1nY) | Transformers |
+| LLMs | [*LLM Visualization*](https://bbycroft.net/llm) | Transformers |
+| LLMs | [Transformer Circuits Thread](https://transformer-circuits.pub/) | Transformers (LLMs now has *On the Biology of a Large Language Model* from the same site, `LLM-04`) |
+| LLMs, Transformers | [Karpathy, *Neural Networks: Zero to Hero*](https://karpathy.ai/zero-to-hero.html) | Deep Learning (Transformers keeps it as a note link) |
+| LLMs | [The AI Index Report](https://hai.stanford.edu/ai-index) | AI, where it replaces the dated "2026 AI Index Report" row (`CAL-06`) |
+| Transformers | [*Hands-On Large Language Models*](https://www.llm-book.com/) | LLMs |
+| Transformers | [*Build a Large Language Model (From Scratch)*](https://www.manning.com/books/build-a-large-language-model-from-scratch) | LLMs |
+| Transformers | [*Speech and Language Processing* (3rd ed., draft)](https://web.stanford.edu/~jurafsky/slp3/) | LLMs |
+| Transformers | [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/) | LLMs |
+| Generative AI | [CLIP, "Learning Transferable Visual Models From Natural Language Supervision"](https://arxiv.org/abs/2103.00020) | Computer Vision (`SITE-20`) |
+
+The table has 13 lines for 15 rows: *Zero to Hero* left two pages, and the AI page's dated AI
+Index row was merged into the moved one.
+
+**Kept as a link in another row's note (9)**
+
+| Page | Resource | Now in the note of | Item |
+|---|---|---|---|
+| AI | [CS 188 lecture videos](https://www.youtube.com/@berkeley-cs188) | the CS 188 course row | `SITE-19` |
+| DSA | [MIT 6.006 lecture videos](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/) | the 6.006 course row | `DSA-02`, `SITE-19` |
+| Deep Learning | [CS231n lectures (Spring 2025)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | the CS231n course notes row | `SITE-19` |
+| LLMs | [CS336 lectures (2026)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | the CS336 course row | `SITE-19` |
+| Generative AI | [StyleGAN](https://arxiv.org/abs/1812.04948) — Karras et al. (2019) | the GAN row | `SITE-20` |
+| Generative AI | [GPT-4o system card addendum: native image generation](https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf) — OpenAI (2025) | the DALL·E row | `SITE-20` |
+| Generative AI | [Song & Ermon, score matching with Langevin dynamics](https://arxiv.org/abs/1907.05600) (2019) | the score-based SDE row; Song's blog post of the same title stays a row | `SITE-20` |
+| World Models | [DayDreamer](https://arxiv.org/abs/2206.14176) (2022) | the DreamerV3 row | `SITE-20` |
+| World Models | [GAIA-1](https://arxiv.org/abs/2309.17080) (2023) | the Cosmos row | `SITE-20` |
+
+The Generative AI page was at the 60-row ceiling, so these note links, and CLIP's move, made
+room for the fast-sampling, video and personalisation rows (`GEN-01` to `GEN-03`).
+
+**Same resource, new address (23)** — nothing a reader would miss
+- ethereum.org dropped `/en/` from its paths (15 rows on Blockchain, Ethereum, Layer 2, DeFi,
+  NFTs, DAOs and ZK).
+- `http://` → `https://` (5): the Dartmouth proposal, *Multiagent Systems*, Nielsen's *Neural
+  Networks and Deep Learning*, Koza (1989), the GP Bibliography (`SITE-09`).
+- Moved by their owners (3): Glenbrook's *Payments Systems in the U.S.*, the DeFi MOOC
+  (`defi-learning.org/f22`) and the ZKP MOOC (`rdi.berkeley.edu/zk-learning`).
+
+**Moved to another section of the same page (21)** — still on the page
+- Generative AI, Papers → Further Reading (10): ControlNet; the audio branch (WaveNet, MusicGen,
+  VALL-E); video (Video Diffusion Models, Movie Gen); 3D (NeRF, Instant NGP, 3D Gaussian
+  Splatting, DreamFusion) — `SITE-20`.
+- World Models, Papers → Further Reading (4): the debate over whether LLMs and video models have
+  world models (Othello-GPT, "Evaluating the World Model Implicit in a Generative Model",
+  "General agents contain world models", "How Far is Video Generation from World Model") —
+  `SITE-20`.
+- Computer Vision, Papers → Further Reading (2): the Summer Vision Project, LLaVA — `SITE-20`.
+- Structuralism, Books → Further Reading (1): Dosse, *History of Structuralism* vol. 1 — `STR-04`.
+- To the section the contract assigns (4): *Zero to Hero* Videos → Courses (Deep Learning);
+  Solidity docs Papers → Tools (Ethereum); Circom and Noir Courses → Tools (ZK) — `SITE-19`.
+
+Candidates considered and **not added**, and claims cut from notes, are listed in
+`memory/2026-12-16.md` under *Dropped, and why*.
