@@ -21,40 +21,29 @@
 
     <div class="topic-header">
       <h1>Reinforcement Learning</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
       <p>
-        <strong>Reinforcement learning</strong> (RL) is learning by trial and error. An
-        <em>agent</em> acts in an <em>environment</em>, receives a numerical
-        <strong>reward</strong>, and has to discover a <strong>policy</strong> — a way of choosing
-        actions — that collects as much reward as possible over time. Nobody labels the right move.
-        The reward for a good decision can arrive many steps later, so the agent must work out which
-        of its choices earned it, and it has to keep <em>exploring</em> actions it is unsure about
-        instead of only <em>exploiting</em> what already works. The problem is usually written as a
-        Markov decision process, and most methods learn a <strong>value function</strong> — how much
-        future reward to expect from here — using equations Richard Bellman wrote down in the 1950s.
+        Reinforcement learning (RL) is learning by trial and error. An <em>agent</em> acts in an
+        <em>environment</em>, receives a numerical reward and must discover a policy — a way of
+        choosing actions — that collects as much reward as possible over time. Nobody labels the
+        right move; the reward for a good decision can arrive many steps later, and the agent must
+        keep <em>exploring</em> actions it is unsure of instead of only <em>exploiting</em> what
+        works. Most methods learn a value function, using equations Richard Bellman wrote down in
+        the 1950s.
       </p>
       <p>
-        The field joined two older ideas: trial-and-error learning from animal psychology and
-        dynamic programming from optimal control. Andrew Barto and Richard Sutton built its
-        foundations from the 1980s on, above all <strong>temporal-difference learning</strong>, and
-        received the 2024 Turing Award for it. With deep networks attached, RL learned Atari games
-        from raw pixels, defeated Go champion Lee Sedol in 2016, taught itself chess, shogi and Go
-        through self-play, and has since shaped fusion plasmas and beaten champion drone pilots. It
-        is also how language models are post-trained: reinforcement learning from human feedback
-        helped turn a text predictor into ChatGPT, and RL on answers that can be checked
-        automatically — maths, code — produced today's reasoning models.
+        Andrew Barto and Richard Sutton built the field's foundations from the 1980s, above all
+        temporal-difference learning, and received the 2024 Turing Award for it. With deep networks,
+        RL learned Atari from pixels, beat Go champion Lee Sedol, and now post-trains language
+        models: RLHF helped make ChatGPT, and RL on checkable answers produced today's reasoning
+        models. It is also notoriously hard to get working — sample-hungry, sensitive to random
+        seeds, and quick to exploit any gap between the reward you wrote and the behaviour you
+        meant.
       </p>
-      <p>
-        It is notoriously hard to get working, too. RL needs enormous amounts of experience, results
-        swing with random seeds and small implementation details, and an agent will exploit any gap
-        between the reward you wrote and the behaviour you meant. This page runs from the tabular
-        core — dynamic programming, Monte Carlo and TD learning, Q-learning — through policy
-        gradients and deep RL to planning, world models and RL on language models, and keeps the
-        evaluation and reward-design pitfalls in view throughout.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> comfortable Python and NumPy, probability up to
         expectation and conditional probability (nearly everything here is an expected value), and
@@ -78,7 +67,7 @@
           <a class="res-title" href="http://www.incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener">Reinforcement Learning: An Introduction (2nd ed.)</a>
           <span class="res-source">— Richard S. Sutton &amp; Andrew G. Barto, MIT Press (2018)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The standard textbook, by the field's two Turing Award–winning pioneers, free as a full PDF from their page along with code and slides. Part I is the tabular core — bandits, dynamic programming, Monte Carlo, TD and Q-learning — Part II function approximation and policy gradients, Part III the links to psychology and neuroscience.</p>
+          <p class="resource-note">The standard textbook, by the field's two Turing Award–winning pioneers. Part I is the tabular core — bandits, dynamic programming, Monte Carlo, TD and Q-learning — Part II function approximation and policy gradients, Part III psychology and neuroscience. Free online; print is paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.packtpub.com/en-us/product/deep-reinforcement-learning-hands-on-9781835882702" target="_blank" rel="noopener">Deep Reinforcement Learning Hands-On (3rd ed.)</a>
@@ -94,7 +83,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2412.05265" target="_blank" rel="noopener">Reinforcement Learning: An Overview</a>
-          <span class="res-source">— Kevin P. Murphy (2024, revised through 2025)</span>
+          <span class="res-source">— Kevin P. Murphy (2024, revised December 2025)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Free and kept up to date by the author of <em>Probabilistic Machine Learning</em>: value-based, policy-based and model-based deep RL, multi-agent, offline and hierarchical RL, and a part on LLMs and RL with code. The quickest way to see the whole modern field in one place.</p>
         </li>
@@ -126,13 +115,13 @@
           <a class="res-title" href="https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf" target="_blank" rel="noopener">Q-learning</a>
           <span class="res-source">— Christopher J. C. H. Watkins &amp; Peter Dayan, Machine Learning 8 (1992)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Learn the value of every action in every state directly, whatever exploring policy generated the data. Watkins introduced Q-learning in his 1989 thesis; this note proves it converges to the optimal action values with probability 1, provided every action keeps being tried in every state. Free from Dayan's page.</p>
+          <p class="resource-note">Learn the value of every action in every state directly, whatever policy generated the data. Watkins introduced Q-learning in his 1989 thesis; this note proves it converges to the optimal values, provided every action keeps being tried. Free from Dayan's page.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://dl.acm.org/doi/10.1145/203330.203343" target="_blank" rel="noopener">Temporal Difference Learning and TD-Gammon</a>
           <span class="res-source">— Gerald Tesauro, Communications of the ACM (1995)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">A neural network that learned backgammon purely by playing itself, starting from random weights, then lost a net of only 7 points over 38 games against top human players — and changed how experts play some opening rolls. Still the clearest short account of learning by self-play; free from the ACM Digital Library.</p>
+          <p class="resource-note">A network that learned backgammon purely by playing itself, then lost a net of only 7 points over 38 games against top players and changed how experts play some openings. Still the clearest short account of self-play. Free in the ACM Digital Library.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://proceedings.neurips.cc/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html" target="_blank" rel="noopener">Policy Gradient Methods for Reinforcement Learning with Function Approximation</a>
@@ -162,7 +151,7 @@
           <a class="res-title" href="https://discovery.ucl.ac.uk/id/eprint/10069050/" target="_blank" rel="noopener">A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play</a>
           <span class="res-source">— Silver et al., DeepMind / Science (2018)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">AlphaZero: no human games and no knowledge beyond the rules — self-play plus Monte Carlo tree search guided by one learned network beat a world-champion program at chess, shogi and Go. Free accepted version in UCL's repository; <a href="https://arxiv.org/abs/1911.08265" target="_blank" rel="noopener">MuZero</a> (2020) went further and planned with a model it learned itself, rules included.</p>
+          <p class="resource-note">No human games and no knowledge beyond the rules: self-play plus tree search guided by one network beat world-champion programs at chess, shogi and Go. Free accepted version from UCL; <a href="https://arxiv.org/abs/1911.08265" target="_blank" rel="noopener">MuZero</a> (2020) learned the rules too.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener">Mastering Diverse Domains through World Models (DreamerV3)</a>
@@ -174,19 +163,19 @@
           <a class="res-title" href="https://www.nature.com/articles/s41586-023-06419-4" target="_blank" rel="noopener">Champion-level drone racing using deep reinforcement learning</a>
           <span class="res-source">— Kaufmann et al., Nature (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Swift, trained with deep RL in simulation plus data from the physical world, won races against three human champions — including the world champions of two leagues — in real head-to-head racing. Open access; DeepMind's <a href="https://www.nature.com/articles/s41586-021-04301-9" target="_blank" rel="noopener">tokamak controller</a> (2022), which shaped fusion plasmas, is the other landmark of RL leaving the simulator.</p>
+          <p class="resource-note">Swift, trained with deep RL in simulation plus real-world data, beat three human champions in head-to-head races. DeepMind's <a href="https://www.nature.com/articles/s41586-021-04301-9" target="_blank" rel="noopener">tokamak controller</a> (2022), which shaped fusion plasmas, is the other landmark of RL leaving the simulator. Open access.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">Deep reinforcement learning from human preferences</a>
           <span class="res-source">— Christiano, Leike, Brown, Martic, Legg &amp; Amodei, NeurIPS (2017)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The origin of RLHF: learn a reward model from a person choosing the better of two short clips, then optimise it with RL. Atari and simulated robots trained with feedback on under 1% of their interactions, and new behaviours learned from about an hour of human time. InstructGPT, on the LLM page, applied the recipe to text.</p>
+          <p class="resource-note">The origin of RLHF: learn a reward model from a person choosing the better of two clips, then optimise it with RL. Feedback on under 1% of interactions was enough for Atari and simulated robots; InstructGPT, on the LLM page, applied it to text.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>
           <span class="res-source">— Shao et al., DeepSeek-AI (2024)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Introduces GRPO: PPO without the value network, scoring each sampled answer against the others in its group. It became the algorithm behind DeepSeek-R1 and much open reasoning work — though <a href="https://arxiv.org/abs/2504.13837" target="_blank" rel="noopener">Yue et al.</a> (2025) find that RL with verifiable rewards mostly sharpens reasoning the base model could already do rather than adding new patterns.</p>
+          <p class="resource-note">Introduces GRPO: PPO without the value network, scoring each sampled answer against the others in its group — the algorithm behind DeepSeek-R1. <a href="https://arxiv.org/abs/2504.13837" target="_blank" rel="noopener">Yue et al.</a> (2025) find such RL mostly sharpens reasoning the base model could already do.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1709.06560" target="_blank" rel="noopener">Deep Reinforcement Learning that Matters</a>
@@ -234,7 +223,7 @@
           <a class="res-title" href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/" target="_blank" rel="noopener">Reward Hacking in Reinforcement Learning</a>
           <span class="res-source">— Lilian Weng (2024)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">How agents exploit flawed rewards, from a robot hand that fools its human judges by hovering between the object and the camera to coding models that rewrite unit tests to pass them — and what is known about preventing it. DeepMind's <a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/" target="_blank" rel="noopener">specification gaming</a> post is the short illustrated version.</p>
+          <p class="resource-note">How agents exploit flawed rewards, from a robot hand that fools its judges by hovering between object and camera to coding models that rewrite unit tests — and what is known about preventing it. DeepMind's <a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/" target="_blank" rel="noopener">specification gaming</a> post is the short version.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://magazine.sebastianraschka.com/p/the-state-of-llm-reasoning-model-training" target="_blank" rel="noopener">The State of Reinforcement Learning for LLM Reasoning</a>
@@ -264,7 +253,7 @@
           <a class="res-title" href="https://www.youtube.com/watch?v=kopoLzvh5jY" target="_blank" rel="noopener">Multi-Agent Hide and Seek</a>
           <span class="res-source">— OpenAI (2019)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">What RL can do with nothing but the score of a hide-and-seek game: hiders and seekers training by self-play discover strategy after strategy — shelters built from boxes, ramps to break in — each forcing the other side to adapt. The paper is <a href="https://arxiv.org/abs/1909.07528" target="_blank" rel="noopener">Emergent Tool Use From Multi-Agent Autocurricula</a>.</p>
+          <p class="resource-note">What RL can do with nothing but a game score: hiders and seekers trained by self-play discover strategy after strategy — box shelters, ramps to break in — each forcing a counter. <a href="https://arxiv.org/abs/1909.07528" target="_blank" rel="noopener">The paper</a> has the details.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/playlist?list=PLzvYlJMoZ02Dxtwe-MmH4nOB5jYlMGBjr" target="_blank" rel="noopener">Reinforcement Learning, by the Book</a>
@@ -312,7 +301,7 @@
           <a class="res-title" href="https://www.coursera.org/specializations/reinforcement-learning" target="_blank" rel="noopener">Reinforcement Learning Specialization</a>
           <span class="res-source">— Martha White &amp; Adam White, University of Alberta (Coursera)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Four courses from Sutton's university: sequential decision making, MDPs and dynamic programming; sample-based methods such as Monte Carlo and TD; function approximation; and a capstone that builds a complete agent. Paid — Coursera offers no free audit for it.</p>
+          <p class="resource-note">Four courses from Sutton's university: sequential decision making, MDPs and dynamic programming; sample-based methods such as Monte Carlo and TD; function approximation; and a capstone that builds a complete agent. First module free; the rest is paid, with financial aid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://spinningup.openai.com/en/latest/" target="_blank" rel="noopener">Spinning Up in Deep RL</a>
@@ -384,22 +373,26 @@
         <li class="resource-item">
           <a class="res-title" href="https://rltheorybook.github.io/" target="_blank" rel="noopener">Reinforcement Learning: Theory and Algorithms</a>
           <span class="res-source">— Alekh Agarwal, Nan Jiang, Sham M. Kakade, Wen Sun &amp; Kianté Brantley (draft, updated 2026)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The theory route: when RL provably works and how much data it needs — sample complexity, exploration, and the analysis of policy-gradient and imitation-learning methods. Free draft.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://web.mit.edu/dimitrib/www/RLbook.html" target="_blank" rel="noopener">A Course in Reinforcement Learning (2nd ed.)</a>
           <span class="res-source">— Dimitri P. Bertsekas (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">RL seen from optimal control — approximate dynamic programming, rollout and policy iteration — by the author of the standard dynamic-programming texts. Free PDF from his page, alongside his <em>Lessons from AlphaZero</em>.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2005.01643" target="_blank" rel="noopener">Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems</a>
           <span class="res-source">— Sergey Levine, Aviral Kumar, George Tucker &amp; Justin Fu (2020)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Learning a policy from a fixed dataset with no new interaction — the setting healthcare, education and robotics can actually offer — and why distribution shift makes it hard.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf" target="_blank" rel="noopener">Welcome to the Era of Experience</a>
           <span class="res-source">— David Silver &amp; Richard S. Sutton (2025)</span>
-          <p class="resource-note">The case that the next generation of agents will learn mainly from their own experience rather than from human data. A preprint of a chapter for MIT Press's <em>Designing an Intelligence</em>; read it with <a href="https://www.sciencedirect.com/science/article/pii/S0004370221000862" target="_blank" rel="noopener">Reward is enough</a> (2021), their argument with Singh and Precup that maximising reward could account for intelligence itself.</p>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The case that the next agents will learn mainly from their own experience rather than human data — a chapter preprint for MIT Press's <em>Designing an Intelligence</em>. Read it with <a href="https://www.sciencedirect.com/science/article/pii/S0004370221000862" target="_blank" rel="noopener">Reward is enough</a> (2021): maximising reward as an account of intelligence itself.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>

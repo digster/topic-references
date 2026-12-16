@@ -27,27 +27,22 @@
     <section class="description">
       <p>
         Artificial intelligence is the study of building <strong>agents</strong> — things that
-        perceive an environment and act in it to achieve goals. That one definition, which Russell
-        and Norvig put at the front of <em>Artificial Intelligence: A Modern Approach</em>, is what
-        holds an otherwise sprawling field together. A chess engine, a delivery robot, a spam
-        filter and a chatbot are all agents; they differ in what they can observe, how much they
-        know in advance, and whether the world is predictable enough to plan through.
+        perceive an environment and act in it to achieve goals. That definition, which Russell and
+        Norvig put at the front of <em>Artificial Intelligence: A Modern Approach</em>, holds a
+        sprawling field together: a chess engine, a delivery robot, a spam filter and a chatbot are
+        all agents, differing in what they can observe, what they know in advance, and whether the
+        world is predictable enough to plan through.
       </p>
       <p>
-        From that frame the classical toolkit falls out in order: <strong>search</strong> when you
-        know the rules and need a route to the goal, <strong>adversarial search</strong> when
-        something is playing against you, <strong>constraint satisfaction and logic</strong> when
-        the problem is better stated than explored, <strong>planning</strong> when actions have
-        preconditions and effects, <strong>probability</strong> when you cannot see everything, and
-        <strong>reinforcement learning</strong> when nobody can tell you the right answer but the
-        world will eventually score you.
+        From that frame the classical toolkit falls out in order: search when you know the rules,
+        adversarial search when something plays against you, constraint satisfaction and logic when
+        a problem is better stated than explored, planning when actions have preconditions and
+        effects, probability when you cannot see everything, and reinforcement learning when only
+        the world can score you. Learning is one technique in that picture, not the whole of it.
+        This page is the map and the classical core; the depth lives on the sibling pages linked at
+        the bottom.
       </p>
-      <p>
-        Learning is one technique inside that picture rather than the whole of it — a point worth
-        keeping in view now that "AI" is often used to mean "a large language model." This page is
-        the map and the classical core; the depth on statistical learning, deep networks,
-        transformers, LLMs and image generation lives on the sibling pages linked at the bottom.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> comfortable programming in some language (Python for
         most course material), basic data structures and graph algorithms, and enough probability
@@ -145,6 +140,18 @@
           <p class="resource-note">The grant application that named the field, and proposed to make substantial progress on it over one summer with ten people. Short, and a useful calibration on AI timelines.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://www-formal.stanford.edu/jmc/mcc59.html" target="_blank" rel="noopener">Programs with Common Sense</a>
+          <span class="res-source">— John McCarthy, Teddington Conference on the Mechanization of Thought Processes (1958)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">In McCarthy's own words, probably the first paper on logical AI: what a program knows is held as sentences in logic, not buried in its code. The root of knowledge representation and of AIMA's logic chapters. Free on McCarthy's site.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://ieeexplore.ieee.org/document/4082128/" target="_blank" rel="noopener">A Formal Basis for the Heuristic Determination of Minimum Cost Paths</a>
+          <span class="res-source">— Peter Hart, Nils Nilsson &amp; Bertram Raphael, IEEE Transactions on Systems Science and Cybernetics 4(2) (1968)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The A* paper: guide Dijkstra's search with an estimate of the remaining cost that never overestimates, and you still find the cheapest path while exploring far less. The proof under every pathfinder. Paywalled at IEEE.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://people.csail.mit.edu/brooks/papers/representation.pdf" target="_blank" rel="noopener">Intelligence Without Representation</a>
           <span class="res-source">— Rodney Brooks, Artificial Intelligence 47 (1991)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -209,6 +216,12 @@
           <span class="res-source">— Peter Norvig (2011)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Norvig answering Chomsky's charge that statistical models aren't science. The clearest account of the split between AI as understanding and AI as engineering — the argument underneath the whole symbolic-versus-statistical story.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://knightcolumbia.org/research/ai-as-normal-technology" target="_blank" rel="noopener">AI as Normal Technology</a>
+          <span class="res-source">— Arvind Narayanan &amp; Sayash Kapoor, Knight First Amendment Institute (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">A long essay arguing that AI will reshape society the way electricity and the internet did — slowly, through adoption and institutions — rather than as a coming superintelligence. The sober counterweight to both hype and doom.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://plato.stanford.edu/entries/artificial-intelligence/" target="_blank" rel="noopener">Artificial Intelligence</a>
@@ -280,7 +293,7 @@
           <a class="res-title" href="https://www.udacity.com/course/intro-to-artificial-intelligence--cs271" target="_blank" rel="noopener">Intro to Artificial Intelligence</a>
           <span class="res-source">— Peter Norvig &amp; Sebastian Thrun, Udacity</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The 2011 Stanford course that started the MOOC era, taught by AIMA's co-author and the leader of Stanford's DARPA Grand Challenge team. Free to audit.</p>
+          <p class="resource-note">The 2011 Stanford course that started the MOOC era, taught by AIMA's co-author and the leader of Stanford's DARPA Grand Challenge team. Free.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://stanford-cs221.github.io/autumn2026/" target="_blank" rel="noopener">CS221: Artificial Intelligence — Principles and Techniques</a>
@@ -292,7 +305,7 @@
           <a class="res-title" href="https://www.coursera.org/specializations/probabilistic-graphical-models" target="_blank" rel="noopener">Probabilistic Graphical Models Specialization</a>
           <span class="res-source">— Daphne Koller, Stanford (Coursera)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Bayesian networks, Markov networks, inference and learning, taught by the co-author of the standard textbook on them — the rigorous version of AIMA's reasoning-under-uncertainty chapters. Free to enrol; graded work and certificates are paid.</p>
+          <p class="resource-note">Bayesian networks, Markov networks, inference and learning, taught by the co-author of the standard textbook on them — the rigorous version of AIMA's reasoning-under-uncertainty chapters. First module free; the rest is paid, with financial aid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://spinningup.openai.com/en/latest/" target="_blank" rel="noopener">Spinning Up in Deep RL</a>
@@ -328,23 +341,27 @@
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">The 2026 AI Index Report</a>
-          <span class="res-source">— Stanford HAI</span>
-          <p class="resource-note">Free annual audit of the field in numbers — capability benchmarks, compute, investment, policy. Use it to check any claim about where AI currently stands.</p>
+          <a class="res-title" href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">The AI Index Report</a>
+          <span class="res-source">— Stanford HAI (annual; 2026 edition)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Free annual audit of the field in numbers — capability benchmarks, compute, investment, policy. Use it to check any claim about where AI stands.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://ai100.stanford.edu/" target="_blank" rel="noopener">One Hundred Year Study on Artificial Intelligence (AI100)</a>
           <span class="res-source">— Stanford University</span>
+          <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">A century-long study issuing a panel report every five years on AI's effects on society. The long view, written by researchers rather than commentators.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://internationalaisafetyreport.org/" target="_blank" rel="noopener">International AI Safety Report 2026</a>
-          <span class="res-source">— chaired by Yoshua Bengio, with 100+ experts and 30+ countries (2026)</span>
+          <a class="res-title" href="https://internationalaisafetyreport.org/" target="_blank" rel="noopener">International AI Safety Report</a>
+          <span class="res-source">— chaired by Yoshua Bengio, with 100+ experts and 30+ countries (annual; 2026 edition)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The scientific consensus review of what general-purpose AI can do and what could go wrong, updated annually. The AI Index's counterpart for risks rather than capabilities.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.masfoundations.org/" target="_blank" rel="noopener">Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations</a>
           <span class="res-source">— Yoav Shoham &amp; Kevin Leyton-Brown, Cambridge University Press (2009)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">What changes when there is more than one agent — game theory, auctions, voting, learning in the presence of others. The part of AI the single-agent textbooks leave out; free as a PDF from the authors.</p>
         </li>
         <li class="resource-item">

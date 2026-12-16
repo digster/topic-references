@@ -69,6 +69,12 @@
           <p class="resource-note">Where attention came from: a recurrent translator that learns to look back at the relevant source words instead of squeezing a whole sentence into one vector. The problem the Transformer finished solving.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1508.07909" target="_blank" rel="noopener">Neural Machine Translation of Rare Words with Subword Units</a>
+          <span class="res-source">— Sennrich, Haddow &amp; Birch, ACL (2016)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Byte-pair encoding for text: split rare words into frequent subword pieces, so a fixed vocabulary covers any input. Nearly every transformer's tokenizer descends from it; Karpathy's tokenizer video, on the LLM page, builds one.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
           <span class="res-source">— Vaswani et al., NeurIPS (2017)</span>
           <span class="level" data-level="advanced">Advanced</span>
@@ -114,7 +120,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a>
           <span class="res-source">— Dao et al., NeurIPS (2022)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Same attention, reorganized around GPU memory hierarchy. The clearest example of how hardware-aware engineering, not new math, unlocked long contexts.</p>
+          <p class="resource-note">Same attention, reorganised around the GPU memory hierarchy. The clearest example of how hardware-aware engineering, not new maths, unlocked long contexts.</p>
         </li>
       </ul>
     </section>
@@ -127,6 +133,12 @@
           <span class="res-source">— Jay Alammar</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The most-read visual walkthrough of the architecture, and still the best first thing to read.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lilianweng.github.io/posts/2018-06-24-attention/" target="_blank" rel="noopener">Attention? Attention!</a>
+          <span class="res-source">— Lilian Weng, Lil'Log (2018)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Attention before and up to the Transformer — the seq2seq bottleneck, Bahdanau and Luong attention, self-attention — with the equations side by side. The history that explains the design.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://peterbloem.nl/blog/transformers" target="_blank" rel="noopener">Transformers from Scratch</a>
@@ -144,11 +156,11 @@
           <a class="res-title" href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts" target="_blank" rel="noopener">A Visual Guide to Mixture of Experts (MoE)</a>
           <span class="res-source">— Maarten Grootendorst (2024)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Fifty-plus visualizations of experts, routers and load balancing — the sparse-layer design that most frontier models now use to grow parameters without growing inference cost.</p>
+          <p class="resource-note">Fifty-plus visualisations of experts, routers and load balancing — the sparse-layer design most frontier models now use to grow parameters without growing inference cost.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison" target="_blank" rel="noopener">The Big LLM Architecture Comparison</a>
-          <span class="res-source">— Sebastian Raschka, Ahead of AI (2025, updated since)</span>
+          <span class="res-source">— Sebastian Raschka, Ahead of AI (2025, updated April 2026)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Side-by-side teardown of recent open models — MoE layouts, latent attention, sliding windows, norm placement. The fastest way to see what actually changed since 2017.</p>
         </li>
@@ -169,6 +181,12 @@
           <span class="res-source">— 3Blue1Brown</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The companion chapter on attention itself: what queries, keys and values are actually doing, shown geometrically.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/watch?v=9-Jl0dxWQs8" target="_blank" rel="noopener">How might LLMs store facts (Ch. 7)</a>
+          <span class="res-source">— 3Blue1Brown (2024)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The third chapter in the set: what the MLP layers between attention blocks do, and how a model might store a fact such as "Michael Jordan plays basketball" in them.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">Let's build GPT: from scratch, in code, spelled out</a>

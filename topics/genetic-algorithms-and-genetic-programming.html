@@ -21,35 +21,28 @@
 
     <div class="topic-header">
       <h1>Genetic Algorithms and Genetic Programming</h1>
-      <p class="last-updated">Last updated: 2026-09-27</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
       <p>
         A <strong>genetic algorithm</strong> (GA) solves a problem by breeding answers rather than
         deriving one. It keeps a <em>population</em> of candidate solutions, scores each with a
-        <strong>fitness function</strong>, and lets the better ones reproduce: pieces of two parents
-        are recombined (<strong>crossover</strong>), small random changes are added
-        (<strong>mutation</strong>), and over many generations the population drifts toward good
-        solutions. John Holland worked the idea out at the University of Michigan in the 1960s and
-        70s. <strong>Genetic programming</strong> (GP), popularised by John Koza in 1992, runs the
-        same loop on computer programs themselves — usually expression trees — so what evolves is a
-        formula or a piece of code rather than a list of numbers.
+        fitness function and lets the better ones reproduce: parents are recombined (crossover),
+        small random changes are added (mutation), and over generations the population drifts toward
+        good solutions. John Holland developed the idea in the 1960s and 70s; <strong>genetic
+        programming</strong> (GP), popularised by John Koza in 1992, runs the same loop on programs,
+        so what evolves is a formula or a piece of code.
       </p>
       <p>
-        The appeal is how little either one assumes. There is no gradient to compute and no model of
-        the problem to write, only a way to score a candidate, so they work where calculus-based
-        optimisation can't: schedules, engineering designs, game controllers, several conflicting
-        objectives at once. The price is thousands of evaluations and no guarantee of finding the
-        optimum — and the No Free Lunch theorems make precise that no optimiser wins on every problem.
-        The payoffs are real all the same: an evolved antenna flew on NASA's ST5 mission in 2006,
-        GP-based symbolic regression recovers readable equations from data, and since 2023 FunSearch
-        and AlphaEvolve have put a language model in the mutation step to discover new algorithms.
+        The appeal is how little either assumes: no gradient and no model of the problem, only a way
+        to score a candidate. The price is thousands of evaluations and no guarantee of the optimum.
+        The payoffs are real — an evolved antenna flew on NASA's ST5 mission, GP recovers readable
+        equations from data, and FunSearch and AlphaEvolve now put a language model in the mutation
+        step. This page runs from the classic GA and GP to neuroevolution, evolution strategies and
+        LLM-guided evolution.
       </p>
-      <p>
-        This page starts with the classic GA and GP, then follows them into neuroevolution, evolution
-        strategies, open-ended search and LLM-guided program evolution.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> comfortable programming (Python for most tutorials),
         basic probability (random sampling, distributions), and the idea of an optimisation problem —
@@ -96,7 +89,7 @@
           <a class="res-title" href="https://algorithmsbook.com/optimization/" target="_blank" rel="noopener">Algorithms for Optimization</a>
           <span class="res-source">— Mykel J. Kochenderfer &amp; Tim A. Wheeler, MIT Press (2019)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Puts GAs where they belong — one chapter of population methods beside gradient descent, direct search and surrogate models — which is what you need to decide whether a GA is the right tool at all. Free PDF with Julia code; a second edition is due in January 2027.</p>
+          <p class="resource-note">Puts GAs where they belong — one chapter of population methods beside gradient descent, direct search and surrogate models — so you can judge whether a GA is the right tool. Free PDF with Julia code; a second edition is out on 5 January 2027.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.informit.com/store/genetic-algorithms-in-search-optimization-and-machine-9780201157673" target="_blank" rel="noopener">Genetic Algorithms in Search, Optimization, and Machine Learning</a>
@@ -252,7 +245,7 @@
           <a class="res-title" href="https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms</a>
           <span class="res-source">— Google DeepMind (2025)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">FunSearch scaled up to whole codebases: it multiplied 4×4 complex matrices with 48 multiplications, beating Strassen's 1969 algorithm, and recovers about 0.7% of Google's compute in data-centre scheduling. <a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">Technical paper</a>.</p>
+          <p class="resource-note">FunSearch scaled up to whole codebases: it multiplied 4×4 complex matrices with 48 multiplications, beating Strassen's 1969 algorithm. <a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">Technical paper</a>; Tao and colleagues then <a href="https://arxiv.org/abs/2511.02864" target="_blank" rel="noopener">tried it on 67 problems</a> (2025).</p>
         </li>
       </ul>
     </section>
@@ -343,7 +336,7 @@
         <li class="resource-item">
           <a class="res-title" href="https://github.com/EpistasisLab/tpot" target="_blank" rel="noopener">TPOT</a>
           <span class="res-source">— Epistasis Lab, Python AutoML library</span>
-          <p class="resource-note">Genetic programming over whole machine learning pipelines — preprocessing, model and hyperparameters — as an AutoML tool. Recently rewritten with multi-objective search; the <a href="https://arxiv.org/abs/1603.06212" target="_blank" rel="noopener">original paper</a> explains the idea.</p>
+          <p class="resource-note">Genetic programming over whole machine learning pipelines — preprocessing, model and hyperparameters — as an AutoML tool. Rewritten from scratch as TPOT2 (2024) and merged back, with multi-objective search; the <a href="https://arxiv.org/abs/1603.06212" target="_blank" rel="noopener">original paper</a> explains the idea.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://pymoo.org/" target="_blank" rel="noopener">pymoo</a>
@@ -369,36 +362,43 @@
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1604.00772" target="_blank" rel="noopener">The CMA Evolution Strategy: A Tutorial</a>
           <span class="res-source">— Nikolaus Hansen (2016)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The method to reach for once your problem is continuous: an evolution strategy that learns the shape of the landscape as it searches, explained by its inventor. <a href="https://github.com/CMA-ES/pycma" target="_blank" rel="noopener">pycma</a> is his reference implementation.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.frontiersin.org/articles/10.3389/frobt.2016.00040/full" target="_blank" rel="noopener">Quality Diversity: A New Frontier for Evolutionary Computation</a>
           <span class="res-source">— Justin K. Pugh, Lisa B. Soros &amp; Kenneth O. Stanley, Frontiers in Robotics and AI (2016)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Where novelty search led: algorithms that return a whole map of diverse, high-performing solutions instead of one winner. Open access; <a href="https://arxiv.org/abs/1504.04909" target="_blank" rel="noopener">MAP-Elites</a> is the method to try first.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2206.08896" target="_blank" rel="noopener">Evolution through Large Models</a>
           <span class="res-source">— Joel Lehman et al. (2022)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">An early proposal to use a code-trained language model as GP's mutation operator — the idea FunSearch and AlphaEvolve went on to scale.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2107.14351" target="_blank" rel="noopener">Contemporary Symbolic Regression Methods and their Relative Performance</a>
           <span class="res-source">— La Cava et al., NeurIPS Datasets &amp; Benchmarks (2021)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">SRBench: 14 symbolic regression methods and 7 machine learning baselines on 252 problems. The best on real-world data combined genetic algorithms with parameter estimation — the place to check any symbolic regression claim.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://vkrakovna.wordpress.com/2018/04/02/specification-gaming-examples-in-ai/" target="_blank" rel="noopener">Specification gaming examples in AI</a>
           <span class="res-source">— Victoria Krakovna (maintained list)</span>
+          <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">A running catalogue of systems that satisfy the letter of their objective and miss the point, many of the classics from evolutionary algorithms. Read it before writing your first fitness function.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.human-competitive.org/" target="_blank" rel="noopener">Annual "Humies" Awards for Human-Competitive Results</a>
           <span class="res-source">— held at GECCO each year since 2004</span>
+          <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Prizes for results from genetic and evolutionary computation that compete with human work — patentable inventions, new records, flown hardware. The best index of what the field can actually do.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://gpbib.cs.ucl.ac.uk/" target="_blank" rel="noopener">The Genetic Programming Bibliography</a>
           <span class="res-source">— William B. Langdon et al.</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Some 19,000 GP references, searchable by author and subject. Where to look once you know what you're looking for.</p>
         </li>
         <li class="resource-item">

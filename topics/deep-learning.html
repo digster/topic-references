@@ -26,35 +26,22 @@
 
     <section class="description">
       <p>
-        Deep learning builds models out of many stacked layers of simple, differentiable
-        operations, and trains the whole stack at once against a single loss. The word that does
-        the work is <strong>learned</strong>: instead of an engineer deciding which features
-        matter — edges, word counts, hand-tuned filters — the network discovers its own
-        intermediate representations, each layer composing the one below it into something more
-        abstract.
-      </p>
-      <p>
-        The mechanism underneath every model on this page is the same three-part loop. Define a
-        differentiable function with millions of adjustable weights, score its output with a loss,
-        then use <strong>backpropagation</strong> — the chain rule applied efficiently in
-        reverse — to work out how each weight should move, and take a small step. Everything else
-        is a variation on that theme: what shape the function takes, how you keep the gradients
-        healthy, and how you stop it memorising the training set.
+        Deep learning builds models out of many stacked layers of simple, differentiable operations
+        and trains the whole stack at once against a single loss. Instead of an engineer deciding
+        which features matter, the network learns its own intermediate representations, each layer
+        composing the one below into something more abstract. Underneath every model on this page is
+        one loop: score the output with a loss, use <strong>backpropagation</strong> — the chain
+        rule applied in reverse — to work out how each weight should move, and take a small step.
       </p>
       <p>
         The ideas are old — backprop was published in 1986, convolutional nets in 1998 — but the
-        field only became inevitable in 2012, when a GPU-trained network halved the ImageNet error
-        rate and made it obvious that depth plus data plus compute beat feature engineering. That
-        recipe has since absorbed vision, speech, language, protein folding and image generation,
-        with surprisingly few changes to the core loop.
+        field became inevitable in 2012, when a GPU-trained network halved the ImageNet error rate.
+        That recipe of depth, data and compute has since absorbed vision, speech, language, protein
+        folding and image generation. This page runs from the fundamentals through convolutional and
+        recurrent networks to the attention-based architectures that replaced them; the sibling
+        pages linked at the bottom take each branch further.
       </p>
-      <p>
-        This page is the end-to-end route: the fundamentals first, then convolutional and
-        recurrent networks, then the attention-based architectures that took over from both. Once
-        you reach the far end, the sibling pages linked at the bottom pick up individual branches —
-        transformers, language models, generative models — in far more depth than a single page
-        can.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> Python and NumPy, linear algebra up to comfortable
         matrix multiplication, and calculus through partial derivatives and the chain rule — the
@@ -83,9 +70,9 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://d2l.ai/" target="_blank" rel="noopener">Dive into Deep Learning</a>
-          <span class="res-source">— Zhang, Lipton, Li &amp; Smola, Cambridge University Press</span>
+          <span class="res-source">— Zhang, Lipton, Li &amp; Smola, Cambridge University Press (2023)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Free, and every equation comes with runnable code in PyTorch, JAX and TensorFlow. Adopted at 500 universities; the best book to work through with an interpreter open beside you.</p>
+          <p class="resource-note">Every equation comes with runnable code in PyTorch, JAX and TensorFlow — the best book to work through with an interpreter open beside you. Free online; print is paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener">Understanding Deep Learning</a>
@@ -127,7 +114,7 @@
           <a class="res-title" href="https://deeplearning.cs.cmu.edu/F23/document/readings/LSTM.pdf" target="_blank" rel="noopener">Long Short-Term Memory</a>
           <span class="res-source">— Sepp Hochreiter &amp; Jürgen Schmidhuber, Neural Computation 9 (1997)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The gated cell that solved vanishing gradients and ran sequence modelling for the next twenty years. Free copy hosted by CMU; the journal version is paywalled.</p>
+          <p class="resource-note">The gated cell that tamed vanishing gradients and ran sequence modelling for twenty years, including the <a href="https://arxiv.org/abs/1409.3215" target="_blank" rel="noopener">seq2seq</a> translators (2014) that attention was invented to improve. Free copy hosted by CMU; the journal version is paywalled.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf" target="_blank" rel="noopener">Gradient-Based Learning Applied to Document Recognition</a>
@@ -151,7 +138,7 @@
           <a class="res-title" href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Adam: A Method for Stochastic Optimization</a>
           <span class="res-source">— Diederik P. Kingma &amp; Jimmy Ba, ICLR (2015)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The optimiser you will use by default for years without thinking about it. Worth reading once so the defaults — β₁, β₂, ε — stop being magic numbers.</p>
+          <p class="resource-note">The optimiser behind most training runs — in practice its <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">AdamW</a> variant, which decouples weight decay. Read it once so the defaults (β₁, β₂, ε) stop being magic numbers.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1502.03167" target="_blank" rel="noopener">Batch Normalization</a>
@@ -176,6 +163,12 @@
           <span class="res-source">— Zhang, Bengio, Hardt, Recht &amp; Vinyals, ICLR (2017)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Networks can perfectly memorise randomly-labelled data and still generalise on real data — which breaks the textbook capacity-based explanation. Read it once you're comfortable, to know what the field genuinely doesn't understand.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1912.02292" target="_blank" rel="noopener">Deep Double Descent: Where Bigger Models and More Data Hurt</a>
+          <span class="res-source">— Nakkiran et al. (2019)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Test error falls, rises, then falls again as models grow — and in some regimes more data hurts. Read it after the paper above: the classical bias–variance curve is only the first half of the picture.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
@@ -277,7 +270,7 @@
           <a class="res-title" href="https://www.coursera.org/specializations/deep-learning" target="_blank" rel="noopener">Deep Learning Specialization</a>
           <span class="res-source">— Andrew Ng, DeepLearning.AI on Coursera</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Five courses, bottom-up, building the fundamentals by hand before reaching for a framework. Paid subscription with no free audit, though Coursera offers financial aid — the <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb" target="_blank" rel="noopener">CS230 recordings</a> above cover much of the same ground free.</p>
+          <p class="resource-note">Five courses, bottom-up, building the fundamentals by hand before reaching for a framework. The CS230 recordings above cover much of the same ground free. First module free; the rest is paid, with financial aid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a>
@@ -301,7 +294,7 @@
           <a class="res-title" href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener">PyTorch: Learn the Basics</a>
           <span class="res-source">— official PyTorch tutorials</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Tensors, autograd, datasets and a training loop in one sitting. Do this early — nearly every paper implementation and course exercise you meet will be PyTorch.</p>
+          <p class="resource-note">Tensors, autograd, datasets and a training loop in one sitting — do it early, since nearly every implementation you meet is PyTorch. Then the <a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener">transfer-learning tutorial</a> fine-tunes a pretrained network on a small dataset.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://uvadlc-notebooks.readthedocs.io/en/latest/" target="_blank" rel="noopener">UvA Deep Learning Tutorials</a>
@@ -349,26 +342,31 @@
         <li class="resource-item">
           <a class="res-title" href="https://github.com/google-research/tuning_playbook" target="_blank" rel="noopener">Deep Learning Tuning Playbook</a>
           <span class="res-source">— Godbole, Dahl, Gilmer, Shallue &amp; Nado, Google Research</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Free, and the accumulated hyperparameter judgement that normally takes years to acquire — search strategy, batch size, when a result is real and when it's noise.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1803.03635" target="_blank" rel="noopener">The Lottery Ticket Hypothesis</a>
           <span class="res-source">— Jonathan Frankle &amp; Michael Carbin, ICLR (2019)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Dense networks contain small subnetworks that train to the same accuracy alone — if you know the initialisation. A good entry point into pruning, sparsity and why over-parameterisation helps.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://distill.pub/" target="_blank" rel="noopener">Distill</a>
           <span class="res-source">— archive, on hiatus since 2021</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">No longer publishing, but the back catalogue of interactive explanations — momentum, feature visualisation, circuits, RNN memory — remains some of the best expository work the field has produced.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://distill.pub/2021/gnn-intro/" target="_blank" rel="noopener">A Gentle Introduction to Graph Neural Networks</a>
           <span class="res-source">— Sanchez-Lengeling, Reif, Pearce &amp; Wiltschko, Distill (2021)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Deep learning on data that is neither a grid nor a sequence — molecules, social networks, road maps — built up interactively from message passing. The branch this page otherwise leaves out.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2304.12210" target="_blank" rel="noopener">A Cookbook of Self-Supervised Learning</a>
           <span class="res-source">— Balestriero, LeCun et al., Meta AI (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">How networks learn representations without labels — contrastive, distillation and masked-prediction methods — with the practical tricks that make each one work. The pretraining idea underneath modern foundation models.</p>
         </li>
         <li class="resource-item">

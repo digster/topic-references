@@ -26,33 +26,21 @@
 
     <section class="description">
       <p>
-        <strong>Computer vision</strong> is the problem of getting a computer to understand what a
-        camera sees: which objects are in a picture, where they are, how far away they are and how
-        they move. It is much harder than it looks. An image is only a grid of brightness values —
-        a flat projection of a 3D world, in which the same object can look completely different
-        under new lighting, from a new viewpoint, or half hidden behind something else. In 1966 an
-        MIT memo proposed building "a significant part of a visual system" as a summer project;
-        the field has been at it ever since.
+        Computer vision is the problem of getting a computer to understand what a camera sees: which
+        objects are in a picture, where they are, how far away and how they move. It is much harder
+        than it looks, because an image is only a grid of brightness values — a flat projection of a
+        3D world in which the same object looks different under new lighting, from a new angle, or
+        half hidden.
       </p>
       <p>
         Two traditions run through it. <strong>Geometry</strong> treats the camera as a measuring
-        instrument: model how a lens projects the world, match the same points across several
-        photos, and you can recover depth, camera motion and whole 3D scenes — the machinery
-        behind panoramas, photogrammetry and the tracking in robots and headsets.
-        <strong>Recognition</strong> is about naming what is in the picture, and it was rebuilt in
-        2012, when a convolutional network trained on ImageNet decisively beat pipelines built on
-        hand-designed features such as SIFT and HOG. Vision transformers and large pretrained
-        models — CLIP, DINOv2, Segment Anything — have since produced features that transfer to
-        new tasks with little or no labelled data.
+        instrument and recovers depth, motion and whole 3D scenes from points matched across photos.
+        <strong>Recognition</strong> names what is in the picture, and was rebuilt in 2012 when a
+        convolutional network trained on ImageNet beat hand-designed features. The two now meet in
+        large pretrained models — CLIP, DINOv2, Segment Anything, VGGT — and this page follows that
+        arc. Generating images is left to the sibling page linked at the bottom.
       </p>
-      <p>
-        The two traditions are now meeting. A single network such as VGGT recovers cameras and
-        depth from a set of photos in one forward pass, a job that used to need a hand-built
-        geometry pipeline, and vision encoders have become the eyes of multimodal language models.
-        This page follows that arc: image formation and filtering, features and geometry, deep
-        recognition — classification, detection, segmentation — and finally 3D and the foundation
-        models. Generating images is a topic of its own, on the sibling page linked at the bottom.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> comfortable Python and NumPy — an image is just an
         array — plus linear algebra through matrix multiplication, with eigenvectors and the SVD for
@@ -166,7 +154,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2005.12872" target="_blank" rel="noopener">End-to-End Object Detection with Transformers (DETR)</a>
           <span class="res-source">— Carion et al., ECCV (2020)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Detection as set prediction: a transformer outputs a fixed set of boxes matched one-to-one against the ground truth, which removes anchor boxes and non-maximum suppression.</p>
+          <p class="resource-note">Detection as set prediction: a transformer outputs a fixed set of boxes matched one-to-one against the ground truth, which removes anchor boxes and non-maximum suppression. <a href="https://arxiv.org/abs/2304.08069" target="_blank" rel="noopener">RT-DETR</a> (2023) made it real-time.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">Learning Transferable Visual Models From Natural Language Supervision (CLIP)</a>
@@ -178,7 +166,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2304.07193" target="_blank" rel="noopener">DINOv2: Learning Robust Visual Features without Supervision</a>
           <span class="res-source">— Oquab et al., Meta AI / TMLR (2024)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Self-supervised pretraining on curated images gives all-purpose features that work across tasks without fine-tuning — a common frozen backbone for depth, segmentation and retrieval. <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener">DINOv3</a> (2025) scales the recipe further and keeps its dense features from degrading in long training.</p>
+          <p class="resource-note">Self-supervised pretraining gives all-purpose features that work across tasks without fine-tuning — the frozen backbone behind depth models such as <a href="https://arxiv.org/abs/2401.10891" target="_blank" rel="noopener">Depth Anything</a> (2024). <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener">DINOv3</a> (2025) scales the recipe further.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener">Segment Anything</a>
@@ -380,11 +368,13 @@
         <li class="resource-item">
           <a class="res-title" href="https://openaccess.thecvf.com/menu" target="_blank" rel="noopener">CVF Open Access</a>
           <span class="res-source">— Computer Vision Foundation</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Every CVPR and ICCV paper since 2013, and WACV since 2020, free. Where the field actually publishes, and where to go once the classics above feel familiar.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1905.05055" target="_blank" rel="noopener">Object Detection in 20 Years: A Survey</a>
           <span class="res-source">— Zhengxia Zou, Keyan Chen, Zhenwei Shi, Yuhong Guo &amp; Jieping Ye, Proceedings of the IEEE (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">From Viola–Jones through the R-CNN and YOLO families to transformers, with the datasets and metrics each generation was judged on.</p>
         </li>
         <li class="resource-item">
@@ -396,26 +386,31 @@
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2405.17247" target="_blank" rel="noopener">An Introduction to Vision-Language Modeling</a>
           <span class="res-source">— Florian Bordes et al. (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">A tutorial-length survey of how vision-language models are built, trained and evaluated, family by family — the next step after LLaVA and the Hugging Face explainer.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1902.10811" target="_blank" rel="noopener">Do ImageNet Classifiers Generalize to ImageNet?</a>
           <span class="res-source">— Benjamin Recht, Rebecca Roelofs, Ludwig Schmidt &amp; Vaishaal Shankar, ICML (2019)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Rebuild ImageNet's test set by the original recipe and accuracy drops 11–14 points — yet gains on the old test set still carry over. What a benchmark number does and doesn't tell you.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1811.12231" target="_blank" rel="noopener">ImageNet-trained CNNs are biased towards texture</a>
           <span class="res-source">— Robert Geirhos et al., ICLR (2019)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Show a network a cat's outline filled with elephant skin and it answers "elephant". Humans go by shape, ImageNet CNNs by texture — and training on stylised images shifts them back.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://proceedings.mlr.press/v81/buolamwini18a.html" target="_blank" rel="noopener">Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification</a>
           <span class="res-source">— Joy Buolamwini &amp; Timnit Gebru, FAT* / PMLR 81 (2018)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Three commercial face-analysis systems misclassified darker-skinned women at error rates up to 34.7%, against at most 0.8% for lighter-skinned men. Read it before trusting a single accuracy number for a face system.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://excavating.ai/" target="_blank" rel="noopener">Excavating AI: The Politics of Images in Machine Learning Training Sets</a>
           <span class="res-source">— Kate Crawford &amp; Trevor Paglen (2019)</span>
+          <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">What the labels in ImageNet's person categories actually say, and what it means to classify people from photographs at all.</p>
         </li>
         <li class="resource-item">
