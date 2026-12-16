@@ -205,6 +205,14 @@ failures: YouTube is verified through its oEmbed endpoint and GitHub repositorie
 `git ls-remote`, because both reject scripted page loads; Cloudflare-style challenges (and
 `global.oup.com`'s empty `202`) are listed for a browser check. A connection error only becomes
 `FAIL` when the host genuinely no longer resolves in DNS, which is how `docs.circom.io` went.
+Three more signals were added on 2026-12-16, each from a case that had slipped through: a page
+that **redirects by meta refresh** is a `WARN` naming the destination (`defi-learning.org`), unless
+the refresh reloads the same page, which is a bot challenge (`SKIP`, as on `justice.gov`); a
+**tiny page with no `<title>`** is a `WARN` (a shell or soft-404), while a full-sized one passes,
+since many good hand-made pages have none; and every working `http://` link is **probed over
+`https://`** and listed for upgrade if it answers. Hosting-provider interstitials titled "One
+moment, please…" count as bot walls. `--report` adds a staleness list — pages by date, rows tied
+to a course term or a dated URL, and notes whose wording dates them.
 Online mode is opt-in because it is slow and needs the network; the offline checks are what
 every change should pass.
 

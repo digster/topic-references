@@ -10,7 +10,8 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   McKay's *Dresden*. Both returned a healthy 200. Always compare the live page title with the
   resource you think you're linking; `tests/check_site.py --online` does this automatically.
 - **Penguin UK routes by ISBN and reuses its numeric book IDs.** Verify the ISBN in the URL,
-  not just the ID. Christie's online sales use the stable
+  not just the ID. Penguin Random House US is the same: a guessed `/books/<id>/` served a
+  children's book, while `penguinrandomhouse.com/books/isbn/<isbn>` redirects to the right page. Christie's online sales use the stable
   `onlineonly.christies.com/s/<sale>/<lot>/<id>` form.
 - **Soft redirects to a home page.** Some hosts (occ.gov) bounce deep links to their home page
   for scripted clients. The status is 200 and a menu item can even contain your keyword. If the
@@ -43,17 +44,26 @@ Most of it is about one problem: **proving a link is right, not just alive.**
 - **Official hubs die quietly too.** `deepmind.com/learning-resources/…` pages and `dpmd.ai`
   short links now redirect to deepmind.google's home page — the site-root rule above applies.
 - **No `<title>` means the title check can't help.** `fpcv.cs.columbia.edu` has no title element,
-  so the checker passes it on content type alone. Confirm such pages by their body text.
+  so the checker passes it on content type alone. Confirm such pages by their body text. A page
+  under 5 KB with no title is now a `WARN`: it is usually a shell that JavaScript fills in.
+- **Client-rendered pages verify only their title.** STARK 101, Tally's docs, the CBECI and
+  politybooks.com return a near-empty shell to scripts. Keep the note's claims to what the title,
+  the ISBN record or another source confirms; a feature list you could not read stays out.
 - **Meta-refresh redirects are a 200 too.** marcuse.org's old `/herbert/pubs/60spubs/…` URLs
   answer 200 with a "Redirecting…" page and a meta refresh to `/herbert/publications/1960s/…`.
   It is the same host, so the cross-site `WARN` can't catch it; a `<title>` of "Redirecting…"
-  is the tell. Link the destination.
+  is the tell. Link the destination. Course sites do it across hosts too: `defi-learning.org`
+  refreshes to `/f22`, `zk-learning.org` to `rdi.berkeley.edu/zk-learning`. A refresh to the
+  *same* page is a bot challenge (justice.gov), which the checker reports as `SKIP`.
 - **Encyclopedias move and rewrite entries.** IEP's `/frankfur/` now redirects to
   `/critical-theory-frankfurt-school/`, and the SEP replaced its *Critical Theory* entry
   outright in 2023 (new authors). Recheck slugs and author names in source lines on a refresh.
 - **Web headlines differ from print titles.** The New Yorker's "The Naysayers" (its `og:title`)
   serves the `<title>` "Pop Culture and Power". Keep the print title and name the magazine in the
   source line, so the title check still has words in common.
+- **arXiv titles change between versions.** METR's "Measuring AI Ability to Complete Long Tasks"
+  became "…Long Software Tasks" in a later version. Take the title from the current abstract page,
+  and the venue only from its Comments field.
 - **Wrong identifiers look plausible.** A guessed JSTOR stable ID and a guessed ISBN each
   resolved to a real but unrelated work. For DOIs and JSTOR IDs, confirm the metadata through
   Crossref (`https://api.crossref.org/works/<doi>`), which returns title, journal, volume and
@@ -195,6 +205,9 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   their slugs, titles, authors and dates) and in news coverage, then update the URL and name
   both brands in the source line. Products shut down too: OpenAI discontinued the Sora app and
   API on 24 March 2026, while its 2024 "world simulators" report stays online.
+- **Coursera's free tier is per course.** Most courses are now preview-only without payment; a
+  page that says "All the features of this course are available for free" is genuinely free.
+  Read each course page rather than assume, and use the house wording for the access sentence.
 - **Old books may have no publisher page.** Craik's *The Nature of Explanation* (Cambridge, 1943)
   survives only as reprint listings and a 1943 review on cambridge.org. When a foundational book
   has no page that verifies, name it in the prose — the World Models description and the Dyna

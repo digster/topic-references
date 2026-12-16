@@ -40,16 +40,42 @@ and, where it has a number, one constant in `tests/check_site.py`.
 
 ## Open feedback documents
 
-- [ ] `feedback/2026-12-15-editorial-review.md` — the review of all topic pages. Open; its
-  *Revision* section says what changed after the contract was rewritten. Start with Part A.
+- [x] `feedback/2026-12-15-editorial-review.md` — acted on 2026-12-16 (its *Revision 3* section
+  has the summary). Everything it leaves open is listed in this file.
 - [x] `feedback/2026-12-15-claude-md-review.md` — every item applied on 2026-12-15.
 
 ## House-style debt
 
-`uv run tests/check_site.py` counts the pages' distance from the current contract — 158 warnings
-when the limits were introduced. The editorial review carries the work (`SITE-01` to `SITE-04`,
-`SITE-08`, `SITE-15`). A page that is refreshed must come out with none; nothing obliges a sweep
-of the rest.
+None: `uv run tests/check_site.py` reported 0 warnings on 2026-12-16 (158 when the limits were
+introduced). Keep it at zero — a page you add or refresh must come out clean.
+
+## Calendar — dated items not yet due
+
+From the editorial review's Part B. Each needs a look on or after its date.
+
+- [ ] **After 2026-12-31** — LLM page: Simon Willison's "2025: The year in LLMs"; replace or pair
+  it with his 2026 review once published (`CAL-01`).
+- [ ] **After 2027-01-05** — GA/GP page: *Algorithms for Optimization* 2nd ed. is out; update
+  edition, year and whether the PDF stays free (`CAL-02`).
+- [ ] **Around 2027-01-26** — Ethereum's Glamsterdam upgrade (enshrined PBS, state repricing):
+  update the forks note (Ethereum), the description and Danksharding note (Layer 2), the MEV rows
+  (DeFi) and the PBS mention (DAOs) once it ships (`CAL-03`).
+- [ ] **January 2027** — course terms: CS 188 (`/fa26/`, `/sp27/` already exists), CS221, CS234,
+  CS 185/285, CS224R, CS231n, CS336, Penn CIS 6280 (`CAL-04`; `--report` lists them).
+- [ ] **January–February 2027** — Blockchain page: the Chainalysis crime report links the 2026
+  edition; Chainalysis has no evergreen URL (`CAL-05`).
+
+## Leads not yet checked
+
+- [ ] World Models: Marble's pricing ("paid plans start at $20 a month") — the docs no longer
+  show it (`CAL-07`).
+- [ ] Bank page: "the RBI still licenses no standalone neobanks" (`CAL-07`).
+- [ ] ZK page: do the RISC Zero and SP1 notes still describe each project fairly (`ZK-05`)?
+- [ ] Source-line years for *The MoonMath Manual* and *Open Data Structures* — neither site
+  states one (`SITE-10`).
+- [ ] Critical Theory: an official recording on Habermas or the later generations (`CT-02`).
+- [ ] Single-row Videos sections on DeFi, Layer 2, NFTs and DAOs: add one only if a strong,
+  verified talk turns up (`SITE-14`).
 
 ## Needs a real browser
 
@@ -63,7 +89,20 @@ Links that cannot be verified from a cloud session.
   Selected Essays*; and whether Peter Gordon's 2019 Adorno Lectures are in English.
 - [ ] `data-structures-and-algorithms.html` — is Hoare's *Quicksort* free to read at OUP?
   OpenAlex says so (`FIX-07`).
-- [ ] `ethereum-and-smart-contracts.html` — is CryptoZombies still maintained (`ETH-04`)?
+- [ ] `ethereum-and-smart-contracts.html` — is CryptoZombies still maintained (`ETH-04`)? Its
+  home page showed untranslated template text ("translation missing") on 2026-12-15.
+- [ ] `deep-learning.html` — an author-hosted copy of the LSTM paper to replace the CMU course
+  copy at a semester-scoped URL (`DL-04`); JKU's server was unreachable from here.
+- [ ] `data-structures-and-algorithms.html` — Runestone's *Problem Solving with Algorithms and Data
+  Structures using Python* as a free interactive on-ramp (`DSA-03`); bot-walled from here. Also a
+  free copy of Dijkstra (1959): OpenAlex lists TU/e's repository, which refuses scripts.
+- [ ] `critical-theory.html`, `structuralism-and-post-structuralism.html` — can the five JSTOR
+  articles be read free with a personal JSTOR account? If so, say "Free with registration."
+  (`SITE-11`).
+- [ ] `genetic-algorithms-and-genetic-programming.html` — `rednuht.org` reset every connection on
+  2026-12-16 (DNS still resolves); it answered the day before.
+- [ ] Three pages with no `<title>` that the checker now warns on: the two politybooks.com pages
+  (client-rendered; confirmed earlier by ISBN) and Teachable Machine.
 - [ ] Nine `http://` links whose HTTPS versions did not connect from a cloud session
   (`incompleteideas.net`, `yann.lecun.com`, `gp-field-guide.org.uk`, `scholarpedia.org`,
   `joschu.net`) — `SITE-09`.
@@ -84,10 +123,8 @@ Ranked by how much the existing pages already point at each (editorial review, `
 
 ## Checker ideas
 
-- [ ] Treat the page title "One moment, please..." as a bot wall (`SKIP`) — five false WARNs in
-  the 2026-12-15 sweep (`TOOL-01`).
-- [ ] In `--online`, probe the HTTPS version of every `http://` link (`TOOL-07`).
-- [ ] A staleness report: term- and year-scoped URLs, dated status phrases in notes (`TOOL-08`).
-- [ ] Warn on a live page with no `<title>`, or one titled "Redirecting…" (`TOOL-09`).
+- [x] "One moment, please..." titles are a bot wall; HTTPS probe for `http://` links; a
+  staleness report; warnings for meta refreshes and tiny title-less pages — done 2026-12-16
+  (`TOOL-01`, `-07`, `-08`, `-09`).
 - [x] Cross-page duplicate report, pill check, cross-link order, length warnings, tag coverage —
   done 2026-12-15 (`--warnings`, `--report`).

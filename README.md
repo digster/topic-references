@@ -67,7 +67,7 @@ not required to view the site:
 uv run tests/check_site.py                   # fast, offline: structure, plus a warning count
 uv run tests/check_site.py --warnings        # list every house-style warning
 uv run tests/check_site.py --warnings world  # ... only for pages whose name contains "world"
-uv run tests/check_site.py --report          # resources listed on two pages; unused search tags
+uv run tests/check_site.py --report          # duplicate rows, unused search tags, stale dates
 uv run tests/check_site.py --online          # also fetch every external link (a few minutes)
 uv run tests/test_check_site.py              # self-tests for the checker itself
 ```

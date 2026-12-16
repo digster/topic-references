@@ -766,3 +766,11 @@ decisions for the owner.
 > Work on the whole claude file feedback and after that review if it changes any of the topic
 > feedback that you had given.
 
+
+---
+
+## 2026-12-16 — Act on the editorial review of the topic pages
+
+> Work on the whole feedback for the topic fixes.
+
+> continue
