@@ -40,9 +40,10 @@
         genuinely the same skill, which is why the security material below is not an afterthought.
       </p>
       <div class="prereq">
-        <strong>Good to know first:</strong> how a blockchain reaches consensus (see the blockchain
-        page below), plus programming experience in any language — Solidity is easy to read and
-        unusually easy to get subtly wrong.
+        <strong>Good to know first:</strong> how a blockchain reaches consensus (see
+        <a href="blockchain-and-cryptocurrency.html">the blockchain page</a>), plus programming
+        experience in any language — Solidity is easy to read and unusually easy to get subtly
+        wrong.
       </div>
     </section>
 
@@ -213,38 +214,32 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.getfoundry.sh/" target="_blank" rel="noopener">Foundry Documentation</a>
-          <span class="res-source">— Foundry</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— Foundry, Solidity development toolchain</span>
           <p class="resource-note">Documentation for the toolchain most teams now use — Forge for building and testing in Solidity itself, Cast for chain interaction, Anvil for a local node.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://hardhat.org/docs" target="_blank" rel="noopener">Hardhat</a>
-          <span class="res-source">— Nomic Foundation</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— Nomic Foundation, JavaScript development environment</span>
           <p class="resource-note">The JavaScript/TypeScript development environment, with the richest plugin ecosystem. Still the right choice if your stack is already Node.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.openzeppelin.com/contracts/5.x/" target="_blank" rel="noopener">OpenZeppelin Contracts</a>
-          <span class="res-source">— OpenZeppelin</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— OpenZeppelin, audited contract library</span>
           <p class="resource-note">The audited standard-library implementations of tokens, access control and upgradeability. Reading them is also one of the better ways to learn idiomatic Solidity.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.evm.codes/" target="_blank" rel="noopener">evm.codes</a>
-          <span class="res-source">— Smlxl</span>
-          <span class="level" data-level="advanced">Advanced</span>
+          <span class="res-source">— Smlxl, interactive opcode reference</span>
           <p class="resource-note">An interactive opcode reference with gas costs and a playground that steps through execution. Indispensable once you're reading bytecode or writing assembly.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://ethernaut.openzeppelin.com/" target="_blank" rel="noopener">Ethernaut</a>
-          <span class="res-source">— OpenZeppelin</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— OpenZeppelin, security wargame</span>
           <p class="resource-note">A wargame where each level is a deployed contract you have to break. The standard way to convert "I know the vulnerabilities" into "I can find them".</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.damnvulnerabledefi.xyz/" target="_blank" rel="noopener">Damn Vulnerable DeFi</a>
-          <span class="res-source">— The Red Guild</span>
-          <span class="level" data-level="advanced">Advanced</span>
+          <span class="res-source">— The Red Guild, security challenges</span>
           <p class="resource-note">The harder sequel: flash loans, oracle manipulation, governance takeovers and vault exploits, all as Foundry challenges. Do Ethernaut first.</p>
         </li>
       </ul>
@@ -283,9 +278,14 @@
           <p class="resource-note">The layer underneath: why the ledger this all runs on is hard to rewrite in the first place, starting from Bitcoin.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="decentralized-finance.html">Decentralized Finance (DeFi)</a>
+          <a class="res-title" href="layer-2-and-scaling.html">Layer 2 and Scaling</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The biggest thing people build with these contracts — and where the exploits above stop being hypothetical.</p>
+          <p class="resource-note">Where your contracts increasingly get deployed, and why gas costs a fraction of what it does on mainnet.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="zero-knowledge-proofs.html">Zero-Knowledge Proofs</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The other direction contracts are moving: verifying a proof on-chain instead of re-executing the computation that produced it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="nfts-and-digital-ownership.html">NFTs and Digital Ownership</a>
@@ -293,19 +293,14 @@
           <p class="resource-note">Where the token standards go next: ERC-721 and ERC-1155, metadata, royalties and on-chain art.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="layer-2-and-scaling.html">Layer 2 and Scaling</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Where your contracts increasingly get deployed, and why gas costs a fraction of what it does on mainnet.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="crypto-economics-and-daos.html">Crypto Economics and DAOs</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">What happens when the contract owns itself: governance modules, voting, treasuries and the failure modes of on-chain organisations.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="zero-knowledge-proofs.html">Zero-Knowledge Proofs</a>
+          <a class="res-title" href="decentralized-finance.html">Decentralized Finance (DeFi)</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The other direction contracts are moving: verifying a proof on-chain instead of re-executing the computation that produced it.</p>
+          <p class="resource-note">The biggest thing people build with these contracts — and where the exploits above stop being hypothetical.</p>
         </li>
       </ul>
     </section>

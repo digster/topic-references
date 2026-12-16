@@ -57,8 +57,9 @@
         <strong>Good to know first:</strong> comfortable Python and NumPy — an image is just an
         array — plus linear algebra through matrix multiplication, with eigenvectors and the SVD for
         the geometry half, and calculus up to gradients. For the recognition half, know what a
-        layer, a loss and backpropagation are; the deep learning page covers that, and its
-        convolutional-network material is the direct on-ramp to this one.
+        layer, a loss and backpropagation are; <a href="deep-learning.html">the deep learning
+        page</a> covers that, and its convolutional-network material is the direct on-ramp to this
+        one.
       </div>
     </section>
 
@@ -343,37 +344,37 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://setosa.io/ev/image-kernels/" target="_blank" rel="noopener">Image Kernels Explained Visually</a>
-          <span class="res-source">— Victor Powell, Setosa, in the browser</span>
+          <span class="res-source">— Victor Powell, Setosa, in-browser explainer</span>
           <p class="resource-note">Pick a kernel and watch it slide over a photo: blur, sharpen and edge detection happening pixel by pixel.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a>
-          <span class="res-source">— Google, in the browser</span>
+          <span class="res-source">— Google, in-browser no-code trainer</span>
           <p class="resource-note">Train an image classifier from your webcam in minutes with no code — a feel for what transfer learning does before you write it yourself.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://opencv.org/" target="_blank" rel="noopener">OpenCV</a>
-          <span class="res-source">— open-source C++ and Python library</span>
+          <span class="res-source">— OpenCV.org, open-source C++ and Python library</span>
           <p class="resource-note">The standard classical toolkit: filtering, features, calibration, stereo and a deep-learning inference module. <a href="https://scikit-image.org/" target="_blank" rel="noopener">scikit-image</a> is the more Pythonic choice for image processing.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.pytorch.org/vision/stable/index.html" target="_blank" rel="noopener">torchvision</a>
-          <span class="res-source">— PyTorch's vision library</span>
+          <span class="res-source">— PyTorch, the framework's vision library</span>
           <p class="resource-note">Datasets, transforms and pretrained classification, detection and segmentation models in one import. <a href="https://huggingface.co/docs/timm/index" target="_blank" rel="noopener">timm</a> has the much larger zoo of pretrained backbones.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.ultralytics.com/" target="_blank" rel="noopener">Ultralytics YOLO</a>
-          <span class="res-source">— Ultralytics, Python</span>
+          <span class="res-source">— Ultralytics, Python detection and segmentation library</span>
           <p class="resource-note">The quickest way to train and run a modern detector or segmenter on your own data. AGPL-3.0, so commercial use needs their enterprise licence.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://aidemos.meta.com/segment-anything/" target="_blank" rel="noopener">Segment Anything Playground</a>
-          <span class="res-source">— Meta AI Demos, in the browser</span>
+          <span class="res-source">— Meta AI, in-browser demo</span>
           <p class="resource-note">Try SAM 3 without installing anything: type a phrase or click an object and watch it segmented and tracked through a video.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://colmap.github.io/" target="_blank" rel="noopener">COLMAP</a>
-          <span class="res-source">— Schönberger et al., open source</span>
+          <span class="res-source">— Schönberger et al., open-source structure-from-motion software</span>
           <p class="resource-note">Structure from motion and multi-view stereo from a folder of photos, with a GUI. Also the usual first step before training NeRF or Gaussian splatting.</p>
         </li>
       </ul>
@@ -418,6 +419,16 @@
           <p class="resource-note">What the labels in ImageNet's person categories actually say, and what it means to classify people from photographs at all.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The wider field perception serves — agents that plan and act on what they see, from search and planning to reinforcement learning.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The ground floor under every benchmark here: honest evaluation, overfitting, and the boosting and SVM classifiers inside the pre-deep-learning pipelines.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="deep-learning.html">Deep Learning</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The engine under the recognition half of this page: backpropagation, convolutional networks, and the AlexNet and ResNet papers that set the field's direction.</p>
@@ -428,24 +439,14 @@
           <p class="resource-note">Attention taken apart properly — the mechanism inside ViT, DETR and every modern vision encoder above.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Vision run in reverse: diffusion models that generate images, and NeRF and Gaussian splatting, which turn structure-from-motion camera poses into photorealistic 3D scenes.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="large-language-models.html">Large Language Models</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The other half of a vision-language model — pretraining, post-training and prompting — for when an encoder like CLIP's is plugged into one.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The ground floor under every benchmark here: honest evaluation, overfitting, and the boosting and SVM classifiers inside the pre-deep-learning pipelines.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The wider field perception serves — agents that plan and act on what they see, from search and planning to reinforcement learning.</p>
+          <p class="resource-note">Vision run in reverse: diffusion models that generate images, and NeRF and Gaussian splatting, which turn structure-from-motion camera poses into photorealistic 3D scenes.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="world-models.html">World Models</a>

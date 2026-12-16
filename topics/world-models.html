@@ -62,10 +62,12 @@
       </p>
       <div class="prereq">
         <strong>Good to know first:</strong> the reinforcement-learning basics — states, actions,
-        rewards, policies and value functions (the RL page covers them). What an autoencoder, a
-        recurrent network and a transformer are and how they are trained (the deep learning page).
-        For the simulator thread, the basics of diffusion models and video generation from the
-        generative AI page. Probability up to expectations, and Python for the tools.
+        rewards, policies and value functions (<a href="reinforcement-learning.html">the RL page</a>
+        covers them). What an autoencoder, a recurrent network and a transformer are and how they
+        are trained (<a href="deep-learning.html">the deep learning page</a>). For the simulator
+        thread, the basics of diffusion models and video generation from
+        <a href="generative-ai-beyond-llms.html">the generative AI page</a>. Probability up to
+        expectations, and Python for the tools.
       </div>
     </section>
 
@@ -356,27 +358,27 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://github.com/eloialonso/diamond" target="_blank" rel="noopener">DIAMOND</a>
-          <span class="res-source">— diffusion world-model code (Alonso et al., NeurIPS 2024)</span>
+          <span class="res-source">— Eloi Alonso et al., diffusion world-model code (NeurIPS 2024)</span>
           <p class="resource-note">Play inside a world model on your own machine: watch an RL agent act in its imagined Atari games, or take the controls of a world model of <em>Counter-Strike: Global Offensive</em>. The paper behind it shows that visual detail matters for agents trained in imagination.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/danijar/dreamerv3" target="_blank" rel="noopener">DreamerV3</a>
-          <span class="res-source">— reference implementation in JAX</span>
+          <span class="res-source">— Danijar Hafner, reference implementation in JAX</span>
           <p class="resource-note">The author's code for the <em>Nature</em> paper above, with many environments built in — the standard starting point for training an agent inside a learned world model.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/TransformerLensOrg/TransformerLens/blob/main/demos/Othello_GPT.ipynb" target="_blank" rel="noopener">Othello-GPT demo notebook</a>
-          <span class="res-source">— TransformerLens</span>
+          <span class="res-source">— TransformerLens, Colab notebook</span>
           <p class="resource-note">Load the Othello model, read the board out of its activations and intervene on it — the experiments behind the world-model debate, runnable in Colab.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://deepmind.google/models/genie/" target="_blank" rel="noopener">Genie 4 (Project Genie)</a>
-          <span class="res-source">— Google DeepMind</span>
+          <span class="res-source">— Google DeepMind, world-generation product</span>
           <p class="resource-note">Paid. Generate and explore worlds in Project Genie with an eligible Google AI Ultra subscription, or call Genie 4 through the Gemini API and Google AI Studio. The model page has worked prompts.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://marble.worldlabs.ai/" target="_blank" rel="noopener">Marble</a>
-          <span class="res-source">— World Labs</span>
+          <span class="res-source">— World Labs, 3D world generator</span>
           <p class="resource-note">Spatial world models as a product: build a 3D world from text, images or a panorama and walk around it. A free plan comes with a small monthly allowance; paid plans start at $20 a month.</p>
         </li>
       </ul>
@@ -421,14 +423,9 @@
           <p class="resource-note">LeCun's latest written statement of the JEPA programme, four years on from <em>A Path Towards Autonomous Machine Intelligence</em>, citing V-JEPA 2 and LeWorldModel as its examples. Open access.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
+          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The prerequisite for the first thread: MDPs, value functions and policy gradients, and the model-free methods — DQN, PPO — that world models try to beat on sample efficiency.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The machinery of the simulator thread: diffusion, latent video tokenizers and video generation — the models that Genie, GameNGen and Cosmos turn into worlds you can act in.</p>
+          <p class="resource-note">The parent field: model-based agents, search and planning — and Brooks's <em>Intelligence Without Representation</em>, the classic case for doing without a world model at all.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="deep-learning.html">Deep Learning</a>
@@ -446,9 +443,14 @@
           <p class="resource-note">The perception half of JEPA and of spatial world models: self-supervised visual features (DINOv2), 3D reconstruction (VGGT), and the ImageNet story that Fei-Fei Li's essay above continues.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
+          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The parent field: model-based agents, search and planning — and Brooks's <em>Intelligence Without Representation</em>, the classic case for doing without a world model at all.</p>
+          <p class="resource-note">The machinery of the simulator thread: diffusion, latent video tokenizers and video generation — the models that Genie, GameNGen and Cosmos turn into worlds you can act in.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The prerequisite for the first thread: MDPs, value functions and policy gradients, and the model-free methods — DQN, PPO — that world models try to beat on sample efficiency.</p>
         </li>
       </ul>
     </section>

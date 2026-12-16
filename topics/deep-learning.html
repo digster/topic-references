@@ -59,9 +59,10 @@
         <strong>Good to know first:</strong> Python and NumPy, linear algebra up to comfortable
         matrix multiplication, and calculus through partial derivatives and the chain rule — the
         chain rule especially, since backpropagation <em>is</em> the chain rule. Basic probability
-        helps for loss functions. The maths floor here is genuinely higher than on the artificial
-        intelligence page; if classical models and evaluation are still shaky, the machine
-        learning page is the better first stop.
+        helps for loss functions. The maths floor here is genuinely higher than on
+        <a href="artificial-intelligence.html">the artificial intelligence page</a>; if classical
+        models and evaluation are still shaky, <a href="machine-learning.html">the machine learning
+        page</a> is the better first stop.
       </div>
     </section>
 
@@ -69,7 +70,7 @@
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="http://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Neural Networks and Deep Learning</a>
+          <a class="res-title" href="https://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Neural Networks and Deep Learning</a>
           <span class="res-source">— Michael Nielsen (2015)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Free online, and still the clearest explanation of <em>why</em> backpropagation works rather than just what it computes. Builds a digit classifier from scratch in plain Python. Note the site is HTTP-only.</p>
@@ -322,7 +323,7 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://playground.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Playground</a>
-          <span class="res-source">— in-browser, no setup</span>
+          <span class="res-source">— Daniel Smilkov &amp; Shan Carter, in-browser network trainer</span>
           <p class="resource-note">Add layers, change the activation, break the learning rate, and watch the decision boundary respond in real time. Ten minutes here teaches more about capacity and overfitting than a chapter.</p>
         </li>
         <li class="resource-item">
@@ -332,17 +333,17 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://poloclub.github.io/cnn-explainer/" target="_blank" rel="noopener">CNN Explainer</a>
-          <span class="res-source">— Polo Club of Data Science, Georgia Tech</span>
+          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser explainer</span>
           <p class="resource-note">Click any neuron in a live convolutional network and see the exact patch and kernel that produced it. The best answer to "but what is the convolution actually doing here?"</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a>
-          <span class="res-source">— the default research framework</span>
+          <span class="res-source">— PyTorch Foundation, the default research framework</span>
           <p class="resource-note">What almost everything is written in. Worth installing early even if you're following a Keras-based book, because the code you find on GitHub will assume it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://netron.app/" target="_blank" rel="noopener">Netron</a>
-          <span class="res-source">— model architecture viewer, runs in-browser</span>
+          <span class="res-source">— Lutz Roeder, in-browser model viewer</span>
           <p class="resource-note">Drop in an ONNX, PyTorch or Keras file and get a navigable graph of the network with every layer's shapes. Invaluable when a downloaded model doesn't match the paper you're reading.</p>
         </li>
       </ul>
@@ -377,14 +378,14 @@
           <p class="resource-note">How networks learn representations without labels — contrastive, distillation and masked-prediction methods — with the practical tricks that make each one work. The pretraining idea underneath modern foundation models.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="machine-learning.html">Machine Learning</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The ground floor: how to fit a model to data, evaluate it honestly, and know when a boosted tree would have beaten your network.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The wider field this sits inside — agents, search, logic, planning and reinforcement learning, where learning is one technique among several.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The ground floor: how to fit a model to data, evaluate it honestly, and know when a boosted tree would have beaten your network.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="transformers.html">Transformers</a>
@@ -397,19 +398,19 @@
           <p class="resource-note">Where the sequence-modelling thread ends up — pretraining, alignment, prompting, retrieval and agents.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="computer-vision.html">Computer Vision</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Where convolutional networks made their name, and what came after: detection, segmentation, 3D reconstruction and today's vision foundation models.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The other branch from the diffusion paper above — images, audio, video and 3D, plus the GANs and VAEs that came before.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
+          <a class="res-title" href="world-models.html">World Models</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">Training and designing networks without gradients: neuroevolution, NEAT, and the evolutionary architecture search behind AmoebaNet.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="computer-vision.html">Computer Vision</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Where convolutional networks made their name, and what came after: detection, segmentation, 3D reconstruction and today's vision foundation models.</p>
+          <p class="resource-note">Where these networks become simulators: an autoencoder and a recurrent network make up Ha &amp; Schmidhuber's world model, and Dreamer trains whole agents inside a learned one.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
@@ -417,9 +418,9 @@
           <p class="resource-note">What networks do when they have to act: DQN learning Atari from pixels, policy-gradient training, and the self-play and world models behind AlphaZero and Dreamer.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="world-models.html">World Models</a>
+          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">Where these networks become simulators: an autoencoder and a recurrent network make up Ha &amp; Schmidhuber's world model, and Dreamer trains whole agents inside a learned one.</p>
+          <p class="resource-note">Training and designing networks without gradients: neuroevolution, NEAT, and the evolutionary architecture search behind AmoebaNet.</p>
         </li>
       </ul>
     </section>

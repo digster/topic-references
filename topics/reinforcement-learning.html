@@ -59,8 +59,9 @@
         <strong>Good to know first:</strong> comfortable Python and NumPy, probability up to
         expectation and conditional probability (nearly everything here is an expected value), and
         calculus up to gradients. That is enough for the tabular methods. For deep RL, know what a
-        layer, a loss and backpropagation are — the deep learning page covers them — and the
-        language-model material assumes the pretraining and fine-tuning picture from the LLM page.
+        layer, a loss and backpropagation are — <a href="deep-learning.html">the deep learning
+        page</a> covers them — and the language-model material assumes the pretraining and
+        fine-tuning picture from <a href="large-language-models.html">the LLM page</a>.
       </div>
     </section>
 
@@ -351,12 +352,12 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://awjuliani.github.io/web-rl-playground/" target="_blank" rel="noopener">The Beginner's RL Playground</a>
-          <span class="res-source">— Arthur Juliani, in the browser</span>
+          <span class="res-source">— Arthur Juliani, in-browser demos</span>
           <p class="resource-note">Q-learning, SARSA, Monte Carlo, actor-critic and the successor representation on a grid you can edit, with every parameter on a slider. Karpathy's <a href="https://cs.stanford.edu/people/karpathy/reinforcejs/" target="_blank" rel="noopener">REINFORCEjs</a> adds dynamic-programming and DQN demos.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://gymnasium.farama.org/" target="_blank" rel="noopener">Gymnasium</a>
-          <span class="res-source">— Farama Foundation (maintained fork of OpenAI Gym)</span>
+          <span class="res-source">— Farama Foundation, RL environment library (maintained fork of OpenAI Gym)</span>
           <p class="resource-note">The API standard for RL environments: classic control, Atari and MuJoCo robots behind one reset-and-step interface, so agents and environments are interchangeable. <a href="https://pettingzoo.farama.org/" target="_blank" rel="noopener">PettingZoo</a> is the multi-agent counterpart.</p>
         </li>
         <li class="resource-item">
@@ -366,7 +367,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/vwxyzjn/cleanrl" target="_blank" rel="noopener">CleanRL</a>
-          <span class="res-source">— Shengyi Huang et al., open source</span>
+          <span class="res-source">— Shengyi Huang et al., single-file implementations</span>
           <p class="resource-note">One file per algorithm — the Atari PPO file is 340 lines — so you can read a complete, benchmarked implementation from top to bottom. A reference to learn from, not a library to import.</p>
         </li>
         <li class="resource-item">
@@ -401,6 +402,16 @@
           <p class="resource-note">The case that the next generation of agents will learn mainly from their own experience rather than from human data. A preprint of a chapter for MIT Press's <em>Designing an Intelligence</em>; read it with <a href="https://www.sciencedirect.com/science/article/pii/S0004370221000862" target="_blank" rel="noopener">Reward is enough</a> (2021), their argument with Singh and Precup that maximising reward could account for intelligence itself.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The parent field, where RL is one agent design beside search, logic and planning — and where AlphaGo's tree search shows learned values and classical search working together.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The ground floor: function approximation, generalisation and honest evaluation — all harder here, because the agent's own actions choose its training data.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="deep-learning.html">Deep Learning</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The function approximators inside deep RL — backpropagation, convolutional networks for pixel input, and the optimisers and normalisation that keep training stable.</p>
@@ -411,24 +422,14 @@
           <p class="resource-note">Where much of RL now runs: pretraining, instruction tuning and preference data — the language-model half of the RLHF and GRPO papers above, and why DPO can skip the RL loop.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The gradient-free rival: evolution strategies and neuroevolution search policy parameters directly, and novelty search tackles the deceptive rewards that stall exploration.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="machine-learning.html">Machine Learning</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The ground floor: function approximation, generalisation and honest evaluation — all harder here, because the agent's own actions choose its training data.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The parent field, where RL is one agent design beside search, logic and planning — and where AlphaGo's tree search shows learned values and classical search working together.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="world-models.html">World Models</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The model-based half of RL in depth: learn a model of the environment and train inside it — Dyna, Dreamer and MuZero — plus the video world models now used as simulators for robots and cars.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The gradient-free rival: evolution strategies and neuroevolution search policy parameters directly, and novelty search tackles the deceptive rewards that stall exploration.</p>
         </li>
       </ul>
     </section>
