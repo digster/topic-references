@@ -1331,7 +1331,7 @@ changes are in `0398fc6` and `29757b8`.
 
 | Page | Resource | Why | Item |
 |---|---|---|---|
-| LLMs | [*ChatGPT Prompt Engineering for Developers*](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) — Isa Fulford & Andrew Ng, DeepLearning.AI (2023) | The weakest row: its note already apologised for its age, and Anthropic's interactive tutorial and the DAIR guide cover the same ground | `LLM-03` |
+| LLMs | [*ChatGPT Prompt Engineering for Developers*](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) — Isa Fulford & Andrew Ng, DeepLearning.AI (2023) | The weakest row: its note already apologised for its age, and Anthropic's interactive tutorial and the DAIR guide cover the same ground. The owner confirmed on 2026-12-16: leave it out | `LLM-03` |
 
 **Replaced by a newer edition (1)**
 

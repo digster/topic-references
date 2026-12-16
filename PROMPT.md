@@ -774,3 +774,18 @@ decisions for the owner.
 > Work on the whole feedback for the topic fixes.
 
 > continue
+
+---
+
+## 2026-12-16 — Log the rows taken off pages
+
+> You mentioned you cut some resources in generative AI and other places. Can you log it
+> somewhere?
+
+---
+
+## 2026-12-16 — Should the size ceiling rise for big topics? (advice)
+
+> It's fine. We can skip the prompt engineering course. Also, in terms of the limits of the
+> resources, don't you think if a topic warrants a certain number of resources and there are a
+> good number of resources, the ceiling should be raised?

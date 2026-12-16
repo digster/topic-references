@@ -19,6 +19,14 @@ file points at them instead of copying them.
 - [ ] **A line or two about the reader** for `CLAUDE.md` (`CD-9`): what you already know, whether
   you prefer books to video, how much paid material you want. Every level judgement is made
   without it today.
+- [ ] **Per-page ceilings for broad topics?** Six sections now sit at exactly 15 rows and
+  Generative AI at 58 of 60, and the limit moved that page's audio, video and 3D papers into
+  Further Reading although they are its subject. Editor's view: keep 15 / 60 as the default and
+  let the owner raise it page by page, with a one-line reason recorded in `ARCHITECTURE.md` and
+  the checker. Grant it when a topic spans distinct sub-areas, each with its own canonical
+  sources, not merely because good resources exist. Pair any page above 60 with in-page navigation
+  (`D-3`). First candidate: Generative AI, to about 75 rows with the modality papers back in
+  Papers. Do not raise the limit for every page at once.
 - [ ] **Two links fail every sweep** for known reasons — the Sokal page on `physics.nyu.edu`
   (certificate chain) and the ImageNet PDF on `image-net.org`. Replace them with equivalents that
   verify, or accept them as standing exceptions (`SITE-17`).
