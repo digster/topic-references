@@ -9,10 +9,10 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   Château Lafite-Rothschild wine lot, and a Penguin URL for *Banking On It* served Sinclair
   McKay's *Dresden*. Both returned a healthy 200. Always compare the live page title with the
   resource you think you're linking; `tests/check_site.py --online` does this automatically.
-- **Penguin UK routes by ISBN and reuses its numeric book IDs.** Verify the ISBN in the URL,
-  not just the ID. Penguin Random House US is the same: a guessed `/books/<id>/` served a
-  children's book, while `penguinrandomhouse.com/books/isbn/<isbn>` redirects to the right page. Christie's online sales use the stable
-  `onlineonly.christies.com/s/<sale>/<lot>/<id>` form.
+- **Penguin UK routes by ISBN and reuses its numeric book IDs.** Verify the ISBN in the URL, not
+  just the ID. Penguin Random House US is the same: a guessed `/books/<id>/` served a children's
+  book, while `penguinrandomhouse.com/books/isbn/<isbn>` redirects to the right page. Christie's
+  online sales use the stable `onlineonly.christies.com/s/<sale>/<lot>/<id>` form.
 - **Soft redirects to a home page.** Some hosts (occ.gov) bounce deep links to their home page
   for scripted clients. The status is 200 and a menu item can even contain your keyword. If the
   final URL is the site root, you have not verified anything.
@@ -143,6 +143,10 @@ Most of it is about one problem: **proving a link is right, not just alive.**
 - **Headless Chromium here doesn't trust the session proxy's CA.** Don't work around it by
   ignoring certificate errors. Use curl, `urllib` (which honours `SSL_CERT_FILE`) or `WebFetch`
   instead. Localhost needs no proxy (`--no-proxy-server`) for browser checks of the site itself.
+- **A screenshot taken right after a hover catches the transition.** The jump-list chips (and the
+  cards) animate their colours over 0.12s, so an immediate capture showed white text on a
+  half-faded blue that looked unreadable. Wait about 300 ms, or read the computed colours,
+  before judging contrast.
 
 ## PDFs
 

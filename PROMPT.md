@@ -789,3 +789,9 @@ decisions for the owner.
 > It's fine. We can skip the prompt engineering course. Also, in terms of the limits of the
 > resources, don't you think if a topic warrants a certain number of resources and there are a
 > good number of resources, the ceiling should be raised?
+
+---
+
+## 2026-12-16 — Raise the Generative AI ceiling; add an in-page jump list
+
+> Yes, raise it, and you can also add the in page jump list.

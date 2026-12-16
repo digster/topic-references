@@ -30,7 +30,8 @@ few where no candidate verified; **"Rev. 3 — open"** marks what is left, all o
 | First resource on a phone (worst page) | 3.4 screens | 2.2 screens |
 | External rows on all pages | 854 | 877 — 72 links new to their page; 49 left one (*Appendix E*: one resource left the site) |
 
-What is left is of three kinds: **owner decisions** (`D-3`, `D-5`, `D-6`, `D-7`, `GA-02`),
+What is left is of three kinds: **owner decisions** (`D-5`, `D-6`, `D-7`, `GA-02`; `D-3` was
+approved and done later the same day),
 **dated items not yet due** (`CAL-01` to `CAL-05`), and **checks that need a real browser**
 (`FIX-07`, `DL-04`, `ETH-04`, `DSA-03`, `SITE-11` JSTOR, `SITE-17`).
 
@@ -579,10 +580,11 @@ Computer
 Vision's 17. Section headings have no `id`, so nothing can link to "Videos", and a reader who
 wants courses scrolls past every paper.
 
-- [ ] **Action (after decision D-3):** add `id`s to the seven section headings in the template and
+- [x] **Action (after decision D-3):** add `id`s to the seven section headings in the template and
   a one-line jump list under the description (plain anchors, no JavaScript). Update the template,
   `styles.css`, `ARCHITECTURE.md` and the checker together, then backfill 21 pages.
-  **Rev. 3 — open:** owner decision `D-3` — `BACKLOG.md`.
+  **Rev. 3 — done 2026-12-16** after the owner approved `D-3`: the ids sit on each `<section>`;
+  check 19 keeps the jump list in step with the sections.
 - [x] Separately, consider lightweight thread labels inside the three longest Papers sections.
   The notes already narrate the grouping ("the other branch", "the JEPA recipe", "the sceptical
   answer"); a reader skimming titles cannot see it.
@@ -668,6 +670,8 @@ overflow goes: Further Reading is "by purpose, not format" — whatever lies bey
   modality branches — audio (3 rows), video (2), 3D (4) — to Further Reading. That leaves 19.
   CLIP is also a row on the Computer Vision page (one home), and the GPT-4o system card and
   ControlNet are candidates for note links. The page is also exactly at the 60-row ceiling.
+  **Rev. 3, later:** the owner raised this page's ceiling (75 a page, 30 in Papers), so ControlNet
+  and the audio, video and 3D papers are back in Papers; the four note links stay.
 - [x] `world-models.html` — **Papers 21.** Its four threads are reinforcement learning (9 rows),
   simulators (5), JEPA (3) and the LLM debate (4). Moving the debate thread to Further Reading
   leaves 17; two of the simulator or robot papers can become note links.
@@ -1170,8 +1174,9 @@ when the `CLAUDE.md` review was applied; `BACKLOG.md` lists them as reversible. 
   pages to the contract? Recommended: keep the spirit, relax the letter — descriptions up to two
   paragraphs and about 180 words, notes up to two sentences — then trim the six long descriptions
   and 43 long notes.
-- **D-3 · In-page navigation** (`SITE-15`). Add section `id`s and a jump list to the template? It
-  is a structural change (template, CSS, architecture doc, checker, 21 pages), with no JavaScript.
+- **D-3 · In-page navigation** (`SITE-15`). *Approved and done 2026-12-16.* Add section `id`s and
+  a jump list to the template? It is a structural change (template, CSS, architecture doc,
+  checker, 21 pages), with no JavaScript.
 - **D-4 · Links in prerequisite boxes** (`SITE-16`). Allow internal links there?
 - **D-5 · Data Structures and Algorithms stays isolated?** Three edges have been deferred since
   September (DSA ↔ AI, DSA ↔ RL, DSA ↔ GA/GP). The editor's reading of the site's own test
@@ -1388,7 +1393,8 @@ room for the fast-sampling, video and personalisation rows (`GEN-01` to `GEN-03`
 **Moved to another section of the same page (21)** — still on the page
 - Generative AI, Papers → Further Reading (10): ControlNet; the audio branch (WaveNet, MusicGen,
   VALL-E); video (Video Diffusion Models, Movie Gen); 3D (NeRF, Instant NGP, 3D Gaussian
-  Splatting, DreamFusion) — `SITE-20`.
+  Splatting, DreamFusion) — `SITE-20`. **Reversed later on 2026-12-16:** once the owner raised the
+  page's ceiling, all ten went back to Papers, with Wan (added to Further Reading in rev. 3).
 - World Models, Papers → Further Reading (4): the debate over whether LLMs and video models have
   world models (Othello-GPT, "Evaluating the World Model Implicit in a Generative Model",
   "General agents contain world models", "How Far is Video Generation from World Model") —
