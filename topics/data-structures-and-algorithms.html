@@ -26,12 +26,12 @@
 
     <section class="description">
       <p>
-        <strong>Data structures</strong> are the standard ways of organizing data in memory — arrays,
-        linked lists, hash tables, trees, heaps, graphs — and <strong>algorithms</strong> are the
-        standard procedures for computing over them: sorting, searching, traversing, and optimizing.
-        The two are studied together because the choice of structure determines which algorithms are
-        even possible, and <em>asymptotic analysis</em> (Big-O notation) is the shared language for
-        saying how the cost of a choice grows as the input gets bigger.
+        Data structures are the standard ways of organising data in memory — arrays, linked lists,
+        hash tables, trees, heaps, graphs — and algorithms are the standard procedures for computing
+        over them: sorting, searching, traversing and optimising. The two are studied together
+        because the choice of structure determines which algorithms are even possible, and
+        <em>asymptotic analysis</em> (Big-O notation) is the shared language for saying how the cost
+        of a choice grows as the input gets bigger.
       </p>
       <p>
         This is the most transferable subject in computer science: it is what separates a program
@@ -40,6 +40,7 @@
         substance of most technical interviews, and it is the vocabulary engineers reach for when
         arguing about why something is slow.
       </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> comfort writing loops and functions in at least one
         programming language, familiarity with arrays and lists, and light math — exponents and
@@ -54,7 +55,7 @@
           <a class="res-title" href="https://www.manning.com/books/grokking-algorithms-second-edition" target="_blank" rel="noopener">Grokking Algorithms (2nd ed.)</a>
           <span class="res-source">— Aditya Y. Bhargava, Manning (2024)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Over 400 hand-drawn illustrations make the classic algorithms click; the friendliest possible on-ramp.</p>
+          <p class="resource-note">Over 400 hand-drawn illustrations make the classic algorithms click; the friendliest possible on-ramp. Paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://opendatastructures.org/" target="_blank" rel="noopener">Open Data Structures</a>
@@ -66,7 +67,7 @@
           <a class="res-title" href="https://www.algorist.com/" target="_blank" rel="noopener">The Algorithm Design Manual (3rd ed.)</a>
           <span class="res-source">— Steven S. Skiena, Springer (2020)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The practitioner's book: half design techniques, half a catalog of 75 problems that actually come up, with war stories throughout.</p>
+          <p class="resource-note">The practitioner's book: half design techniques, half a catalogue of 75 problems that actually come up, with war stories throughout. Paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.beyondctci.com/" target="_blank" rel="noopener">Beyond Cracking the Coding Interview</a>
@@ -90,7 +91,7 @@
           <a class="res-title" href="https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" target="_blank" rel="noopener">Introduction to Algorithms (4th ed.)</a>
           <span class="res-source">— Cormen, Leiserson, Rivest &amp; Stein, MIT Press (2022)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">"CLRS" — the standard reference. Dense and proof-heavy; best used to look things up rather than read cover to cover.</p>
+          <p class="resource-note">"CLRS" — the standard reference. Dense and proof-heavy; best used to look things up rather than read cover to cover. Paid.</p>
         </li>
       </ul>
     </section>
@@ -99,16 +100,34 @@
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
+          <a class="res-title" href="https://link.springer.com/10.1007/BF01386390" target="_blank" rel="noopener">A Note on Two Problems in Connexion with Graphs</a>
+          <span class="res-source">— Edsger W. Dijkstra, Numerische Mathematik 1 (1959)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Three pages that give both a minimum spanning tree method and the shortest-path algorithm that bears his name — still the clearest statement of either. Paywalled at Springer.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://academic.oup.com/comjnl/article/5/1/10/395338" target="_blank" rel="noopener">Quicksort</a>
           <span class="res-source">— C. A. R. Hoare, The Computer Journal (1962)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The original description of the algorithm that still sorts most of the world's data, in seven pages. Paywalled at the publisher — the abstract is free, and most university libraries carry it.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://dl.acm.org/doi/10.1145/362686.362692" target="_blank" rel="noopener">Space/Time Trade-offs in Hash Coding with Allowable Errors</a>
+          <span class="res-source">— Burton H. Bloom, Communications of the ACM 13(7) (1970)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The Bloom filter: answer "have I seen this?" in a fraction of the memory, at the price of occasional false positives. Databases, caches and browsers still lean on it. Free from the ACM Digital Library.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://www.cs.cmu.edu/~sleator/papers/self-adjusting.pdf" target="_blank" rel="noopener">Self-Adjusting Binary Search Trees</a>
           <span class="res-source">— Daniel Sleator &amp; Robert Tarjan, JACM (1985)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Introduces the splay tree and, more importantly, shows what amortized analysis buys you — a structure with no balance information that is still O(log n) per operation.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://dl.acm.org/doi/10.1145/78973.78977" target="_blank" rel="noopener">Skip Lists: A Probabilistic Alternative to Balanced Trees</a>
+          <span class="res-source">— William Pugh, Communications of the ACM 33(6) (1990)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Replace a balanced tree's rotations with coin flips: a linked list with random express lanes gives expected logarithmic search and is far simpler to implement. Free from the ACM Digital Library.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://cs.fit.edu/~pkc/classes/writing/samples/bentley93engineering.pdf" target="_blank" rel="noopener">Engineering a Sort Function</a>
@@ -181,6 +200,12 @@
           <span class="res-source">— Erik Demaine, Jason Ku &amp; Justin Solomon, MIT OpenCourseWare (Spring 2020)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">A real MIT course, free and complete: <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/video_galleries/lecture-videos/" target="_blank" rel="noopener">21 lecture videos</a> plus notes, recitations, problem sets and exams with solutions. Rigorous, and unusually clear about <em>why</em> each structure exists.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/" target="_blank" rel="noopener">6.046J Design and Analysis of Algorithms</a>
+          <span class="res-source">— Erik Demaine, Srini Devadas &amp; Nancy Lynch, MIT OpenCourseWare (Spring 2015)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The sequel to 6.006 — designing algorithms rather than choosing structures — with lecture and recitation videos, notes, assignments and exams. Free.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.coursera.org/specializations/algorithms" target="_blank" rel="noopener">Algorithms Specialization</a>
