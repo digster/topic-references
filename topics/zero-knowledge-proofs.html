@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Zero-Knowledge Proofs</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
@@ -48,7 +48,19 @@
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -66,7 +78,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -99,14 +111,20 @@
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The protocol behind Zcash: a SNARK proves each payment valid without revealing sender, receiver or amount. The canonical privacy application, and the first large deployment of the machinery on this page.</p>
         </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://eprint.iacr.org/2021/370" target="_blank" rel="noopener">Nova: Recursive Zero-Knowledge Arguments from Folding Schemes</a>
+          <span class="res-source">— Kothapalli, Setty &amp; Tzialla, IACR ePrint (2021)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Folding: merge two claims into one without proving either, so long or recursive computations cost far less than proving each step. The paper behind the folding schemes in much recent recursion work.</p>
+        </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/zero-knowledge-proofs/" target="_blank" rel="noopener">Zero-Knowledge Proofs</a>
+          <a class="res-title" href="https://ethereum.org/zero-knowledge-proofs/" target="_blank" rel="noopener">Zero-Knowledge Proofs</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">What the guarantee is, what the trade-offs between SNARKs and STARKs are, and where they're actually used. The right orientation before anything heavier.</p>
@@ -142,6 +160,12 @@
           <p class="resource-note">The payoff post that assembles the previous two into a working scheme, including what the trusted setup's "toxic waste" actually is and why it matters.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html" target="_blank" rel="noopener">KZG polynomial commitments</a>
+          <span class="res-source">— Dankrad Feist (2020)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Commit to a whole polynomial with one group element and open it anywhere with one more — and see exactly where the trusted setup comes in. The commitment under PLONK and Ethereum's blobs.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://vitalik.eth.limo/general/2021/01/26/snarks.html" target="_blank" rel="noopener">An approximate introduction to how zk-SNARKs are possible</a>
           <span class="res-source">— Vitalik Buterin (2021)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -154,6 +178,12 @@
           <p class="resource-note">Walks the whole pipeline — circuit to R1CS to QAP to the final pairing check — with the algebra written out. The best companion to Groth's paper.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://vitalik.eth.limo/general/2022/11/19/proof_of_solvency.html" target="_blank" rel="noopener">Having a safe CEX: proof of solvency and beyond</a>
+          <span class="res-source">— Vitalik Buterin (2022)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">How an exchange can prove it holds enough to cover every customer without revealing their balances, from Merkle sum trees to ZK-SNARKs. The clearest worked application on this page.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://a16zfrontier.com/posts/article/zero-knowledge-canon/" target="_blank" rel="noopener">Zero Knowledge Canon</a>
           <span class="res-source">— a16z Frontier (formerly a16z crypto)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -162,7 +192,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -186,11 +216,11 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://zk-learning.org/" target="_blank" rel="noopener">ZKP MOOC</a>
+          <a class="res-title" href="https://rdi.berkeley.edu/zk-learning" target="_blank" rel="noopener">ZKP MOOC</a>
           <span class="res-source">— Boneh, Thaler, Kothapalli et al., UC Berkeley RDI</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">A full free university course with lectures, slides and exercises from the researchers who wrote the field's standard references. The most rigorous free option.</p>
@@ -202,47 +232,54 @@
           <p class="resource-note">Practitioner-oriented material on circuit programming and applications, including the halo2 and Circom course notes. Aimed at building rather than proving theorems.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://github.com/iden3/circom" target="_blank" rel="noopener">Circom</a>
-          <span class="res-source">— iden3</span>
+          <a class="res-title" href="https://starkware.co/stark-101/" target="_blank" rel="noopener">STARK 101</a>
+          <span class="res-source">— StarkWare, video and notebook course</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The circuit language most people learn first. Its docs site was offline in September 2026, but the same tutorial lives in the repo's <code>mkdocs/docs</code> folder — working through it is where constraints stop being abstract and start being something you get wrong.</p>
+          <p class="resource-note">StarkWare's course on writing a STARK prover from scratch — the hands-on route into the STARK branch, as Circom is for SNARKs. Free.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="tools">
+      <h2>🔧 Tools &amp; Interactive</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.zkdocs.com/" target="_blank" rel="noopener">ZKDocs</a>
+          <span class="res-source">— Trail of Bits, documentation of the primitives</span>
+          <p class="resource-note">Precise, implementation-focused documentation of the primitives — Fiat-Shamir, sigma protocols, commitments — with the footguns called out. The reference for getting details right.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.risczero.com/" target="_blank" rel="noopener">RISC Zero</a>
+          <span class="res-source">— RISC Zero, zkVM</span>
+          <p class="resource-note">A zkVM that proves ordinary Rust execution, so you can produce proofs without writing a circuit at all. The clearest demonstration of where this technology is heading.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://docs.succinct.xyz/" target="_blank" rel="noopener">SP1 Documentation</a>
+          <span class="res-source">— Succinct, zkVM documentation</span>
+          <p class="resource-note">The other production zkVM, with good writing on proof aggregation and recursion. Worth reading beside RISC Zero for the design contrasts.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/iden3/circom" target="_blank" rel="noopener">Circom</a>
+          <span class="res-source">— iden3, circuit language and compiler</span>
+          <p class="resource-note">The circuit language most people learn first. Its documentation site no longer resolves (December 2026); the same tutorial is in the repo's <code>mkdocs/docs</code> folder. Working through it is where constraints become something you get wrong.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://noir-lang.org/docs" target="_blank" rel="noopener">Noir Documentation</a>
-          <span class="res-source">— Aztec</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— Aztec, circuit language documentation</span>
           <p class="resource-note">A Rust-like language that hides the constraint system behind ordinary control flow. The gentler on-ramp if Circom's arithmetisation is too raw.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
-      <h2>🔧 Tools &amp; Interactive</h2>
-      <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://www.zkdocs.com/" target="_blank" rel="noopener">ZKDocs</a>
-          <span class="res-source">— Trail of Bits</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Precise, implementation-focused documentation of the primitives — Fiat-Shamir, sigma protocols, commitments — with the footguns called out. The reference for getting details right.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.risczero.com/" target="_blank" rel="noopener">RISC Zero</a>
-          <span class="res-source">— RISC Zero</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">A zkVM that proves ordinary Rust execution, so you can produce proofs without writing a circuit at all. The clearest demonstration of where this technology is heading.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://docs.succinct.xyz/" target="_blank" rel="noopener">SP1 Documentation</a>
-          <span class="res-source">— Succinct</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The other production zkVM, with good writing on proof aggregation and recursion. Worth reading beside RISC Zero for the design contrasts.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://home.treasury.gov/news/press-releases/sb0057" target="_blank" rel="noopener">Tornado Cash Delisting</a>
+          <span class="res-source">— U.S. Department of the Treasury (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Treasury lifted its 2022 sanctions on the Tornado Cash mixer in March 2025, citing "novel legal and policy issues". The legal chapter of the privacy story that Zerocash began.</p>
+        </li>
         <li class="resource-item">
           <a class="res-title" href="https://a16zfrontier.com/posts/article/17-misconceptions-about-snarks/" target="_blank" rel="noopener">17 misconceptions about SNARKs (and why they hold us back)</a>
           <span class="res-source">— Justin Thaler, a16z crypto (2023; now a16z Frontier)</span>
@@ -256,9 +293,9 @@
           <p class="resource-note">A community-maintained catalogue of real bugs found in ZK apps, plus the common vulnerability classes — under-constrained circuits above all. Read it before you trust a circuit you wrote.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="layer-2-and-scaling.html">Layer 2 and Scaling</a>
+          <a class="res-title" href="blockchain-and-cryptocurrency.html">Blockchain and Cryptocurrency</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The application that funded most of the last decade of work here — ZK rollups, and what a validity proof buys over a fraud proof.</p>
+          <p class="resource-note">The setting that made this cryptography urgent — public-by-default ledgers where every transaction you make is permanently visible to everyone.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="ethereum-and-smart-contracts.html">Ethereum and Smart Contracts</a>
@@ -266,9 +303,9 @@
           <p class="resource-note">Where proofs get verified in practice: the precompiles and verifier contracts that make on-chain checking cheap enough to matter.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="blockchain-and-cryptocurrency.html">Blockchain and Cryptocurrency</a>
+          <a class="res-title" href="layer-2-and-scaling.html">Layer 2 and Scaling</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The setting that made this cryptography urgent — public-by-default ledgers where every transaction you make is permanently visible to everyone.</p>
+          <p class="resource-note">The application that funded most of the last decade of work here — ZK rollups, and what a validity proof buys over a fraud proof.</p>
         </li>
       </ul>
     </section>

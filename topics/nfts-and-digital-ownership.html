@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>NFTs and Digital Ownership</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
@@ -42,11 +42,23 @@
       </p>
       <div class="prereq">
         <strong>Good to know first:</strong> smart contracts and token standards — an NFT is an
-        ERC-20 with the fungibility removed, so the Ethereum page below is the natural prerequisite.
+        ERC-20 with the fungibility removed, so <a href="ethereum-and-smart-contracts.html">the
+        Ethereum page</a> is the natural prerequisite.
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -58,7 +70,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -86,7 +98,7 @@
           <p class="resource-note">Gives every NFT its own smart-contract wallet, so a token can own assets itself. The most interesting recent extension, and a genuine capability rather than a market feature.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/developers/docs/standards/tokens/erc-721/" target="_blank" rel="noopener">ERC-721 — Ethereum developer docs</a>
+          <a class="res-title" href="https://ethereum.org/developers/docs/standards/tokens/erc-721/" target="_blank" rel="noopener">ERC-721 — Ethereum developer docs</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The annotated walkthrough of the standard with a worked example contract. Read this alongside the EIP if the raw spec is too terse.</p>
@@ -98,6 +110,12 @@
           <p class="resource-note">NFTs on Bitcoin since 2023: individual satoshis numbered and "inscribed", with the content stored entirely on-chain in Taproot scripts rather than behind a URL. The sharpest contrast with the ERC-721 storage model above.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://www.nature.com/articles/s41598-021-00053-8" target="_blank" rel="noopener">Mapping the NFT revolution: market trends, trade networks, and visual features</a>
+          <span class="res-source">— Nadini et al., Scientific Reports (2021)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">6.1 million trades of 4.7 million NFTs up to April 2021: who traded with whom, which collections dominated, and how far an asset's history predicts its price. The boom, measured. Open access.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://www.uspto.gov/sites/default/files/documents/Joint-USPTO-USCO-Report-on-NFTs-and-Intellectual-Property.pdf" target="_blank" rel="noopener">Non-Fungible Tokens and Intellectual Property</a>
           <span class="res-source">— U.S. Patent and Trademark Office &amp; U.S. Copyright Office (2024)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -106,11 +124,11 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/nft/" target="_blank" rel="noopener">Non-fungible tokens (NFTs)</a>
+          <a class="res-title" href="https://ethereum.org/nft/" target="_blank" rel="noopener">Non-fungible tokens (NFTs)</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The plain explanation of what the token does and doesn't confer, including the copyright point most coverage skipped entirely.</p>
@@ -140,10 +158,22 @@
           <p class="resource-note">On-chain evidence that a meaningful share of reported volume was self-dealing. Essential context for any chart of NFT sales from that period.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://www.theblock.co/news/web3/2025-01-15-nft-trading-volume-2024-334700" target="_blank" rel="noopener">NFT trading volume last year was the worst since 2020: DappRadar</a>
+          <span class="res-source">— Brian McGleenon, The Block (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The after picture: trading volume down 19% to $13.7bn in 2024, among the worst years since 2020, on DappRadar's data. Set it beside the boom measured above.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://moxie.org/2022/01/07/web3-first-impressions.html" target="_blank" rel="noopener">My first impressions of web3</a>
           <span class="res-source">— Moxie Marlinspike (2022)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Signal's founder mints an NFT that looks one way on OpenSea, another on Rarible, and like a 💩 emoji in the buyer's wallet — because the token only points at a server he controls. The most concrete demonstration of this page's storage problem.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.theblock.co/news/web3/2023-08-17-opensea-disables-royalty-enforcement-tool-makes-creator-fees-optional-246095" target="_blank" rel="noopener">OpenSea disables royalty enforcement tool, makes creator fees optional</a>
+          <span class="res-source">— The Block (2023)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">How the royalty fight with Blur ended: OpenSea switched off its on-chain enforcement filter and made creator fees optional. The sequel to EIP-2981's signal-only design.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.rightclicksave.com/" target="_blank" rel="noopener">Right Click Save</a>
@@ -158,6 +188,12 @@
           <p class="resource-note">Long-form writing on generative and computational art that predates the NFT boom and takes the lineage seriously — Vera Molnár and Harold Cohen, not just 2021.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://www.tylerxhobbs.com/words/the-rise-of-long-form-generative-art" target="_blank" rel="noopener">The Rise of Long-Form Generative Art</a>
+          <span class="res-source">— Tyler Hobbs (2021)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">An artist on what changes when collectors mint outputs of a script nobody has curated: the algorithm, not a chosen image, becomes the work. The best case for on-chain art from someone who makes it.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://onlineonly.christies.com/s/beeple-first-5000-days/beeple-b-1981-1/112924" target="_blank" rel="noopener">Beeple, Everydays: The First 5000 Days</a>
           <span class="res-source">— Christie's (2021)</span>
           <span class="level" data-level="beginner">Beginner</span>
@@ -166,7 +202,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -178,37 +214,33 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.artblocks.io/" target="_blank" rel="noopener">Art Blocks</a>
-          <span class="res-source">— Art Blocks</span>
-          <span class="level" data-level="beginner">Beginner</span>
+          <span class="res-source">— Art Blocks, on-chain generative art platform</span>
           <p class="resource-note">Generative art where the script lives on-chain and the output is produced at mint from the transaction hash. The strongest existing argument that the medium is real; <a href="https://docs.artblocks.io/" target="_blank" rel="noopener">the docs</a> explain the mechanism.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.ipfs.tech/" target="_blank" rel="noopener">IPFS Documentation</a>
-          <span class="res-source">— IPFS / Protocol Labs</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— Protocol Labs, IPFS documentation</span>
           <p class="resource-note">Where most NFT metadata actually lives, and why content addressing is not the same as permanence — files vanish when nobody pins them.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.arweave.org/" target="_blank" rel="noopener">Arweave</a>
-          <span class="res-source">— Arweave</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— Arweave, permanent storage network</span>
           <p class="resource-note">The pay-once-store-forever alternative, with an endowment model instead of ongoing pinning. Worth understanding as the other answer to the storage problem.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.opensea.io/" target="_blank" rel="noopener">OpenSea Developer Documentation</a>
-          <span class="res-source">— OpenSea</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— OpenSea, marketplace developer documentation</span>
           <p class="resource-note">The de facto metadata conventions — how <code>tokenURI</code> should be shaped, what fields marketplaces read — which are convention rather than standard.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -218,19 +250,14 @@
           <p class="resource-note">Twenty-five years of born-digital art preservation, from an institution that was solving the "how do you keep this alive" problem long before NFTs existed.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="ethereum-and-smart-contracts.html">Ethereum and Smart Contracts</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The layer these standards are written for — and what you need before writing a mint contract that will hold real money on day one.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="blockchain-and-cryptocurrency.html">Blockchain and Cryptocurrency</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The ledger underneath the ownership claim, and why an entry in it is hard to forge in the first place.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="decentralized-finance.html">Decentralized Finance (DeFi)</a>
+          <a class="res-title" href="ethereum-and-smart-contracts.html">Ethereum and Smart Contracts</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">Where the financial machinery came from once people started lending against, fractionalising and building derivatives on these tokens.</p>
+          <p class="resource-note">The layer these standards are written for — and what you need before writing a mint contract that will hold real money on day one.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="layer-2-and-scaling.html">Layer 2 and Scaling</a>
@@ -241,6 +268,11 @@
           <a class="res-title" href="crypto-economics-and-daos.html">Crypto Economics and DAOs</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The mechanism-design view of royalties, token-gated membership and collector governance — the incentive questions this page keeps running into.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="decentralized-finance.html">Decentralized Finance (DeFi)</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Where the financial machinery came from once people started lending against, fractionalising and building derivatives on these tokens.</p>
         </li>
       </ul>
     </section>

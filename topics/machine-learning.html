@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Machine Learning</h1>
-      <p class="last-updated">Last updated: 2026-09-27</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
@@ -48,7 +48,19 @@
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -64,10 +76,16 @@
           <p class="resource-note">The standard first textbook, and the single best use of your time here. Free PDF on the site, in both Python (ISLP) and R (ISLR) editions, with labs for each.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/" target="_blank" rel="noopener">Hands-On Machine Learning with Scikit-Learn, Keras &amp; TensorFlow (3rd ed.)</a>
-          <span class="res-source">— Aurélien Géron, O'Reilly (2022)</span>
+          <a class="res-title" href="https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972/" target="_blank" rel="noopener">Hands-On Machine Learning with Scikit-Learn and PyTorch</a>
+          <span class="res-source">— Aurélien Géron, O'Reilly (2025)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Part I is the reason it's here: the most practical tour of classical ML in scikit-learn there is, end-to-end project included. Paid, but every notebook is free at <a href="https://github.com/ageron/handson-ml3" target="_blank" rel="noopener">ageron/handson-ml3</a>.</p>
+          <p class="resource-note">The scikit-learn chapters are the most practical tour of classical ML there is, end-to-end project included. Paid; the notebooks are free at <a href="https://github.com/ageron/handson-mlp" target="_blank" rel="noopener">ageron/handson-mlp</a> (<a href="https://github.com/ageron/handson-ml3" target="_blank" rel="noopener">handson-ml3</a> for the 2022 TensorFlow edition).</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://feat.engineering/" target="_blank" rel="noopener">Feature Engineering and Selection: A Practical Approach for Predictive Models</a>
+          <span class="res-source">— Max Kuhn &amp; Kjell Johnson (2019)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The book on the step most courses skip: encoding categories, handling missing data, interactions and choosing which predictors to keep, each with the resampling discipline that stops it from fooling you. Free online; print is paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/" target="_blank" rel="noopener">Designing Machine Learning Systems</a>
@@ -96,7 +114,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -139,7 +157,7 @@
           <a class="res-title" href="https://www.nature.com/articles/s41586-024-08328-6" target="_blank" rel="noopener">Accurate predictions on small data with a tabular foundation model</a>
           <span class="res-source">— Hollmann et al., Nature (2025)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">TabPFN: a transformer pretrained on millions of synthetic datasets that outperforms tuned boosted trees on small tables in seconds, with no training on your data. The first serious challenge to the result above — read them together. Open access.</p>
+          <p class="resource-note">TabPFN: a transformer pretrained on millions of synthetic datasets that beats tuned boosted trees on small tables in seconds, without training on your data. The first serious challenge to the result above; <a href="https://arxiv.org/abs/2506.16791" target="_blank" rel="noopener">TabArena</a> (2025) keeps a live score. Open access.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener">Hidden Technical Debt in Machine Learning Systems</a>
@@ -156,7 +174,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -192,7 +210,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -200,6 +218,12 @@
           <span class="res-source">— StatQuest with Josh Starmer</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Every algorithm and evaluation idea broken into a short, cheerful, unusually clear video. The standard rescue when a concept refuses to land.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS" target="_blank" rel="noopener">CS4780: Machine Learning for Intelligent Systems</a>
+          <span class="res-source">— Kilian Weinberger, Cornell (Fall 2018)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Thirty-odd lectures that make the classical methods feel inevitable — k-NN, linear models, kernels, trees, boosting and the bias–variance tradeoff — taught with unusual warmth. The bridge between StatQuest and CS229.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU" target="_blank" rel="noopener">Stanford CS229: Machine Learning</a>
@@ -216,7 +240,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -229,58 +253,57 @@
           <a class="res-title" href="https://www.kaggle.com/learn/intro-to-machine-learning" target="_blank" rel="noopener">Kaggle Learn: Intro to Machine Learning</a>
           <span class="res-source">— Kaggle</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">A few hours, entirely in the browser, entirely hands-on. Follow it with <a href="https://www.kaggle.com/learn/intermediate-machine-learning" target="_blank" rel="noopener">Intermediate ML</a> and <a href="https://www.kaggle.com/learn/feature-engineering" target="_blank" rel="noopener">Feature Engineering</a>.</p>
+          <p class="resource-note">A few hours, entirely in the browser, entirely hands-on. Follow it with <a href="https://www.kaggle.com/learn/intermediate-machine-learning" target="_blank" rel="noopener">Intermediate ML</a> and <a href="https://www.kaggle.com/learn/feature-engineering" target="_blank" rel="noopener">Feature Engineering</a>. Free.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener">Machine Learning Specialization</a>
           <span class="res-source">— Andrew Ng, Stanford &amp; DeepLearning.AI (Coursera)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">The 2022 rebuild of the course that taught a generation this subject, now in Python. Paid subscription with financial aid available; the same ground is covered free by CS229 above.</p>
+          <p class="resource-note">The 2022 rebuild of the course that taught a generation this subject, now in Python. CS229 above covers the same ground free. First module free; the rest is paid, with financial aid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener">scikit-learn User Guide</a>
           <span class="res-source">— scikit-learn developers</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Not just API docs — a genuine textbook on each model family, with the assumptions and failure modes stated. The page you'll keep open for years.</p>
+          <p class="resource-note">Not just API docs — a textbook on each model family, with the assumptions and failure modes stated. Its <a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">clustering chapter</a> is the best single map of unsupervised methods. The page you'll keep open for years.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://madewithml.com/" target="_blank" rel="noopener">Made With ML</a>
           <span class="res-source">— Goku Mohandas</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">A free, code-first course on taking one project all the way to production: design, data, testing, reproducibility, deployment, monitoring. Paid live cohorts exist; the written course doesn't need them.</p>
+          <p class="resource-note">A free, code-first course on taking one project all the way to production: design, data, testing, reproducibility, deployment, monitoring. Now hosted by Anyscale; the written course needs nothing else.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.coursera.org/learn/introduction-to-machine-learning-in-production" target="_blank" rel="noopener">Machine Learning in Production</a>
           <span class="res-source">— Andrew Ng, DeepLearning.AI (Coursera)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Project scoping, data needs, modelling strategy and deployment patterns in three modules — the condensed successor to DeepLearning.AI's retired four-course MLOps specialization, and the structured counterpart to Made With ML. Free to enrol; graded work and the certificate are paid, with financial aid available.</p>
+          <p class="resource-note">Project scoping, data needs, modelling strategy and deployment patterns in three modules — the condensed successor to DeepLearning.AI's retired MLOps specialization, and the structured counterpart to Made With ML. First module free; the rest is paid, with financial aid.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://scikit-learn.org/stable/auto_examples/index.html" target="_blank" rel="noopener">scikit-learn Examples Gallery</a>
-          <span class="res-source">— runnable examples for every estimator</span>
+          <span class="res-source">— scikit-learn developers, runnable examples for every estimator</span>
           <p class="resource-note">Hundreds of short, plotted scripts. The quickest way to see how a model behaves is to find it here and change the numbers.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.kaggle.com/" target="_blank" rel="noopener">Kaggle</a>
-          <span class="res-source">— datasets, competitions and free hosted notebooks</span>
+          <span class="res-source">— Kaggle, datasets, competitions and hosted notebooks</span>
           <p class="resource-note">Real datasets to practise on and public solutions to read afterwards — the comparison against a strong baseline is where most of the learning happens.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener">Seeing Theory</a>
-          <span class="res-source">— Brown University</span>
-          <span class="level" data-level="beginner">Beginner</span>
+          <span class="res-source">— Daniel Kunin, Brown University, interactive visualisations</span>
           <p class="resource-note">Animated, interactive probability and statistics — distributions, estimation, regression. Fill the gaps underneath everything above.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -320,6 +343,11 @@
           <p class="resource-note">Time series, which the rest of this page skips: decomposition, exponential smoothing, ARIMA and honest forecast evaluation. Free online, with R code throughout.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The field this sits inside, where learning from data is one technique among search, logic, planning and reinforcement learning.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="deep-learning.html">Deep Learning</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">Where to go next when the data stops being tabular — text, images, audio — and hand-built features give way to learned representations.</p>
@@ -330,24 +358,9 @@
           <p class="resource-note">The architecture that ended up dominating that shift, and the one worth understanding in detail if you only learn one.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The field this sits inside, where learning from data is one technique among search, logic, planning and reinforcement learning.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="large-language-models.html">Large Language Models</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The same evaluation instincts applied to a much harder case: how you tell whether a model that can say anything is actually any good.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Models that produce images, audio and video rather than a prediction — where the loss you optimise and the quality you want come apart.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Learning by evolving programs rather than fitting parameters — symbolic regression that returns a readable formula, and AutoML that breeds whole pipelines.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="computer-vision.html">Computer Vision</a>
@@ -355,9 +368,19 @@
           <p class="resource-note">Where hand-designed features lost to learned ones: SIFT and boosted face detectors first, then the ImageNet result that changed the field.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Models that produce images, audio and video rather than a prediction — where the loss you optimise and the quality you want come apart.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The third kind of learning, beside supervised and unsupervised: no labels, only a reward that may arrive much later — and the model's own actions decide what data it sees.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Learning by evolving programs rather than fitting parameters — symbolic regression that returns a readable formula, and AutoML that breeds whole pipelines.</p>
         </li>
       </ul>
     </section>

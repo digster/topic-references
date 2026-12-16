@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Crypto Economics and DAOs</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
@@ -47,7 +47,18 @@
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -65,7 +76,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -93,7 +104,7 @@
           <p class="resource-note">The quadratic funding paper: match donations by the square of the sum of square roots, so the number of contributors matters more than their wealth. The most genuinely novel mechanism to come out of this space.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://ethereum.org/en/dao/" target="_blank" rel="noopener">Decentralized Autonomous Organisations (DAOs)</a>
+          <a class="res-title" href="https://ethereum.org/dao/" target="_blank" rel="noopener">Decentralized Autonomous Organisations (DAOs)</a>
           <span class="res-source">— ethereum.org</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The maintained reference: what a DAO is, how membership and voting are typically implemented, and the legal status question that has no clean answer yet.</p>
@@ -110,10 +121,16 @@
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The first court to hold that a DAO is a legal "person" that can be sued: a $643,542 penalty, trading bans and an order to take the site down. The clearest answer yet to "who is liable when the code breaks the law?"</p>
         </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.422388/gov.uscourts.cand.422388.115.0.pdf" target="_blank" rel="noopener">Samuels v. Lido DAO: Order re Motions to Dismiss</a>
+          <span class="res-source">— U.S. District Court, Northern District of California (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">A judge let an investor sue Lido DAO as a general partnership, along with funds that took part in its governance. After Ooki, the next answer to "who is liable?" — and why Wyoming's <a href="https://www.wyoleg.gov/2024/Enroll/SF0050.pdf" target="_blank" rel="noopener">DUNA statute</a> (2024) offers a wrapper.</p>
+        </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -167,7 +184,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -179,31 +196,28 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://docs.tally.xyz/" target="_blank" rel="noopener">Tally Documentation</a>
-          <span class="res-source">— Tally</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
+          <span class="res-source">— Tally, governance platform documentation</span>
           <p class="resource-note">How on-chain governance is actually wired: Governor contracts, proposal lifecycles, timelocks, quorum and delegation. The concrete counterpart to the essays above.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.curve.finance/" target="_blank" rel="noopener">Curve Documentation</a>
-          <span class="res-source">— Curve</span>
-          <span class="level" data-level="advanced">Advanced</span>
+          <span class="res-source">— Curve, protocol documentation</span>
           <p class="resource-note">The vote-escrow model — lock tokens for up to four years to get voting power over emissions — and the whole bribe economy that grew around it. The most-copied and most-studied token design in DeFi.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://gitcoin.co/" target="_blank" rel="noopener">Gitcoin</a>
-          <span class="res-source">— Gitcoin</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Quadratic funding running at scale for years, with published results and documented sybil-resistance problems. The largest live experiment in any mechanism on this page.</p>
+          <span class="res-source">— Gitcoin, public-goods funding programme</span>
+          <p class="resource-note">Quadratic funding run at scale for years, with published results and documented sybil-resistance problems. Gitcoin closed its Grants Stack software in 2025, but its funding rounds continue (GG24 as of December 2026).</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -213,9 +227,9 @@
           <p class="resource-note">The economics categories cover fee markets, staking incentives and proposer-builder separation — mechanism design being argued out at protocol scale, in public.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="decentralized-finance.html">Decentralized Finance (DeFi)</a>
+          <a class="res-title" href="blockchain-and-cryptocurrency.html">Blockchain and Cryptocurrency</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">Where these token models are deployed and stress-tested: the protocols whose emissions, treasuries and governance votes are the subject matter above.</p>
+          <p class="resource-note">The original crypto-economic mechanism: block rewards and difficulty adjustment, which are the reason any of this is more than a thought experiment.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="ethereum-and-smart-contracts.html">Ethereum and Smart Contracts</a>
@@ -223,14 +237,14 @@
           <p class="resource-note">The code a DAO actually is — Governor contracts, timelocks and treasuries — and the security review any of it needs before it holds funds.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="blockchain-and-cryptocurrency.html">Blockchain and Cryptocurrency</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The original crypto-economic mechanism: block rewards and difficulty adjustment, which are the reason any of this is more than a thought experiment.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="nfts-and-digital-ownership.html">NFTs and Digital Ownership</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">Non-fungible tokens as membership and credentials — token-gated governance, soulbound identity, and the royalty enforcement problem.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="decentralized-finance.html">Decentralized Finance (DeFi)</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Where these token models are deployed and stress-tested: the protocols whose emissions, treasuries and governance votes are the subject matter above.</p>
         </li>
       </ul>
     </section>

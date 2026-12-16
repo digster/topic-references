@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Generative AI (Beyond LLMs)</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
@@ -47,11 +47,24 @@
         <strong>Good to know first:</strong> comfortable Python, and enough neural-network
         familiarity to know what a layer, a loss and a gradient are. Be warned that the maths runs
         heavier here than for language models — expectations, KL divergence and a little stochastic
-        calculus all show up. Prince and Murphy below build that groundwork from scratch, for free.
+        calculus all show up — and most of the papers below are graduate-level. Prince and Murphy
+        build that groundwork from scratch, for free, and the explainers and courses are the way in.
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -68,7 +81,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener">Understanding Deep Learning</a>
-          <span class="res-source">— Simon J.D. Prince, MIT Press (2023)</span>
+          <span class="res-source">— Simon J. D. Prince, MIT Press (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Free PDF with a clean chapter per family — GANs, normalizing flows, VAEs, diffusion — and the best diagrams of any textbook on this list.</p>
         </li>
@@ -81,7 +94,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -94,13 +107,7 @@
           <a class="res-title" href="https://arxiv.org/abs/1406.2661" target="_blank" rel="noopener">Generative Adversarial Networks</a>
           <span class="res-source">— Goodfellow et al., NeurIPS (2014)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Two networks in a minimax game — the idea that dominated generative imagery for six years. Read it for the framing even though diffusion has since overtaken it.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1812.04948" target="_blank" rel="noopener">A Style-Based Generator Architecture for Generative Adversarial Networks</a>
-          <span class="res-source">— Karras, Laine &amp; Aila, CVPR (2019)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">StyleGAN — the high-water mark of GAN image quality, and the origin of the disentangled latent space behind all those "this person does not exist" demos.</p>
+          <p class="resource-note">Two networks in a minimax game — the idea that dominated generative imagery for six years, peaking with <a href="https://arxiv.org/abs/1812.04948" target="_blank" rel="noopener">StyleGAN</a> (2019). Read it for the framing even though diffusion has since overtaken it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1711.00937" target="_blank" rel="noopener">Neural Discrete Representation Learning</a>
@@ -112,25 +119,13 @@
           <a class="res-title" href="https://arxiv.org/abs/2102.12092" target="_blank" rel="noopener">Zero-Shot Text-to-Image Generation (DALL·E)</a>
           <span class="res-source">— Ramesh et al., OpenAI / ICML (2021)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The autoregressive route to images: turn pictures into discrete tokens, then train one transformer over text and image tokens together. <a href="https://arxiv.org/abs/2404.02905" target="_blank" rel="noopener">VAR</a> (NeurIPS 2024) made the approach competitive again by predicting coarse-to-fine scales instead of one token at a time.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf" target="_blank" rel="noopener">Addendum to GPT-4o System Card: Native image generation</a>
-          <span class="res-source">— OpenAI (2025)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Thin on architecture but explicit on the fact that matters here: unlike diffusion-based DALL·E 2 and 3, 4o image generation is autoregressive. Mostly a safety document, so also a look at the provenance and misuse controls shipped with it.</p>
+          <p class="resource-note">The autoregressive route: turn pictures into discrete tokens, then train one transformer over text and image tokens together. <a href="https://arxiv.org/abs/2404.02905" target="_blank" rel="noopener">VAR</a> (2024) made it competitive again, and OpenAI's 4o image generation (2025) is autoregressive too, per its <a href="https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf" target="_blank" rel="noopener">system card</a>.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1503.03585" target="_blank" rel="noopener">Deep Unsupervised Learning using Nonequilibrium Thermodynamics</a>
           <span class="res-source">— Sohl-Dickstein et al., ICML (2015)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The original diffusion paper, five years before anyone noticed. Destroy structure with noise, learn to reverse it — the whole idea is already here.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1907.05600" target="_blank" rel="noopener">Generative Modeling by Estimating Gradients of the Data Distribution</a>
-          <span class="res-source">— Song &amp; Ermon, NeurIPS (2019)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Score matching plus annealed Langevin dynamics — the other half of the diffusion story, arrived at independently. Read it alongside DDPM to see two routes to one method.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models</a>
@@ -148,7 +143,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2011.13456" target="_blank" rel="noopener">Score-Based Generative Modeling through Stochastic Differential Equations</a>
           <span class="res-source">— Song et al., ICLR (2021)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Unifies DDPM and score matching as discretisations of one SDE. This is the paper that turns a bag of tricks into a theory you can reason about.</p>
+          <p class="resource-note">Unifies DDPM and <a href="https://arxiv.org/abs/1907.05600" target="_blank" rel="noopener">score matching with Langevin dynamics</a> (Song &amp; Ermon, 2019) as discretisations of one SDE — the paper that turns a bag of tricks into a theory you can reason about.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener">Classifier-Free Diffusion Guidance</a>
@@ -163,16 +158,16 @@
           <p class="resource-note">Strips the accumulated notation and separates the real design choices — noise schedule, preconditioning, sampler. The clearest paper in the whole literature.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2303.01469" target="_blank" rel="noopener">Consistency Models</a>
+          <span class="res-source">— Song, Dhariwal, Chen &amp; Sutskever, OpenAI / ICML (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Map any point on the noising path straight back to the data, so one step generates an image and more steps are optional. One of the main routes from a thousand sampling steps to a handful.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener">Flow Matching for Generative Modeling</a>
           <span class="res-source">— Lipman et al., ICLR (2023)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Learn a velocity field that transports noise to data along straight paths. Simpler than diffusion, and where the newest image and video models have moved.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">Learning Transferable Visual Models From Natural Language Supervision</a>
-          <span class="res-source">— Radford et al., OpenAI / ICML (2021)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">CLIP put images and text in one embedding space. Not generative itself, but it is the component that made "type a prompt, get a picture" possible.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models</a>
@@ -196,7 +191,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2302.05543" target="_blank" rel="noopener">Adding Conditional Control to Text-to-Image Diffusion Models</a>
           <span class="res-source">— Zhang, Rao &amp; Agrawala, ICCV (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">ControlNet — condition generation on a pose, depth map or scribble, so you get composition control instead of prompt roulette. Immediately practical.</p>
+          <p class="resource-note">ControlNet — condition generation on a pose, depth map or scribble, so you get composition control instead of prompt roulette. <a href="https://arxiv.org/abs/2208.12242" target="_blank" rel="noopener">DreamBooth</a> (2023) is the other kind of control: teach the model one subject from a few photos.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1609.03499" target="_blank" rel="noopener">WaveNet: A Generative Model for Raw Audio</a>
@@ -229,6 +224,12 @@
           <p class="resource-note">A 30B-parameter transformer generating 16-second 1080p video with synchronised audio, with the architecture, training objective, data curation, evaluation and parallelism all written up — far more detail than any closed video model has published.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2503.20314" target="_blank" rel="noopener">Wan: Open and Advanced Large-Scale Video Generative Models</a>
+          <span class="res-source">— Team Wan, Alibaba (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">An open suite of video models on a diffusion transformer, with a 60-page report on its VAE, pretraining, data curation and evaluation — one of the most detailed public accounts of how a current video generator is built.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a>
           <span class="res-source">— Mildenhall et al., ECCV (2020)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -255,7 +256,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -303,7 +304,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -345,7 +346,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -364,7 +365,7 @@
           <a class="res-title" href="https://www.coursera.org/specializations/generative-adversarial-networks-gans" target="_blank" rel="noopener">Generative Adversarial Networks (GANs) Specialization</a>
           <span class="res-source">— Sharon Zhou et al., DeepLearning.AI</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Three courses building GANs in PyTorch, including evaluation and bias. Paid for the certificate, free to audit — still the most structured GAN treatment.</p>
+          <p class="resource-note">Three courses building GANs in PyTorch, including evaluation and bias — still the most structured GAN treatment. First module free; the rest is paid, with financial aid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://course.fast.ai/Lessons/part2.html" target="_blank" rel="noopener">From Deep Learning Foundations to Stable Diffusion</a>
@@ -387,79 +388,63 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://poloclub.github.io/diffusion-explainer/" target="_blank" rel="noopener">Diffusion Explainer</a>
-          <span class="res-source">— Georgia Tech Polo Club</span>
+          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser explainer</span>
           <p class="resource-note">Watch a real Stable Diffusion run in the browser, stepping through the prompt embedding and each denoising pass. Change the prompt and see what moves.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://poloclub.github.io/ganlab/" target="_blank" rel="noopener">GAN Lab</a>
-          <span class="res-source">— Georgia Tech Polo Club</span>
+          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser GAN trainer</span>
           <p class="resource-note">Train a GAN in your browser and watch generator and discriminator fight in 2D. Mode collapse stops being an abstraction once you've caused it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener">🤗 Diffusers</a>
-          <span class="res-source">— Hugging Face</span>
+          <span class="res-source">— Hugging Face, PyTorch diffusion library</span>
           <p class="resource-note">The standard library for image, video and audio diffusion in PyTorch — pretrained pipelines for inference, swappable schedulers, and training scripts.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener">ComfyUI</a>
-          <span class="res-source">— node-based generation workflows</span>
+          <span class="res-source">— Comfy Org, node-based workflow editor</span>
           <p class="resource-note">Wire up samplers, ControlNets and upscalers as a visual graph. Makes the pipeline structure obvious in a way a one-line API call hides.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/facebookresearch/audiocraft" target="_blank" rel="noopener">AudioCraft</a>
-          <span class="res-source">— Meta (MusicGen, AudioGen, EnCodec)</span>
+          <span class="res-source">— Meta AI, audio generation library (MusicGen, AudioGen, EnCodec)</span>
           <p class="resource-note">Inference and training code for text-to-music and text-to-sound, plus the EnCodec tokenizer underneath. Code is MIT; model weights are non-commercial.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2209.00796" target="_blank" rel="noopener">Diffusion Models: A Comprehensive Survey of Methods and Applications</a>
           <span class="res-source">— Yang et al. (2022, revised since)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">A structured map of hundreds of papers, sorted by technique and application. Use it to find whatever this page had to leave out.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2306.04141" target="_blank" rel="noopener">Art and the science of generative AI: A deeper dive</a>
           <span class="res-source">— Epstein et al. (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">On training-data consent, authorship and what generative imagery does to creative work. Free extended version; the shorter original is paywalled in <em>Science</em>.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a>
           <span class="res-source">— Heusel et al., NeurIPS (2017)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Best known for introducing the Fréchet Inception Distance — the image-quality number reported by nearly every paper on this page. Read it to know what an FID score does and doesn't measure.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://c2pa.org/" target="_blank" rel="noopener">C2PA — Coalition for Content Provenance and Authenticity</a>
           <span class="res-source">— open technical standard</span>
-          <p class="resource-note">Signed "content credentials" that record how a piece of media was made and edited — the industry's main answer to telling generated images from captured ones, and what the provenance controls above plug into.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="large-language-models.html">Large Language Models</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The other half of generative AI: next-token prediction, alignment, prompting, retrieval and agents.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="transformers.html">Transformers</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Worth reading alongside DiT above — the architecture has quietly taken over diffusion backbones too.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="deep-learning.html">Deep Learning</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The shared foundations: backpropagation, convolutional networks and the autoencoders that the VAE and U-Net designs on this page grew out of.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="machine-learning.html">Machine Learning</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The ground underneath all of this: fitting models, honest evaluation, and why generalisation is the only question that matters.</p>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Signed "content credentials" that record how a piece of media was made and edited — the industry's main answer to telling generated images from captured ones. <a href="https://deepmind.google/models/synthid/" target="_blank" rel="noopener">SynthID</a> takes the other route: an invisible watermark in the content itself.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
@@ -467,9 +452,29 @@
           <p class="resource-note">The umbrella above every AI page here: agents, search, logic, planning and reinforcement learning, plus how the field got to this point.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The ground underneath all of this: fitting models, honest evaluation, and why generalisation is the only question that matters.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="deep-learning.html">Deep Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The shared foundations: backpropagation, convolutional networks and the autoencoders that the VAE and U-Net designs on this page grew out of.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="transformers.html">Transformers</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Worth reading alongside DiT above — the architecture has quietly taken over diffusion backbones too.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="large-language-models.html">Large Language Models</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The other half of generative AI: next-token prediction, alignment, prompting, retrieval and agents.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="computer-vision.html">Computer Vision</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The same pixels analysed rather than generated: recognition, segmentation, and the structure-from-motion camera poses NeRF and Gaussian splatting are trained from.</p>
+          <p class="resource-note">The same pixels analysed rather than generated: recognition, segmentation, CLIP's shared image–text space, and the structure-from-motion camera poses NeRF and Gaussian splatting are trained from.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="world-models.html">World Models</a>

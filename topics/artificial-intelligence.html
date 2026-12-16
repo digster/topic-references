@@ -21,33 +21,28 @@
 
     <div class="topic-header">
       <h1>Artificial Intelligence</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
       <p>
         Artificial intelligence is the study of building <strong>agents</strong> — things that
-        perceive an environment and act in it to achieve goals. That one definition, which Russell
-        and Norvig put at the front of <em>Artificial Intelligence: A Modern Approach</em>, is what
-        holds an otherwise sprawling field together. A chess engine, a delivery robot, a spam
-        filter and a chatbot are all agents; they differ in what they can observe, how much they
-        know in advance, and whether the world is predictable enough to plan through.
+        perceive an environment and act in it to achieve goals. That definition, which Russell and
+        Norvig put at the front of <em>Artificial Intelligence: A Modern Approach</em>, holds a
+        sprawling field together: a chess engine, a delivery robot, a spam filter and a chatbot are
+        all agents, differing in what they can observe, what they know in advance, and whether the
+        world is predictable enough to plan through.
       </p>
       <p>
-        From that frame the classical toolkit falls out in order: <strong>search</strong> when you
-        know the rules and need a route to the goal, <strong>adversarial search</strong> when
-        something is playing against you, <strong>constraint satisfaction and logic</strong> when
-        the problem is better stated than explored, <strong>planning</strong> when actions have
-        preconditions and effects, <strong>probability</strong> when you cannot see everything, and
-        <strong>reinforcement learning</strong> when nobody can tell you the right answer but the
-        world will eventually score you.
+        From that frame the classical toolkit falls out in order: search when you know the rules,
+        adversarial search when something plays against you, constraint satisfaction and logic when
+        a problem is better stated than explored, planning when actions have preconditions and
+        effects, probability when you cannot see everything, and reinforcement learning when only
+        the world can score you. Learning is one technique in that picture, not the whole of it.
+        This page is the map and the classical core; the depth lives on the sibling pages linked at
+        the bottom.
       </p>
-      <p>
-        Learning is one technique inside that picture rather than the whole of it — a point worth
-        keeping in view now that "AI" is often used to mean "a large language model." This page is
-        the map and the classical core; the depth on statistical learning, deep networks,
-        transformers, LLMs and image generation lives on the sibling pages linked at the bottom.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> comfortable programming in some language (Python for
         most course material), basic data structures and graph algorithms, and enough probability
@@ -57,7 +52,19 @@
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -86,7 +93,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="http://www.incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener">Reinforcement Learning: An Introduction (2nd ed.)</a>
-          <span class="res-source">— Richard Sutton &amp; Andrew Barto, MIT Press (2018)</span>
+          <span class="res-source">— Richard S. Sutton &amp; Andrew G. Barto, MIT Press (2018)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The definitive RL text, free as a full PDF from the authors' page. Works up from bandits and MDPs to function approximation without ever hand-waving the derivations.</p>
         </li>
@@ -129,7 +136,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -139,10 +146,22 @@
           <p class="resource-note">Where the field starts. Turing replaces "can machines think?" with the imitation game and then answers nine objections in plain English — genuinely readable seventy-five years on. Free copy hosted by Oxford; the <a href="https://academic.oup.com/mind/article/LIX/236/433/986238" target="_blank" rel="noopener">journal version</a> is paywalled.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="http://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence</a>
+          <a class="res-title" href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence</a>
           <span class="res-source">— McCarthy, Minsky, Rochester &amp; Shannon (1955)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The grant application that named the field, and proposed to make substantial progress on it over one summer with ten people. Short, and a useful calibration on AI timelines.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www-formal.stanford.edu/jmc/mcc59.html" target="_blank" rel="noopener">Programs with Common Sense</a>
+          <span class="res-source">— John McCarthy, Teddington Conference on the Mechanization of Thought Processes (1958)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">In McCarthy's own words, probably the first paper on logical AI: what a program knows is held as sentences in logic, not buried in its code. The root of knowledge representation and of AIMA's logic chapters. Free on McCarthy's site.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://ieeexplore.ieee.org/document/4082128/" target="_blank" rel="noopener">A Formal Basis for the Heuristic Determination of Minimum Cost Paths</a>
+          <span class="res-source">— Peter Hart, Nils Nilsson &amp; Bertram Raphael, IEEE Transactions on Systems Science and Cybernetics 4(2) (1968)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The A* paper: guide Dijkstra's search with an estimate of the remaining cost that never overestimates, and you still find the cheapest path while exploring far less. The proof under every pathfinder. Paywalled at IEEE.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://people.csail.mit.edu/brooks/papers/representation.pdf" target="_blank" rel="noopener">Intelligence Without Representation</a>
@@ -189,7 +208,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -211,6 +230,12 @@
           <p class="resource-note">Norvig answering Chomsky's charge that statistical models aren't science. The clearest account of the split between AI as understanding and AI as engineering — the argument underneath the whole symbolic-versus-statistical story.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://knightcolumbia.org/research/ai-as-normal-technology" target="_blank" rel="noopener">AI as Normal Technology</a>
+          <span class="res-source">— Arvind Narayanan &amp; Sayash Kapoor, Knight First Amendment Institute (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">A long essay arguing that AI will reshape society the way electricity and the internet did — slowly, through adoption and institutions — rather than as a coming superintelligence. The sober counterweight to both hype and doom.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://plato.stanford.edu/entries/artificial-intelligence/" target="_blank" rel="noopener">Artificial Intelligence</a>
           <span class="res-source">— Stanford Encyclopedia of Philosophy</span>
           <span class="level" data-level="advanced">Advanced</span>
@@ -225,7 +250,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -239,12 +264,6 @@
           <span class="res-source">— Patrick Winston, MIT OpenCourseWare (Fall 2010)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Winston's complete course, free. Pre-deep-learning and better for it — search, constraints, logic and learning taught by someone who thought teaching was the point.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/@berkeley-cs188" target="_blank" rel="noopener">CS 188 (Artificial Intelligence) at UC Berkeley</a>
-          <span class="res-source">— UC Berkeley</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Recorded lectures for the course below, updated each semester. The modern counterpart to 6.034 if you want current framing and worked exam-style examples.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ" target="_blank" rel="noopener">Introduction to Reinforcement Learning</a>
@@ -261,7 +280,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -280,13 +299,13 @@
           <a class="res-title" href="https://inst.eecs.berkeley.edu/~cs188/fa26/" target="_blank" rel="noopener">CS 188: Introduction to Artificial Intelligence</a>
           <span class="res-source">— UC Berkeley (Fall 2026)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Slides, notes and the famous Pac-Man projects, all public — you implement A*, minimax with alpha-beta, and Q-learning against a real game. The best free hands-on route through AIMA.</p>
+          <p class="resource-note">Slides, notes, <a href="https://www.youtube.com/@berkeley-cs188" target="_blank" rel="noopener">recorded lectures</a> and the famous Pac-Man projects, all public: you implement A*, minimax with alpha-beta and Q-learning against a real game. The best free hands-on route through AIMA.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.udacity.com/course/intro-to-artificial-intelligence--cs271" target="_blank" rel="noopener">Intro to Artificial Intelligence</a>
           <span class="res-source">— Peter Norvig &amp; Sebastian Thrun, Udacity</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The 2011 Stanford course that started the MOOC era, taught by AIMA's co-author and the leader of Stanford's DARPA Grand Challenge team. Free to audit.</p>
+          <p class="resource-note">The 2011 Stanford course that started the MOOC era, taught by AIMA's co-author and the leader of Stanford's DARPA Grand Challenge team. Free.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://stanford-cs221.github.io/autumn2026/" target="_blank" rel="noopener">CS221: Artificial Intelligence — Principles and Techniques</a>
@@ -298,7 +317,7 @@
           <a class="res-title" href="https://www.coursera.org/specializations/probabilistic-graphical-models" target="_blank" rel="noopener">Probabilistic Graphical Models Specialization</a>
           <span class="res-source">— Daphne Koller, Stanford (Coursera)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Bayesian networks, Markov networks, inference and learning, taught by the co-author of the standard textbook on them — the rigorous version of AIMA's reasoning-under-uncertainty chapters. Free to enrol; graded work and certificates are paid.</p>
+          <p class="resource-note">Bayesian networks, Markov networks, inference and learning, taught by the co-author of the standard textbook on them — the rigorous version of AIMA's reasoning-under-uncertainty chapters. First module free; the rest is paid, with financial aid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://spinningup.openai.com/en/latest/" target="_blank" rel="noopener">Spinning Up in Deep RL</a>
@@ -309,48 +328,52 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://aimacode.github.io/aima-javascript/" target="_blank" rel="noopener">AIMA JavaScript Visualizations</a>
-          <span class="res-source">— aimacode, in-browser</span>
+          <span class="res-source">— aimacode, in-browser algorithm demos</span>
           <p class="resource-note">Watch AIMA's algorithms run, chapter by chapter, with no setup. Search expanding a frontier is far easier to understand animated than in pseudocode.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/aimacode/aima-python" target="_blank" rel="noopener">aima-python</a>
-          <span class="res-source">— aimacode, official book code</span>
+          <span class="res-source">— aimacode, the book's official Python code</span>
           <p class="resource-note">Every algorithm in the textbook implemented in Python, with a Jupyter notebook per chapter. The reference to read when the pseudocode is ambiguous.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://gymnasium.farama.org/" target="_blank" rel="noopener">Gymnasium</a>
-          <span class="res-source">— Farama Foundation (maintained fork of OpenAI Gym)</span>
+          <span class="res-source">— Farama Foundation, RL environment library (maintained fork of OpenAI Gym)</span>
           <p class="resource-note">The standard environment API for reinforcement learning. Gives you CartPole, Atari and MuJoCo behind one interface, so you can test an agent instead of building a simulator.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">The 2026 AI Index Report</a>
-          <span class="res-source">— Stanford HAI</span>
-          <p class="resource-note">Free annual audit of the field in numbers — capability benchmarks, compute, investment, policy. Use it to check any claim about where AI currently stands.</p>
+          <a class="res-title" href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">The AI Index Report</a>
+          <span class="res-source">— Stanford HAI (annual; 2026 edition)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Free annual audit of the field in numbers — capability benchmarks, compute, investment, policy. Use it to check any claim about where AI stands.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://ai100.stanford.edu/" target="_blank" rel="noopener">One Hundred Year Study on Artificial Intelligence (AI100)</a>
           <span class="res-source">— Stanford University</span>
+          <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">A century-long study issuing a panel report every five years on AI's effects on society. The long view, written by researchers rather than commentators.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://internationalaisafetyreport.org/" target="_blank" rel="noopener">International AI Safety Report 2026</a>
-          <span class="res-source">— chaired by Yoshua Bengio, with 100+ experts and 30+ countries (2026)</span>
+          <a class="res-title" href="https://internationalaisafetyreport.org/" target="_blank" rel="noopener">International AI Safety Report</a>
+          <span class="res-source">— chaired by Yoshua Bengio, with 100+ experts and 30+ countries (annual; 2026 edition)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The scientific consensus review of what general-purpose AI can do and what could go wrong, updated annually. The AI Index's counterpart for risks rather than capabilities.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="http://www.masfoundations.org/" target="_blank" rel="noopener">Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations</a>
+          <a class="res-title" href="https://www.masfoundations.org/" target="_blank" rel="noopener">Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations</a>
           <span class="res-source">— Yoav Shoham &amp; Kevin Leyton-Brown, Cambridge University Press (2009)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">What changes when there is more than one agent — game theory, auctions, voting, learning in the presence of others. The part of AI the single-agent textbooks leave out; free as a PDF from the authors.</p>
         </li>
         <li class="resource-item">
@@ -374,19 +397,19 @@
           <p class="resource-note">What most people now mean by "AI" — next-token prediction, alignment, prompting, retrieval and agents.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="computer-vision.html">Computer Vision</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Perception, the first half of the agent loop above: turning pixels into the objects, depth and 3D structure an agent can plan over.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">Diffusion, GANs and the rest of the generative family — images, audio, video and 3D.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
+          <a class="res-title" href="world-models.html">World Models</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">Local search run across a whole population: evolve candidate solutions, or entire programs, against a score when there is no gradient to follow and no route to plan.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="computer-vision.html">Computer Vision</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Perception, the first half of the agent loop above: turning pixels into the objects, depth and 3D structure an agent can plan over.</p>
+          <p class="resource-note">The agent's internal model, now learned from data: planning with a model of the world from Dyna to MuZero and Dreamer, and the open argument Brooks started over whether an agent needs one.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
@@ -394,9 +417,9 @@
           <p class="resource-note">The reinforcement-learning chapter at full depth: bandits, TD learning and Q-learning, policy gradients, AlphaZero-style self-play, and the RL that now post-trains language models.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="world-models.html">World Models</a>
+          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The agent's internal model, now learned from data: planning with a model of the world from Dyna to MuZero and Dreamer, and the open argument Brooks started over whether an agent needs one.</p>
+          <p class="resource-note">Local search run across a whole population: evolve candidate solutions, or entire programs, against a score when there is no gradient to follow and no route to plan.</p>
         </li>
       </ul>
     </section>

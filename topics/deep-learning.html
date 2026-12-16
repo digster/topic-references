@@ -21,58 +21,58 @@
 
     <div class="topic-header">
       <h1>Deep Learning</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
       <p>
-        Deep learning builds models out of many stacked layers of simple, differentiable
-        operations, and trains the whole stack at once against a single loss. The word that does
-        the work is <strong>learned</strong>: instead of an engineer deciding which features
-        matter — edges, word counts, hand-tuned filters — the network discovers its own
-        intermediate representations, each layer composing the one below it into something more
-        abstract.
-      </p>
-      <p>
-        The mechanism underneath every model on this page is the same three-part loop. Define a
-        differentiable function with millions of adjustable weights, score its output with a loss,
-        then use <strong>backpropagation</strong> — the chain rule applied efficiently in
-        reverse — to work out how each weight should move, and take a small step. Everything else
-        is a variation on that theme: what shape the function takes, how you keep the gradients
-        healthy, and how you stop it memorising the training set.
+        Deep learning builds models out of many stacked layers of simple, differentiable operations
+        and trains the whole stack at once against a single loss. Instead of an engineer deciding
+        which features matter, the network learns its own intermediate representations, each layer
+        composing the one below into something more abstract. Underneath every model on this page is
+        one loop: score the output with a loss, use <strong>backpropagation</strong> — the chain
+        rule applied in reverse — to work out how each weight should move, and take a small step.
       </p>
       <p>
         The ideas are old — backprop was published in 1986, convolutional nets in 1998 — but the
-        field only became inevitable in 2012, when a GPU-trained network halved the ImageNet error
-        rate and made it obvious that depth plus data plus compute beat feature engineering. That
-        recipe has since absorbed vision, speech, language, protein folding and image generation,
-        with surprisingly few changes to the core loop.
+        field became inevitable in 2012, when a GPU-trained network halved the ImageNet error rate.
+        That recipe of depth, data and compute has since absorbed vision, speech, language, protein
+        folding and image generation. This page runs from the fundamentals through convolutional and
+        recurrent networks to the attention-based architectures that replaced them; the sibling
+        pages linked at the bottom take each branch further.
       </p>
-      <p>
-        This page is the end-to-end route: the fundamentals first, then convolutional and
-        recurrent networks, then the attention-based architectures that took over from both. Once
-        you reach the far end, the sibling pages linked at the bottom pick up individual branches —
-        transformers, language models, generative models — in far more depth than a single page
-        can.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> Python and NumPy, linear algebra up to comfortable
         matrix multiplication, and calculus through partial derivatives and the chain rule — the
         chain rule especially, since backpropagation <em>is</em> the chain rule. Basic probability
-        helps for loss functions. The maths floor here is genuinely higher than on the artificial
-        intelligence page; if classical models and evaluation are still shaky, the machine
-        learning page is the better first stop.
+        helps for loss functions. The maths floor here is genuinely higher than on
+        <a href="artificial-intelligence.html">the artificial intelligence page</a>; if classical
+        models and evaluation are still shaky, <a href="machine-learning.html">the machine learning
+        page</a> is the better first stop.
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
-          <a class="res-title" href="http://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Neural Networks and Deep Learning</a>
+          <a class="res-title" href="https://neuralnetworksanddeeplearning.com/" target="_blank" rel="noopener">Neural Networks and Deep Learning</a>
           <span class="res-source">— Michael Nielsen (2015)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Free online, and still the clearest explanation of <em>why</em> backpropagation works rather than just what it computes. Builds a digit classifier from scratch in plain Python. Note the site is HTTP-only.</p>
+          <p class="resource-note">Free online, and still the clearest explanation of <em>why</em> backpropagation works rather than just what it computes. Builds a digit classifier from scratch in plain Python.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://fleuret.org/francois/lbdl.html" target="_blank" rel="noopener">The Little Book of Deep Learning</a>
@@ -82,13 +82,13 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://d2l.ai/" target="_blank" rel="noopener">Dive into Deep Learning</a>
-          <span class="res-source">— Zhang, Lipton, Li &amp; Smola, Cambridge University Press</span>
+          <span class="res-source">— Zhang, Lipton, Li &amp; Smola, Cambridge University Press (2023)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Free, and every equation comes with runnable code in PyTorch, JAX and TensorFlow. Adopted at 500 universities; the best book to work through with an interpreter open beside you.</p>
+          <p class="resource-note">Every equation comes with runnable code in PyTorch, JAX and TensorFlow — the best book to work through with an interpreter open beside you. Free online; print is paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener">Understanding Deep Learning</a>
-          <span class="res-source">— Simon J.D. Prince, MIT Press (2023)</span>
+          <span class="res-source">— Simon J. D. Prince, MIT Press (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Free PDF from the author, with notebooks and slides. The best-illustrated modern textbook — it covers transformers, diffusion and RL rather than stopping at 2016.</p>
         </li>
@@ -113,7 +113,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -126,7 +126,7 @@
           <a class="res-title" href="https://deeplearning.cs.cmu.edu/F23/document/readings/LSTM.pdf" target="_blank" rel="noopener">Long Short-Term Memory</a>
           <span class="res-source">— Sepp Hochreiter &amp; Jürgen Schmidhuber, Neural Computation 9 (1997)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The gated cell that solved vanishing gradients and ran sequence modelling for the next twenty years. Free copy hosted by CMU; the journal version is paywalled.</p>
+          <p class="resource-note">The gated cell that tamed vanishing gradients and ran sequence modelling for twenty years, including the <a href="https://arxiv.org/abs/1409.3215" target="_blank" rel="noopener">seq2seq</a> translators (2014) that attention was invented to improve. Free copy hosted by CMU; the journal version is paywalled.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf" target="_blank" rel="noopener">Gradient-Based Learning Applied to Document Recognition</a>
@@ -150,7 +150,7 @@
           <a class="res-title" href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Adam: A Method for Stochastic Optimization</a>
           <span class="res-source">— Diederik P. Kingma &amp; Jimmy Ba, ICLR (2015)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The optimiser you will use by default for years without thinking about it. Worth reading once so the defaults — β₁, β₂, ε — stop being magic numbers.</p>
+          <p class="resource-note">The optimiser behind most training runs — in practice its <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">AdamW</a> variant, which decouples weight decay. Read it once so the defaults (β₁, β₂, ε) stop being magic numbers.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1502.03167" target="_blank" rel="noopener">Batch Normalization</a>
@@ -177,6 +177,12 @@
           <p class="resource-note">Networks can perfectly memorise randomly-labelled data and still generalise on real data — which breaks the textbook capacity-based explanation. Read it once you're comfortable, to know what the field genuinely doesn't understand.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1912.02292" target="_blank" rel="noopener">Deep Double Descent: Where Bigger Models and More Data Hurt</a>
+          <span class="res-source">— Nakkiran et al. (2019)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Test error falls, rises, then falls again as models grow — and in some regimes more data hurts. Read it after the paper above: the classical bias–variance curve is only the first half of the picture.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
           <span class="res-source">— Vaswani et al., NeurIPS (2017)</span>
           <span class="level" data-level="advanced">Advanced</span>
@@ -191,7 +197,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -239,7 +245,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -249,22 +255,10 @@
           <p class="resource-note">Start here. Grant Sanderson animates what a layer does, what gradient descent is searching, and what backprop is really computing — the visual intuition every other resource assumes you already have.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a>
-          <span class="res-source">— Andrej Karpathy</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Free, and the best hands-on course in the field: eight long videos building up from a scalar autograd engine to a working GPT, typing every line. Nothing is imported that hasn't been explained.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI" target="_blank" rel="noopener">MIT 6.S191: Introduction to Deep Learning</a>
           <span class="res-source">— Alexander Amini &amp; Ava Amini, MIT</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">MIT's intensive bootcamp, re-recorded every year and posted free — so the material stays current in a way most university lecture series don't. Labs at <a href="https://introtodeeplearning.com/" target="_blank" rel="noopener">introtodeeplearning.com</a>.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16" target="_blank" rel="noopener">CS231n: Deep Learning for Computer Vision (Spring 2025)</a>
-          <span class="res-source">— Fei-Fei Li, Ehsan Adeli, Justin Johnson &amp; Zane Durante, Stanford</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The complete 2025 lecture series, free. Still unmatched on convolution, backprop through a computational graph and training mechanics — and now carries on through attention, self-supervised learning and generative models. The <a href="https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv" target="_blank" rel="noopener">2017 recording</a> is the classic if you prefer it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb" target="_blank" rel="noopener">Stanford CS230: Deep Learning</a>
@@ -275,7 +269,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -288,16 +282,22 @@
           <a class="res-title" href="https://www.coursera.org/specializations/deep-learning" target="_blank" rel="noopener">Deep Learning Specialization</a>
           <span class="res-source">— Andrew Ng, DeepLearning.AI on Coursera</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Five courses, bottom-up, building the fundamentals by hand before reaching for a framework. Paid subscription with no free audit, though Coursera offers financial aid — the <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb" target="_blank" rel="noopener">CS230 recordings</a> above cover much of the same ground free.</p>
+          <p class="resource-note">Five courses, bottom-up, building the fundamentals by hand before reaching for a framework. The CS230 recordings above cover much of the same ground free. First module free; the rest is paid, with financial aid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a>
+          <span class="res-source">— Andrej Karpathy</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Free, and the best hands-on course in the field: eight long videos building up from a scalar autograd engine to a working GPT, typing every line. Nothing is imported that hasn't been explained.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://cs231n.github.io/" target="_blank" rel="noopener">CS231n Course Notes</a>
           <span class="res-source">— Stanford University</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Free and famous in their own right. The notes on backpropagation and on optimisation are the ones people send you when you say you don't quite follow the gradient maths.</p>
+          <p class="resource-note">Famous in their own right: the backpropagation and optimisation notes are what people send when you don't quite follow the gradient maths. The <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16" target="_blank" rel="noopener">2025 lectures</a> and the classic <a href="https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv" target="_blank" rel="noopener">2017 recording</a> are on YouTube. Free.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://atcold.github.io/NYU-DLSP21/" target="_blank" rel="noopener">NYU Deep Learning (DS-GA 1008)</a>
+          <a class="res-title" href="https://atcold.github.io/NYU-DLSP21/" target="_blank" rel="noopener">NYU Deep Learning (DS-GA 1008, Spring 2021)</a>
           <span class="res-source">— Yann LeCun &amp; Alfredo Canziani, NYU</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Free lectures, notes and notebooks from a Turing laureate, with an unusually strong thread on energy-based and self-supervised learning that other courses barely mention.</p>
@@ -306,7 +306,7 @@
           <a class="res-title" href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener">PyTorch: Learn the Basics</a>
           <span class="res-source">— official PyTorch tutorials</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Tensors, autograd, datasets and a training loop in one sitting. Do this early — nearly every paper implementation and course exercise you meet will be PyTorch.</p>
+          <p class="resource-note">Tensors, autograd, datasets and a training loop in one sitting — do it early, since nearly every implementation you meet is PyTorch. Then the <a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener">transfer-learning tutorial</a> fine-tunes a pretrained network on a small dataset.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://uvadlc-notebooks.readthedocs.io/en/latest/" target="_blank" rel="noopener">UvA Deep Learning Tutorials</a>
@@ -317,12 +317,12 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://playground.tensorflow.org/" target="_blank" rel="noopener">TensorFlow Playground</a>
-          <span class="res-source">— in-browser, no setup</span>
+          <span class="res-source">— Daniel Smilkov &amp; Shan Carter, in-browser network trainer</span>
           <p class="resource-note">Add layers, change the activation, break the learning rate, and watch the decision boundary respond in real time. Ten minutes here teaches more about capacity and overfitting than a chapter.</p>
         </li>
         <li class="resource-item">
@@ -332,59 +332,64 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://poloclub.github.io/cnn-explainer/" target="_blank" rel="noopener">CNN Explainer</a>
-          <span class="res-source">— Polo Club of Data Science, Georgia Tech</span>
+          <span class="res-source">— Polo Club of Data Science, Georgia Tech, in-browser explainer</span>
           <p class="resource-note">Click any neuron in a live convolutional network and see the exact patch and kernel that produced it. The best answer to "but what is the convolution actually doing here?"</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a>
-          <span class="res-source">— the default research framework</span>
+          <span class="res-source">— PyTorch Foundation, the default research framework</span>
           <p class="resource-note">What almost everything is written in. Worth installing early even if you're following a Keras-based book, because the code you find on GitHub will assume it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://netron.app/" target="_blank" rel="noopener">Netron</a>
-          <span class="res-source">— model architecture viewer, runs in-browser</span>
+          <span class="res-source">— Lutz Roeder, in-browser model viewer</span>
           <p class="resource-note">Drop in an ONNX, PyTorch or Keras file and get a navigable graph of the network with every layer's shapes. Invaluable when a downloaded model doesn't match the paper you're reading.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://github.com/google-research/tuning_playbook" target="_blank" rel="noopener">Deep Learning Tuning Playbook</a>
           <span class="res-source">— Godbole, Dahl, Gilmer, Shallue &amp; Nado, Google Research</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Free, and the accumulated hyperparameter judgement that normally takes years to acquire — search strategy, batch size, when a result is real and when it's noise.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1803.03635" target="_blank" rel="noopener">The Lottery Ticket Hypothesis</a>
           <span class="res-source">— Jonathan Frankle &amp; Michael Carbin, ICLR (2019)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Dense networks contain small subnetworks that train to the same accuracy alone — if you know the initialisation. A good entry point into pruning, sparsity and why over-parameterisation helps.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://distill.pub/" target="_blank" rel="noopener">Distill</a>
           <span class="res-source">— archive, on hiatus since 2021</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">No longer publishing, but the back catalogue of interactive explanations — momentum, feature visualisation, circuits, RNN memory — remains some of the best expository work the field has produced.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://distill.pub/2021/gnn-intro/" target="_blank" rel="noopener">A Gentle Introduction to Graph Neural Networks</a>
           <span class="res-source">— Sanchez-Lengeling, Reif, Pearce &amp; Wiltschko, Distill (2021)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Deep learning on data that is neither a grid nor a sequence — molecules, social networks, road maps — built up interactively from message passing. The branch this page otherwise leaves out.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2304.12210" target="_blank" rel="noopener">A Cookbook of Self-Supervised Learning</a>
           <span class="res-source">— Balestriero, LeCun et al., Meta AI (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">How networks learn representations without labels — contrastive, distillation and masked-prediction methods — with the practical tricks that make each one work. The pretraining idea underneath modern foundation models.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="machine-learning.html">Machine Learning</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The ground floor: how to fit a model to data, evaluate it honestly, and know when a boosted tree would have beaten your network.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The wider field this sits inside — agents, search, logic, planning and reinforcement learning, where learning is one technique among several.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The ground floor: how to fit a model to data, evaluate it honestly, and know when a boosted tree would have beaten your network.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="transformers.html">Transformers</a>
@@ -397,19 +402,19 @@
           <p class="resource-note">Where the sequence-modelling thread ends up — pretraining, alignment, prompting, retrieval and agents.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="computer-vision.html">Computer Vision</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Where convolutional networks made their name, and what came after: detection, segmentation, 3D reconstruction and today's vision foundation models.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The other branch from the diffusion paper above — images, audio, video and 3D, plus the GANs and VAEs that came before.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
+          <a class="res-title" href="world-models.html">World Models</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">Training and designing networks without gradients: neuroevolution, NEAT, and the evolutionary architecture search behind AmoebaNet.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="computer-vision.html">Computer Vision</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Where convolutional networks made their name, and what came after: detection, segmentation, 3D reconstruction and today's vision foundation models.</p>
+          <p class="resource-note">Where these networks become simulators: an autoencoder and a recurrent network make up Ha &amp; Schmidhuber's world model, and Dreamer trains whole agents inside a learned one.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
@@ -417,9 +422,9 @@
           <p class="resource-note">What networks do when they have to act: DQN learning Atari from pixels, policy-gradient training, and the self-play and world models behind AlphaZero and Dreamer.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="world-models.html">World Models</a>
+          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">Where these networks become simulators: an autoencoder and a recurrent network make up Ha &amp; Schmidhuber's world model, and Dreamer trains whole agents inside a learned one.</p>
+          <p class="resource-note">Training and designing networks without gradients: neuroevolution, NEAT, and the evolutionary architecture search behind AmoebaNet.</p>
         </li>
       </ul>
     </section>

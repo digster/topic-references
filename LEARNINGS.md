@@ -9,9 +9,10 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   Château Lafite-Rothschild wine lot, and a Penguin URL for *Banking On It* served Sinclair
   McKay's *Dresden*. Both returned a healthy 200. Always compare the live page title with the
   resource you think you're linking; `tests/check_site.py --online` does this automatically.
-- **Penguin UK routes by ISBN and reuses its numeric book IDs.** Verify the ISBN in the URL,
-  not just the ID. Christie's online sales use the stable
-  `onlineonly.christies.com/s/<sale>/<lot>/<id>` form.
+- **Penguin UK routes by ISBN and reuses its numeric book IDs.** Verify the ISBN in the URL, not
+  just the ID. Penguin Random House US is the same: a guessed `/books/<id>/` served a children's
+  book, while `penguinrandomhouse.com/books/isbn/<isbn>` redirects to the right page. Christie's
+  online sales use the stable `onlineonly.christies.com/s/<sale>/<lot>/<id>` form.
 - **Soft redirects to a home page.** Some hosts (occ.gov) bounce deep links to their home page
   for scripted clients. The status is 200 and a menu item can even contain your keyword. If the
   final URL is the site root, you have not verified anything.
@@ -43,17 +44,26 @@ Most of it is about one problem: **proving a link is right, not just alive.**
 - **Official hubs die quietly too.** `deepmind.com/learning-resources/…` pages and `dpmd.ai`
   short links now redirect to deepmind.google's home page — the site-root rule above applies.
 - **No `<title>` means the title check can't help.** `fpcv.cs.columbia.edu` has no title element,
-  so the checker passes it on content type alone. Confirm such pages by their body text.
+  so the checker passes it on content type alone. Confirm such pages by their body text. A page
+  under 5 KB with no title is now a `WARN`: it is usually a shell that JavaScript fills in.
+- **Client-rendered pages verify only their title.** STARK 101, Tally's docs, the CBECI and
+  politybooks.com return a near-empty shell to scripts. Keep the note's claims to what the title,
+  the ISBN record or another source confirms; a feature list you could not read stays out.
 - **Meta-refresh redirects are a 200 too.** marcuse.org's old `/herbert/pubs/60spubs/…` URLs
   answer 200 with a "Redirecting…" page and a meta refresh to `/herbert/publications/1960s/…`.
   It is the same host, so the cross-site `WARN` can't catch it; a `<title>` of "Redirecting…"
-  is the tell. Link the destination.
+  is the tell. Link the destination. Course sites do it across hosts too: `defi-learning.org`
+  refreshes to `/f22`, `zk-learning.org` to `rdi.berkeley.edu/zk-learning`. A refresh to the
+  *same* page is a bot challenge (justice.gov), which the checker reports as `SKIP`.
 - **Encyclopedias move and rewrite entries.** IEP's `/frankfur/` now redirects to
   `/critical-theory-frankfurt-school/`, and the SEP replaced its *Critical Theory* entry
   outright in 2023 (new authors). Recheck slugs and author names in source lines on a refresh.
 - **Web headlines differ from print titles.** The New Yorker's "The Naysayers" (its `og:title`)
   serves the `<title>` "Pop Culture and Power". Keep the print title and name the magazine in the
   source line, so the title check still has words in common.
+- **arXiv titles change between versions.** METR's "Measuring AI Ability to Complete Long Tasks"
+  became "…Long Software Tasks" in a later version. Take the title from the current abstract page,
+  and the venue only from its Comments field.
 - **Wrong identifiers look plausible.** A guessed JSTOR stable ID and a guessed ISBN each
   resolved to a real but unrelated work. For DOIs and JSTOR IDs, confirm the metadata through
   Crossref (`https://api.crossref.org/works/<doi>`), which returns title, journal, volume and
@@ -133,6 +143,10 @@ Most of it is about one problem: **proving a link is right, not just alive.**
 - **Headless Chromium here doesn't trust the session proxy's CA.** Don't work around it by
   ignoring certificate errors. Use curl, `urllib` (which honours `SSL_CERT_FILE`) or `WebFetch`
   instead. Localhost needs no proxy (`--no-proxy-server`) for browser checks of the site itself.
+- **A screenshot taken right after a hover catches the transition.** The jump-list chips (and the
+  cards) animate their colours over 0.12s, so an immediate capture showed white text on a
+  half-faded blue that looked unreadable. Wait about 300 ms, or read the computed colours,
+  before judging contrast.
 
 ## PDFs
 
@@ -151,15 +165,20 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   laureate's lecture script (`kyotoprize.org/wp-content/uploads/2019/07/<year>_<A|B|C>.pdf`,
   C = Arts and Philosophy) and the Tanner Lectures host their texts. The Kyoto files are
   bilingual OCR with the Japanese first — Habermas's English starts on page 13 — so say where.
-- **Free-copy rule.** Link single canonical papers and essays hosted by their author, a
-  university or a legitimate public archive. Don't link scans of whole in-print books or
-  chapters, or copies stamped with JSTOR's "personal use only" terms on a course page. Link the
-  publisher or JSTOR record instead and flag the cost.
+- **Free-copy rule** — now golden rule 6 in `CLAUDE.md`. The cases that tested it: scans of
+  whole in-print books or chapters on course sites, and copies stamped with JSTOR's "personal use
+  only" terms. Link the publisher or JSTOR record instead and state the cost.
 
 ## Content pitfalls
 
 - **Descriptions go stale when they count things.** "The four sibling pages" stayed in two
   descriptions after a fifth page was added. Don't hard-code counts of other pages.
+- **A rule nobody can count is a rule that drifts.** "2–4 sentences" and "one line" were in the
+  contract from the start and no page met them by December 2026, while every rule that showed an
+  HTML example had held. When adding a rule, give it an example or a checker limit — and set the
+  limit at what good pages already do, not at an ideal none of them meets.
+- **A regex `\S` matches a quote.** `content="[^"]*\S[^"]*"` accepted an empty attribute by
+  letting `\S` consume the closing quote. Exclude the delimiter explicitly: `[^"\s]`.
 - **People die; descriptions say "is".** Habermas died on 14 March 2026, which only turned up
   because the Kyoto Prize's notice appeared while verifying his lecture. When a page names
   living thinkers, look for an obituary (the SEP now reads "b. 1929, d. 2026").
@@ -176,9 +195,11 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   and date it in the source line; keep an older recording in the note if it's still the classic.
   The public videos are often from a different term than the page (CS234 is Winter 2026 on its
   site, but its public lectures are Spring 2024), so date the videos separately in the note.
-- **The landing search is a substring match.** Short queries hit inside words: `ppo` already
-  matches "support" (ML) and "opposition" (Structuralism). Pick distinctive queries such as
-  `grpo` when checking that a new card's tags work.
+- **The landing search treats short queries differently.** It used to be a substring match
+  throughout, so `ppo` matched "support" and "opposition", and `ai` matched 16 of 21 cards. Since
+  2026-12-15 a query of three characters or fewer must match the start of a word; longer queries
+  are still substring matches, so a four-letter fragment can still hit inside a word. When
+  checking a new card's tags, try one acronym and one distinctive longer query such as `grpo`.
 - **Fast-moving fields need a date check on every refresh**: Ethereum upgrades (Pectra, Fusaka),
   regulation (MiCA, the GENIUS Act), rebrands (MakerDAO → Sky, LM Arena → Arena AI) and retired
   courses (Coursera's MLOps specialization) all changed after the pages were written. Whole
@@ -188,6 +209,9 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   their slugs, titles, authors and dates) and in news coverage, then update the URL and name
   both brands in the source line. Products shut down too: OpenAI discontinued the Sora app and
   API on 24 March 2026, while its 2024 "world simulators" report stays online.
+- **Coursera's free tier is per course.** Most courses are now preview-only without payment; a
+  page that says "All the features of this course are available for free" is genuinely free.
+  Read each course page rather than assume, and use the house wording for the access sentence.
 - **Old books may have no publisher page.** Craik's *The Nature of Explanation* (Cambridge, 1943)
   survives only as reprint listings and a 1943 review on cambridge.org. When a foundational book
   has no page that verifies, name it in the prose — the World Models description and the Dyna

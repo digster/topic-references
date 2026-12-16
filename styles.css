@@ -53,6 +53,11 @@
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--bg);             /* warm gray shows around the framed body */
+  scroll-behavior: smooth;           /* jump-list links glide to their section */
+}
+/* Respect the OS "reduce motion" setting: jump instantly instead. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 /* The <body> IS the frame: a white panel with a thick black border floating
@@ -260,8 +265,48 @@ a:hover { text-decoration: underline; }
 }
 .prereq strong { font-weight: 800; }
 
+/* In-page jump list: one chip per section on the page, between the description
+   and the first section. Plain #anchor links — no JavaScript. The chips echo the
+   card "press" (blue fill, slide into a smaller shadow) at a smaller scale. */
+.jump-list { margin: 26px 0 0; }
+.jump-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.jump-list a {
+  display: inline-block;
+  padding: 5px 10px;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.jump-list a:hover {
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--text);
+}
+
 /* Resource sections */
-.resource-section { margin: 38px 0; }
+.resource-section {
+  margin: 38px 0;
+  scroll-margin-top: 16px;           /* a jumped-to heading isn't flush with the edge */
+}
+/* The section a jump-list link landed on: its rule turns blue. */
+.resource-section:target h2 { border-bottom-color: var(--accent); }
 .resource-section h2 {
   font-size: 1.3rem;
   font-weight: 800;

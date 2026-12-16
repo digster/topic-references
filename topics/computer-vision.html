@@ -21,55 +21,56 @@
 
     <div class="topic-header">
       <h1>Computer Vision</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
       <p>
-        <strong>Computer vision</strong> is the problem of getting a computer to understand what a
-        camera sees: which objects are in a picture, where they are, how far away they are and how
-        they move. It is much harder than it looks. An image is only a grid of brightness values —
-        a flat projection of a 3D world, in which the same object can look completely different
-        under new lighting, from a new viewpoint, or half hidden behind something else. In 1966 an
-        MIT memo proposed building "a significant part of a visual system" as a summer project;
-        the field has been at it ever since.
+        Computer vision is the problem of getting a computer to understand what a camera sees: which
+        objects are in a picture, where they are, how far away and how they move. It is much harder
+        than it looks, because an image is only a grid of brightness values — a flat projection of a
+        3D world in which the same object looks different under new lighting, from a new angle, or
+        half hidden.
       </p>
       <p>
         Two traditions run through it. <strong>Geometry</strong> treats the camera as a measuring
-        instrument: model how a lens projects the world, match the same points across several
-        photos, and you can recover depth, camera motion and whole 3D scenes — the machinery
-        behind panoramas, photogrammetry and the tracking in robots and headsets.
-        <strong>Recognition</strong> is about naming what is in the picture, and it was rebuilt in
-        2012, when a convolutional network trained on ImageNet decisively beat pipelines built on
-        hand-designed features such as SIFT and HOG. Vision transformers and large pretrained
-        models — CLIP, DINOv2, Segment Anything — have since produced features that transfer to
-        new tasks with little or no labelled data.
+        instrument and recovers depth, motion and whole 3D scenes from points matched across photos.
+        <strong>Recognition</strong> names what is in the picture, and was rebuilt in 2012 when a
+        convolutional network trained on ImageNet beat hand-designed features. The two now meet in
+        large pretrained models — CLIP, DINOv2, Segment Anything, VGGT — and this page follows that
+        arc. Generating images is left to the sibling page linked at the bottom.
       </p>
-      <p>
-        The two traditions are now meeting. A single network such as VGGT recovers cameras and
-        depth from a set of photos in one forward pass, a job that used to need a hand-built
-        geometry pipeline, and vision encoders have become the eyes of multimodal language models.
-        This page follows that arc: image formation and filtering, features and geometry, deep
-        recognition — classification, detection, segmentation — and finally 3D and the foundation
-        models. Generating images is a topic of its own, on the sibling page linked at the bottom.
-      </p>
+
       <div class="prereq">
         <strong>Good to know first:</strong> comfortable Python and NumPy — an image is just an
         array — plus linear algebra through matrix multiplication, with eigenvectors and the SVD for
         the geometry half, and calculus up to gradients. For the recognition half, know what a
-        layer, a loss and backpropagation are; the deep learning page covers that, and its
-        convolutional-network material is the direct on-ramp to this one.
+        layer, a loss and backpropagation are; <a href="deep-learning.html">the deep learning
+        page</a> covers that, and its convolutional-network material is the direct on-ramp to this
+        one.
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://us.macmillan.com/books/9781250897930/theworldsisee/" target="_blank" rel="noopener">The Worlds I See</a>
           <span class="res-source">— Fei-Fei Li, Flatiron Books (2023)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Paid. A memoir from the scientist who built ImageNet, and the clearest account of why a dataset — not a cleverer algorithm — turned out to be the missing piece. The human story behind 2012.</p>
+          <p class="resource-note">A memoir from the scientist who built ImageNet, and the clearest account of why a dataset — not a cleverer algorithm — turned out to be the missing piece. The human story behind 2012. Paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://visionbook.mit.edu/" target="_blank" rel="noopener">Foundations of Computer Vision</a>
@@ -81,7 +82,7 @@
           <a class="res-title" href="https://www.packtpub.com/en-us/product/modern-computer-vision-with-pytorch-9781803231334" target="_blank" rel="noopener">Modern Computer Vision with PyTorch (2nd ed.)</a>
           <span class="res-source">— V Kishore Ayyadevara &amp; Yeshwanth Reddy, Packt (2024)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Paid. The hands-on route: detection, segmentation, pose and OCR built in PyTorch, then CLIP, Segment Anything and diffusion. Every chapter's notebooks are on <a href="https://github.com/PacktPublishing/Modern-Computer-Vision-with-PyTorch-2E" target="_blank" rel="noopener">GitHub</a> and open in Colab.</p>
+          <p class="resource-note">The hands-on route: detection, segmentation, pose and OCR built in PyTorch, then CLIP, Segment Anything and diffusion. Every chapter's notebooks are on <a href="https://github.com/PacktPublishing/Modern-Computer-Vision-with-PyTorch-2E" target="_blank" rel="noopener">GitHub</a> and open in Colab. Paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://szeliski.org/Book/" target="_blank" rel="noopener">Computer Vision: Algorithms and Applications (2nd ed.)</a>
@@ -93,20 +94,14 @@
           <a class="res-title" href="https://www.robots.ox.ac.uk/~vgg/hzbook/" target="_blank" rel="noopener">Multiple View Geometry in Computer Vision (2nd ed.)</a>
           <span class="res-source">— Richard Hartley &amp; Andrew Zisserman, Cambridge University Press (2004)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Paid. The definitive text on the geometry half — projective geometry, camera calibration, epipolar geometry and bundle adjustment. The book's page has free sample chapters, including the one on epipolar geometry and the fundamental matrix.</p>
+          <p class="resource-note">The definitive text on the geometry half — projective geometry, camera calibration, epipolar geometry and bundle adjustment. The book's page has free sample chapters, including the one on epipolar geometry and the fundamental matrix. Paid.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://dspace.mit.edu/handle/1721.1/6125" target="_blank" rel="noopener">The Summer Vision Project</a>
-          <span class="res-source">— Seymour Papert, MIT AI Memo AIM-100 (1966)</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">A few pages proposing to build "a significant part of a visual system" over one summer with student workers. The field's most famous underestimate, and a good reminder of why seeing is hard.</p>
-        </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf" target="_blank" rel="noopener">Distinctive Image Features from Scale-Invariant Keypoints</a>
           <span class="res-source">— David G. Lowe, International Journal of Computer Vision (2004)</span>
@@ -171,7 +166,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2005.12872" target="_blank" rel="noopener">End-to-End Object Detection with Transformers (DETR)</a>
           <span class="res-source">— Carion et al., ECCV (2020)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Detection as set prediction: a transformer outputs a fixed set of boxes matched one-to-one against the ground truth, which removes anchor boxes and non-maximum suppression.</p>
+          <p class="resource-note">Detection as set prediction: a transformer outputs a fixed set of boxes matched one-to-one against the ground truth, which removes anchor boxes and non-maximum suppression. <a href="https://arxiv.org/abs/2304.08069" target="_blank" rel="noopener">RT-DETR</a> (2023) made it real-time.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">Learning Transferable Visual Models From Natural Language Supervision (CLIP)</a>
@@ -183,19 +178,13 @@
           <a class="res-title" href="https://arxiv.org/abs/2304.07193" target="_blank" rel="noopener">DINOv2: Learning Robust Visual Features without Supervision</a>
           <span class="res-source">— Oquab et al., Meta AI / TMLR (2024)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Self-supervised pretraining on curated images gives all-purpose features that work across tasks without fine-tuning — a common frozen backbone for depth, segmentation and retrieval. <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener">DINOv3</a> (2025) scales the recipe further and keeps its dense features from degrading in long training.</p>
+          <p class="resource-note">Self-supervised pretraining gives all-purpose features that work across tasks without fine-tuning — the frozen backbone behind depth models such as <a href="https://arxiv.org/abs/2401.10891" target="_blank" rel="noopener">Depth Anything</a> (2024). <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener">DINOv3</a> (2025) scales the recipe further.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener">Segment Anything</a>
           <span class="res-source">— Kirillov et al., Meta AI / ICCV (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Click a point or draw a box and get a mask: a promptable segmenter trained on over a billion masks gathered by a model-in-the-loop data engine. <a href="https://arxiv.org/abs/2408.00714" target="_blank" rel="noopener">SAM 2</a> (2024) extends it to video; <a href="https://arxiv.org/abs/2511.16719" target="_blank" rel="noopener">SAM 3</a> (2025) takes phrases like "yellow school bus".</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener">Visual Instruction Tuning (LLaVA)</a>
-          <span class="res-source">— Haotian Liu, Chunyuan Li, Qingyang Wu &amp; Yong Jae Lee, NeurIPS (2023)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Connect a CLIP image encoder to a language model through a small projection and fine-tune on GPT-4-generated instructions — the simple recipe behind most open vision-language models.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2503.11651" target="_blank" rel="noopener">VGGT: Visual Geometry Grounded Transformer</a>
@@ -206,7 +195,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -254,7 +243,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -296,7 +285,7 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -338,84 +327,113 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://setosa.io/ev/image-kernels/" target="_blank" rel="noopener">Image Kernels Explained Visually</a>
-          <span class="res-source">— Victor Powell, Setosa, in the browser</span>
+          <span class="res-source">— Victor Powell, Setosa, in-browser explainer</span>
           <p class="resource-note">Pick a kernel and watch it slide over a photo: blur, sharpen and edge detection happening pixel by pixel.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a>
-          <span class="res-source">— Google, in the browser</span>
+          <span class="res-source">— Google, in-browser no-code trainer</span>
           <p class="resource-note">Train an image classifier from your webcam in minutes with no code — a feel for what transfer learning does before you write it yourself.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://opencv.org/" target="_blank" rel="noopener">OpenCV</a>
-          <span class="res-source">— open-source C++ and Python library</span>
+          <span class="res-source">— OpenCV.org, open-source C++ and Python library</span>
           <p class="resource-note">The standard classical toolkit: filtering, features, calibration, stereo and a deep-learning inference module. <a href="https://scikit-image.org/" target="_blank" rel="noopener">scikit-image</a> is the more Pythonic choice for image processing.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.pytorch.org/vision/stable/index.html" target="_blank" rel="noopener">torchvision</a>
-          <span class="res-source">— PyTorch's vision library</span>
+          <span class="res-source">— PyTorch, the framework's vision library</span>
           <p class="resource-note">Datasets, transforms and pretrained classification, detection and segmentation models in one import. <a href="https://huggingface.co/docs/timm/index" target="_blank" rel="noopener">timm</a> has the much larger zoo of pretrained backbones.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://docs.ultralytics.com/" target="_blank" rel="noopener">Ultralytics YOLO</a>
-          <span class="res-source">— Ultralytics, Python</span>
+          <span class="res-source">— Ultralytics, Python detection and segmentation library</span>
           <p class="resource-note">The quickest way to train and run a modern detector or segmenter on your own data. AGPL-3.0, so commercial use needs their enterprise licence.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://aidemos.meta.com/segment-anything/" target="_blank" rel="noopener">Segment Anything Playground</a>
-          <span class="res-source">— Meta AI Demos, in the browser</span>
+          <span class="res-source">— Meta AI, in-browser demo</span>
           <p class="resource-note">Try SAM 3 without installing anything: type a phrase or click an object and watch it segmented and tracked through a video.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://colmap.github.io/" target="_blank" rel="noopener">COLMAP</a>
-          <span class="res-source">— Schönberger et al., open source</span>
+          <span class="res-source">— Schönberger et al., open-source structure-from-motion software</span>
           <p class="resource-note">Structure from motion and multi-view stereo from a folder of photos, with a GUI. Also the usual first step before training NeRF or Gaussian splatting.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
+          <a class="res-title" href="https://dspace.mit.edu/handle/1721.1/6125" target="_blank" rel="noopener">The Summer Vision Project</a>
+          <span class="res-source">— Seymour Papert, MIT AI Memo AIM-100 (1966)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">A few pages proposing to build "a significant part of a visual system" over one summer with student workers. The field's most famous underestimate, and a good reminder of why seeing is hard.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://openaccess.thecvf.com/menu" target="_blank" rel="noopener">CVF Open Access</a>
           <span class="res-source">— Computer Vision Foundation</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Every CVPR and ICCV paper since 2013, and WACV since 2020, free. Where the field actually publishes, and where to go once the classics above feel familiar.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1905.05055" target="_blank" rel="noopener">Object Detection in 20 Years: A Survey</a>
           <span class="res-source">— Zhengxia Zou, Keyan Chen, Zhenwei Shi, Yuhong Guo &amp; Jieping Ye, Proceedings of the IEEE (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">From Viola–Jones through the R-CNN and YOLO families to transformers, with the datasets and metrics each generation was judged on.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener">Visual Instruction Tuning (LLaVA)</a>
+          <span class="res-source">— Haotian Liu, Chunyuan Li, Qingyang Wu &amp; Yong Jae Lee, NeurIPS (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Connect a CLIP image encoder to a language model through a small projection and fine-tune on GPT-4-generated instructions — the simple recipe behind most open vision-language models.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2405.17247" target="_blank" rel="noopener">An Introduction to Vision-Language Modeling</a>
           <span class="res-source">— Florian Bordes et al. (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">A tutorial-length survey of how vision-language models are built, trained and evaluated, family by family — the next step after LLaVA and the Hugging Face explainer.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1902.10811" target="_blank" rel="noopener">Do ImageNet Classifiers Generalize to ImageNet?</a>
           <span class="res-source">— Benjamin Recht, Rebecca Roelofs, Ludwig Schmidt &amp; Vaishaal Shankar, ICML (2019)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Rebuild ImageNet's test set by the original recipe and accuracy drops 11–14 points — yet gains on the old test set still carry over. What a benchmark number does and doesn't tell you.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1811.12231" target="_blank" rel="noopener">ImageNet-trained CNNs are biased towards texture</a>
           <span class="res-source">— Robert Geirhos et al., ICLR (2019)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Show a network a cat's outline filled with elephant skin and it answers "elephant". Humans go by shape, ImageNet CNNs by texture — and training on stylised images shifts them back.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://proceedings.mlr.press/v81/buolamwini18a.html" target="_blank" rel="noopener">Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification</a>
           <span class="res-source">— Joy Buolamwini &amp; Timnit Gebru, FAT* / PMLR 81 (2018)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Three commercial face-analysis systems misclassified darker-skinned women at error rates up to 34.7%, against at most 0.8% for lighter-skinned men. Read it before trusting a single accuracy number for a face system.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://excavating.ai/" target="_blank" rel="noopener">Excavating AI: The Politics of Images in Machine Learning Training Sets</a>
           <span class="res-source">— Kate Crawford &amp; Trevor Paglen (2019)</span>
+          <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">What the labels in ImageNet's person categories actually say, and what it means to classify people from photographs at all.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The wider field perception serves — agents that plan and act on what they see, from search and planning to reinforcement learning.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The ground floor under every benchmark here: honest evaluation, overfitting, and the boosting and SVM classifiers inside the pre-deep-learning pipelines.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="deep-learning.html">Deep Learning</a>
@@ -428,24 +446,14 @@
           <p class="resource-note">Attention taken apart properly — the mechanism inside ViT, DETR and every modern vision encoder above.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Vision run in reverse: diffusion models that generate images, and NeRF and Gaussian splatting, which turn structure-from-motion camera poses into photorealistic 3D scenes.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="large-language-models.html">Large Language Models</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The other half of a vision-language model — pretraining, post-training and prompting — for when an encoder like CLIP's is plugged into one.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="machine-learning.html">Machine Learning</a>
+          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The ground floor under every benchmark here: honest evaluation, overfitting, and the boosting and SVM classifiers inside the pre-deep-learning pipelines.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The wider field perception serves — agents that plan and act on what they see, from search and planning to reinforcement learning.</p>
+          <p class="resource-note">Vision run in reverse: diffusion models that generate images, and NeRF and Gaussian splatting, which turn structure-from-motion camera poses into photorealistic 3D scenes.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="world-models.html">World Models</a>

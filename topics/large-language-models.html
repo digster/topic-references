@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Large Language Models</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
@@ -46,12 +46,25 @@
       </p>
       <div class="prereq">
         <strong>Good to know first:</strong> comfortable Python, and enough neural-network
-        familiarity to know what a layer, a loss and a gradient are. No transformer knowledge is
-        assumed — several resources below build it up from nothing.
+        familiarity to know what a layer, a loss and a gradient are. The architecture itself is on
+        <a href="transformers.html">the Transformers page</a>; the books and Karpathy's videos below
+        rebuild what you need of it from nothing.
       </div>
     </section>
 
-    <section class="resource-section">
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
       <h2>📚 Books</h2>
       <ul class="resource-list">
         <li class="resource-item">
@@ -64,7 +77,7 @@
           <a class="res-title" href="https://www.llm-book.com/" target="_blank" rel="noopener">Hands-On Large Language Models</a>
           <span class="res-source">— Jay Alammar &amp; Maarten Grootendorst, O'Reilly (2024)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Nearly a thousand illustrations doing the explaining — the best visual on-ramp there is. Paid, but the notebooks are free on the book's site.</p>
+          <p class="resource-note">Over 275 custom figures doing the explaining — the best visual on-ramp there is. Paid; the notebooks are free on the book's site.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener">Build a Large Language Model (From Scratch)</a>
@@ -80,7 +93,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Speech and Language Processing (3rd ed. draft)</a>
-          <span class="res-source">— Dan Jurafsky &amp; James H. Martin</span>
+          <span class="res-source">— Dan Jurafsky &amp; James H. Martin (draft; August 2026 release)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The standard NLP textbook, free in draft and steadily rewritten around LLMs — read it when you want the academic grounding under the hype.</p>
         </li>
@@ -99,15 +112,9 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="papers">
       <h2>📄 Papers &amp; Primary References</h2>
       <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
-          <span class="res-source">— Vaswani et al., NeurIPS (2017)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The transformer. Every model on this page is a descendant, so it's worth reading even though it predates LLMs as a category.</p>
-        </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners</a>
           <span class="res-source">— Brown et al., OpenAI / NeurIPS (2020)</span>
@@ -163,6 +170,12 @@
           <p class="resource-note">Interleave reasoning traces with tool calls — think, act, observe, repeat. The loop underneath almost every agent framework, stated in its original form.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a>
+          <span class="res-source">— Jimenez et al., ICLR (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">2,294 real GitHub issues from 12 Python projects, each scored by running the project's own tests. It made "can the model fix real code?" measurable; the best model of its day solved under 2%.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a>
           <span class="res-source">— Hu et al., Microsoft (2021)</span>
           <span class="level" data-level="advanced">Advanced</span>
@@ -195,15 +208,9 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="articles">
       <h2>✍️ Articles &amp; Blog Posts</h2>
       <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer</a>
-          <span class="res-source">— Jay Alammar</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Still the clearest picture-by-picture walk through attention ever written. Read this before any paper on this page.</p>
-        </li>
         <li class="resource-item">
           <a class="res-title" href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/" target="_blank" rel="noopener">What Is ChatGPT Doing … and Why Does It Work?</a>
           <span class="res-source">— Stephen Wolfram (2023)</span>
@@ -235,10 +242,22 @@
           <p class="resource-note">Argues most "agents" should be simple composable workflows instead, and names the five patterns worth knowing. Refreshingly anti-framework.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>
+          <span class="res-source">— Anthropic (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Treats the context window as a scarce budget: what to put in it, when to retrieve rather than preload, and how long-running agents compact and take notes. The sequel to the agents post above.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://magazine.sebastianraschka.com/p/understanding-reasoning-llms" target="_blank" rel="noopener">Understanding Reasoning LLMs</a>
           <span class="res-source">— Sebastian Raschka (2025)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The four ways reasoning models get built — inference-time scaling, pure RL, SFT+RL, distillation — separated cleanly. Free to read.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization" target="_blank" rel="noopener">A Visual Guide to Quantization</a>
+          <span class="res-source">— Maarten Grootendorst (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Number formats, symmetric and asymmetric quantization, GPTQ and GGUF, quantization-aware training and 1-bit BitNet, all in diagrams — what is actually happening when you download a 4-bit model.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">Your AI Product Needs Evals</a>
@@ -261,15 +280,9 @@
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="videos">
       <h2>🎥 Videos &amp; Talks</h2>
       <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank" rel="noopener">Transformers, the tech behind LLMs (Deep Learning Chapter 5)</a>
-          <span class="res-source">— 3Blue1Brown</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Animated linear algebra that makes the shape of the computation obvious. Twenty-seven minutes very well spent.</p>
-        </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Deep Dive into LLMs like ChatGPT</a>
           <span class="res-source">— Andrej Karpathy</span>
@@ -283,35 +296,17 @@
           <p class="resource-note">The pretraining → SFT → reward model → RLHF pipeline in forty minutes. Older, but still the tightest summary of how assistants are made.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">Let's build GPT: from scratch, in code, spelled out</a>
-          <span class="res-source">— Andrej Karpathy</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">A working GPT typed live in two hours. Type along rather than watch — the understanding is in the keystrokes.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" rel="noopener">Let's build the GPT Tokenizer</a>
           <span class="res-source">— Andrej Karpathy</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Tokenization explains a startling share of LLM weirdness — spelling failures, arithmetic errors, non-English cost. Build one and it stops being mysterious.</p>
         </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV" target="_blank" rel="noopener">Stanford CS336: Language Modeling from Scratch (2026 lectures)</a>
-          <span class="res-source">— Tatsunori Hashimoto &amp; Percy Liang, Stanford</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Full lecture recordings of the build-it-yourself course below, free on YouTube — tokenization through GPU kernels through alignment.</p>
-        </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="courses">
       <h2>🎓 Courses &amp; Tutorials</h2>
       <ul class="resource-list">
-        <li class="resource-item">
-          <a class="res-title" href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" rel="noopener">ChatGPT Prompt Engineering for Developers</a>
-          <span class="res-source">— Isa Fulford &amp; Andrew Ng, DeepLearning.AI</span>
-          <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Ninety free minutes of notebooks. Recorded in 2023 against an older model, so skim the API specifics — the principles (clear instructions, room to reason, iterate) still hold, which makes it the cheapest useful first step.</p>
-        </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/anthropics/prompt-eng-interactive-tutorial" target="_blank" rel="noopener">Prompt Engineering Interactive Tutorial</a>
           <span class="res-source">— Anthropic</span>
@@ -325,12 +320,6 @@
           <p class="resource-note">Free, code-first, and the fastest route to fine-tuning and shipping your own model with the libraries everyone actually uses.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a>
-          <span class="res-source">— Andrej Karpathy</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Backpropagation from scratch up to a working GPT, in eight video lectures. Free, and the best foundation if the maths still feels like magic.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="https://github.com/mlabonne/llm-course" target="_blank" rel="noopener">LLM Course</a>
           <span class="res-source">— Maxime Labonne</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -340,94 +329,73 @@
           <a class="res-title" href="https://cs336.stanford.edu/" target="_blank" rel="noopener">Stanford CS336: Language Modeling from Scratch</a>
           <span class="res-source">— Tatsunori Hashimoto &amp; Percy Liang, Stanford (Spring 2026)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Five assignments that make you build the whole stack — tokenizer, architecture, GPU optimisation, data pipeline, alignment. Materials free; expect to rent a GPU.</p>
+          <p class="resource-note">Five assignments that make you build the whole stack — tokenizer, architecture, GPU optimisation, data pipeline, alignment — with the <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV" target="_blank" rel="noopener">2026 lectures</a> on YouTube. Free; expect to rent a GPU.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="tools">
       <h2>🔧 Tools &amp; Interactive</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://tiktokenizer.vercel.app/" target="_blank" rel="noopener">Tiktokenizer</a>
-          <span class="res-source">— live tokenizer playground</span>
+          <span class="res-source">— David Duong (dqbd), in-browser tokenizer playground</span>
           <p class="resource-note">Paste text and watch it split into tokens across different models. Five minutes here explains a lot of otherwise baffling model behaviour.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://bbycroft.net/llm" target="_blank" rel="noopener">LLM Visualization</a>
-          <span class="res-source">— Brendan Bycroft</span>
-          <p class="resource-note">A 3D walkthrough of a real GPT executing, one matrix multiply at a time. The best answer to "but what is it actually doing?"</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="https://github.com/karpathy/nanochat" target="_blank" rel="noopener">nanochat</a>
-          <span class="res-source">— Andrej Karpathy</span>
+          <span class="res-source">— Andrej Karpathy, minimal LLM training pipeline</span>
           <p class="resource-note">The full pipeline — tokenize, pretrain, finetune, evaluate, serve — in minimal hackable code, for roughly $100 of GPU time.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a>
-          <span class="res-source">— run open-weight models locally</span>
+          <span class="res-source">— Ollama, local model runner</span>
           <p class="resource-note">One command to get a model running on your own machine. Removes the API bill from experimentation, which changes how much you experiment.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://llm.datasette.io/" target="_blank" rel="noopener">llm (CLI)</a>
-          <span class="res-source">— Simon Willison</span>
+          <span class="res-source">— Simon Willison, command-line tool</span>
           <p class="resource-note">Talk to any model from the terminal, pipe files in, log every response to SQLite. Ideal for building intuition through sheer volume of prompts.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a>
-          <span class="res-source">— open standard for connecting models to tools and data</span>
+          <span class="res-source">— introduced by Anthropic (2024), open standard for connecting models to tools and data</span>
           <p class="resource-note">The protocol now widely used across assistants, IDEs and agent frameworks to plug in tools, files and APIs. Its docs show concretely what an "agent with tools" exchanges with the outside world.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arena.ai/" target="_blank" rel="noopener">Arena AI (formerly LM Arena)</a>
-          <span class="res-source">— blind head-to-head model comparison</span>
+          <span class="res-source">— Arena AI, blind head-to-head model comparison</span>
           <p class="resource-note">Vote on anonymised answers from two models, then see the leaderboard. A fast read on which models people prefer — but preference votes reward style and can be gamed, so treat small rank gaps with suspicion; <a href="https://arxiv.org/abs/2504.20879" target="_blank" rel="noopener">The Leaderboard Illusion</a> shows how.</p>
         </li>
       </ul>
     </section>
 
-    <section class="resource-section">
+    <section class="resource-section" id="further-reading">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Prompt Engineering Guide</a>
           <span class="res-source">— DAIR.AI</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">A free, well-cited reference for prompting techniques — the place to look up a method rather than learn one from scratch.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2303.18223" target="_blank" rel="noopener">A Survey of Large Language Models</a>
           <span class="res-source">— Zhao et al. (2023, revised since)</span>
+          <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">A heavily updated map of the whole field with hundreds of references. Use it to find the papers this page had to leave out.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://transformer-circuits.pub/" target="_blank" rel="noopener">Transformer Circuits Thread</a>
-          <span class="res-source">— Anthropic</span>
-          <p class="resource-note">Ongoing interpretability research trying to read what individual features and circuits inside a model actually represent.</p>
+          <a class="res-title" href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noopener">On the Biology of a Large Language Model</a>
+          <span class="res-source">— Jack Lindsey et al., Anthropic (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Interpretability applied to a production model: attribution graphs trace how Claude 3.5 Haiku plans rhymes, does arithmetic and decides when to refuse. The clearest look yet at what happens inside one.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">The AI Index Report</a>
-          <span class="res-source">— Stanford HAI, annual</span>
-          <p class="resource-note">Numbers instead of narrative: training costs, benchmark trends, adoption, policy. The antidote to arguing about AI from vibes.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The image, audio, video and 3D half promised above — diffusion, GANs, VAEs and how sampling from a distribution differs from predicting a token.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="transformers.html">Transformers</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">Go here for the architecture in depth — positional encodings, KV caching, mixture of experts, and what a 2026 model does differently.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="deep-learning.html">Deep Learning</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">One level down from the architecture: backpropagation, optimisers, normalisation and the recurrent models language modelling used before attention.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="machine-learning.html">Machine Learning</a>
-          <span class="res-source">— on this site</span>
-          <p class="resource-note">The ground underneath all of this: fitting models, honest evaluation, and why generalisation is the only question that matters.</p>
+          <a class="res-title" href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">Measuring AI Ability to Complete Long Software Tasks</a>
+          <span class="res-source">— Kwa et al., METR (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Measures progress by the length of task, in human working time, that a model finishes half the time. That horizon has doubled about every seven months since 2019; the paper is frank about how far the trend can be trusted.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
@@ -435,9 +403,19 @@
           <p class="resource-note">The parent field, and useful perspective on how much of "AI" predates language models — search, logic, planning and reinforcement learning.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
+          <a class="res-title" href="machine-learning.html">Machine Learning</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">What happens when an LLM becomes the mutation operator — the evolutionary search inside FunSearch and AlphaEvolve, and the decades of genetic programming it builds on.</p>
+          <p class="resource-note">The ground underneath all of this: fitting models, honest evaluation, and why generalisation is the only question that matters.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="deep-learning.html">Deep Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">One level down from the architecture: backpropagation, optimisers, normalisation and the recurrent models language modelling used before attention.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="transformers.html">Transformers</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Go here for the architecture in depth — positional encodings, KV caching, mixture of experts, and what a 2026 model does differently.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="computer-vision.html">Computer Vision</a>
@@ -445,14 +423,24 @@
           <p class="resource-note">Where multimodal models get their eyes: images cut into patch tokens, CLIP-style image–text pretraining, and the visual instruction tuning behind LLaVA.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
+          <a class="res-title" href="generative-ai-beyond-llms.html">Generative AI (Beyond LLMs)</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The RL half of post-training from first principles — policy gradients, PPO and GRPO, reward models and reward hacking — and where each idea came from before it met language.</p>
+          <p class="resource-note">The image, audio, video and 3D half promised above — diffusion, GANs, VAEs and how sampling from a distribution differs from predicting a token.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="world-models.html">World Models</a>
           <span class="res-source">— on this site</span>
           <p class="resource-note">The question hanging over next-token prediction: does it learn a model of the world? Othello-GPT, the taxi-map tests, and LeCun's case for predicting in representation space instead.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The RL half of post-training from first principles — policy gradients, PPO and GRPO, reward models and reward hacking — and where each idea came from before it met language.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="genetic-algorithms-and-genetic-programming.html">Genetic Algorithms and Genetic Programming</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">What happens when an LLM becomes the mutation operator — the evolutionary search inside FunSearch and AlphaEvolve, and the decades of genetic programming it builds on.</p>
         </li>
       </ul>
     </section>
