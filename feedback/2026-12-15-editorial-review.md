@@ -12,6 +12,35 @@ work list for a later session. **Nothing on the site was changed by this review.
 
 ---
 
+## Revision 2 — 2026-12-16, after the contract was rewritten
+
+`CLAUDE.md` was rewritten on the evening of 2026-12-15, hours after this review
+(`feedback/2026-12-15-claude-md-review.md` records how), and the checker now counts the rules this
+review measured by hand. This document was then re-read against the new contract. **No finding is
+withdrawn** — no topic page has been edited — but the rewrite settles three of the seven owner
+decisions, turns several observations into rules, changes what some actions must respect, and
+adds five items.
+
+| What changed | Items |
+|---|---|
+| **Decided** — no longer waiting for the owner | `SITE-01` (pills), `SITE-03` and `SITE-04` (length), `SITE-16` (prerequisite links) |
+| **Now a contract rule** — the action is "comply", not "consider" | `SITE-02` (cross-link order), `SITE-05` (one home per resource), `SITE-06` (one level per resource), `SITE-08` (tags), `SITE-10` (source line), `SITE-11` (access wording), `SITE-12` (spelling), `CAL-06` (evergreen URLs) |
+| **Scope grew** | `SITE-01`: 81 rows, not 79 — the two Monoskop rows need a pill too. `SITE-03`: eight pages, not six. `SITE-08`: seven cards are over a new tag ceiling |
+| **Action changed** — it must now fit a size ceiling | `FIX-10`, `GEN-01` to `GEN-03`, `LLM-02`, `STR-01`, `DEFI-01`, `DEFI-02`, `WM-03` |
+| **New items** | `SITE-19` (one course, one row; where documentation goes), `SITE-20` (three sections over the ceiling), `SITE-21` (access wording), `SITE-22` (Tools source lines), `SITE-23` (tag words that repeat the card) |
+| **Done** | two of the three bullets in `SITE-18`; `TOOL-02` to `TOOL-06` |
+| **Moved to `BACKLOG.md`** | the open owner decisions (`D-3`, `D-5`, `D-6`, `D-7`), the browser checks in `SITE-17`, the remaining checker ideas |
+
+The checker's count is now the progress measure for the house-style items: **158 warnings** on
+the review date — 81 pills, 43 notes, 8 descriptions, 16 cross-link orders, 3 oversized sections,
+7 over-tagged cards. `uv run tests/check_site.py --warnings <page>` lists one page's share, and
+`--report` lists duplicate rows and unused tags.
+
+Paragraphs marked **▸ Rev. 2** below are the additions; actions marked "decided in rev. 2" replace
+the earlier wording.
+
+---
+
 ## How to use this document
 
 This is written for an AI model (or a person) working in this repo later. Read `CLAUDE.md` and
@@ -33,9 +62,14 @@ This is written for an AI model (or a person) working in this repo later. Read `
 4. **Priorities:** `P1` wrong or misleading on a live page · `P2` stale, or a real gap in what a
    page promises · `P3` polish and consistency.
 5. **Items marked 👤 need the owner's decision** before any edit (they change the contract, the
-   template or the site's structure). They are collected in Part E.
-6. After any edit: bump that page's `Last updated`, keep cross-links reciprocal, run
-   `uv run tests/check_site.py`, and run `--online` for new or changed links.
+   template or the site's structure). They are collected in Part E; the ones still open are
+   tracked in `BACKLOG.md`.
+6. After any edit: set that page's `Last updated` if you changed its own rows — not when the only
+   edit is a reciprocal cross-link row — keep cross-links reciprocal and in landing-page order,
+   and run `uv run tests/check_site.py`. A page you have worked on should have no warnings left:
+   `--warnings <page>`. Run `--online` for new or changed links.
+7. **Every addition must fit the ceilings** in `CLAUDE.md`: about 15 rows a section and 60 a page.
+   Where a page is at a ceiling, adding a row means cutting one — record which, and why.
 
 ### Deliberate choices — do not "fix" these
 
@@ -67,8 +101,8 @@ These look like inconsistencies but are recorded decisions (`ARCHITECTURE.md`, `
 | 8 | `SITE-07` Recheck all 14 Coursera cost claims | Coursera replaced "audit" with a first-module preview |
 | 9 | `CAL-03` Glamsterdam upgrade, tentatively 26 January 2027 | Touches four crypto pages |
 | 10 | `CRY-01` No page in the crypto cluster mentions FTX | The Blockchain page promises "the case against" |
-| 11 | `SITE-01` 👤 Level pills follow three different conventions | Needs one rule before more pages are added |
-| 12 | `SITE-03` / `SITE-04` 👤 Descriptions and notes have outgrown the contract | `CLAUDE.md` says 2–4 sentences and one-line notes |
+| 11 | `SITE-01` Level pills follow three different conventions | Decided in rev. 2: 81 rows to change, listed by the checker |
+| 12 | `SITE-03` / `SITE-04` Descriptions and notes have outgrown the contract | Decided in rev. 2: 8 descriptions and 43 notes to trim |
 
 ---
 
@@ -149,6 +183,10 @@ These look like inconsistencies but are recorded decisions (`ARCHITECTURE.md`, `
   which is the gap. **Action:** add one clause to the description or to the LeCun ETH Zurich
   talk's note, with a verified source, then restore the tag.
   `[Checked: TechCrunch, 2026-03-09 and 2026-01-23]`
+  **▸ Rev. 2:** the description is 370 words against a 200-word warning line, so the clause goes
+  in the note of the LeCun ETH talk, not the description, and that note must stay within 45
+  words. Restore the `ami labs` tag only while trimming the card from 113 tag words to the
+  80-word ceiling (`SITE-08`).
 
 - [ ] **FIX-11 · P3 · `structuralism-and-post-structuralism.html` · Videos · Michael Sugrue**
   The note speaks of him in the present tense ("a professor who takes the ideas seriously").
@@ -162,6 +200,8 @@ These look like inconsistencies but are recorded decisions (`ARCHITECTURE.md`, `
   names no current text-to-video system besides Meta's Movie Gen paper. **Action:** either add a
   verified primary source for a current video model or remove the tag (see `GEN-02`).
   `[Checked: grep]`
+  **▸ Rev. 2:** the contract now says a tag names something a row covers. Remove `veo` unless
+  `GEN-02` adds a source — and that page is at the 60-row ceiling, so adding one means a cut.
 
 ---
 
@@ -214,12 +254,15 @@ Dated items that will go stale on a known schedule. Each was current on the revi
     "Recently rewritten".
   - `deep-learning.html`: D2L "Adopted at 500 universities".
   - `starting-a-new-bank.html`: "the RBI still licenses no standalone neobanks". `[Lead]`
+  **▸ Rev. 2:** this is now golden rule 7 — link annual reports at their evergreen address with
+  the year in the source line. Fix the AI page's dated AI Index URL now, without waiting for
+  April; `CAL-05` (Chainalysis) follows the same rule if an evergreen address exists.
 
 ---
 
 ## Part C — Site-wide findings
 
-### SITE-01 · P2 · 👤 Level pills follow three conventions
+### SITE-01 · P2 · Level pills follow three conventions — decided
 
 Pilled rows / external rows, in the two sections where pages disagree:
 
@@ -233,11 +276,12 @@ The template shows both sections without pills; `CLAUDE.md` calls the pill "opti
 encouraged". The memory files describe "no pill" as "the AI-cluster convention", but Transformers
 and Machine Learning — both in that cluster — do not follow it.
 
-- [ ] **Action (after decision D-1):** apply one rule to all 21 pages, state it in `CLAUDE.md` and
-  the template, and add a checker rule. **Recommendation:** pill every external Further Reading
-  row except pure link directories (Monoskop, bibliographies), and never pill Tools rows — a level
-  means little for a library or dashboard, and a lot for a paper someone is told to read next.
-  That is about 42 pills to add and 37 to remove.
+- [ ] **Action — decided in rev. 2.** `CLAUDE.md` now requires a pill on every external row
+  except in Tools & Interactive, where none is used. There is no exception for link directories:
+  a checker cannot tell a directory from a paper, and an exception it cannot see is how this rule
+  drifted. The checker lists the **81 rows** — 44 pills to add (the 42 counted above plus the
+  Monoskop row on each humanities page) and 37 to remove from Tools rows. Assign levels by the
+  definitions now in `CLAUDE.md`, which are relative to each page's own prerequisites box.
 
 ### SITE-02 · P3 · Cross-link rows are in the order the siblings were created
 
@@ -246,11 +290,12 @@ new sibling was appended last, so on the AI page *Genetic Algorithms* comes befo
 Vision* and *Reinforcement Learning*, and on the Blockchain hub *Zero-Knowledge Proofs* comes
 after *DAOs*.
 
-- [ ] **Action:** order every page's cross-link rows by the landing-page order (which is already
-  the cluster's learning path), or — better for the reader — prerequisites first, then next
-  steps. Reciprocity is unaffected. Consider a checker rule so the order holds.
+- [ ] **Action — rule set in rev. 2.** `CLAUDE.md` now says: order cross-link rows as the landing
+  page orders their cards. The alternative floated here (prerequisites first) was not adopted,
+  because landing-page order is something the checker can verify; it warns on 16 pages.
+  Reordering a page's cross-links does not change its `Last updated`.
 
-### SITE-03 · P2 · 👤 Descriptions have outgrown the contract
+### SITE-03 · P2 · Descriptions have outgrown the contract — decided
 
 `CLAUDE.md`: "2–4 sentences, plain language". Actual:
 
@@ -269,13 +314,13 @@ the stated limit. The long descriptions are good prose, but on a phone a reader
 scrolls up to three and a half screens before the first resource, on a site whose purpose is the
 resource list.
 
-- [ ] **Action (after decision D-2):** either change the contract to what the pages do (suggest a
-  cap, e.g. two paragraphs and about 180 words) and trim the six pages above to it, or trim
-  everything to the existing rule. History that is cut from a description usually already lives
-  in a row's note (Craik, Tolman, Dyna on World Models; the 1986/1998/2012 dates on Deep
-  Learning).
+- [ ] **Action — decided in rev. 2.** The contract's limit is two paragraphs and about 180 words;
+  the checker warns above 200 words or at a third paragraph. That is **eight pages, not six**:
+  the six in the table plus Artificial Intelligence (221 words, three paragraphs) and Layer 2 and
+  Scaling (214 words). Trim each. History that is cut from a description usually already lives in
+  a row's note (Craik, Tolman, Dyna on World Models; the 1986/1998/2012 dates on Deep Learning).
 
-### SITE-04 · P2 · 👤 Notes have drifted from one line to short abstracts
+### SITE-04 · P2 · Notes have drifted from one line to short abstracts — decided
 
 House style: "Notes are one line each — say *why* a resource is worth it."
 
@@ -292,8 +337,10 @@ decentralized-finance 2, layer-2-and-scaling 2, ga/gp 1, bank 1. The long notes 
 the paper's findings rather than say why to read it — accurate, but it makes the newest pages
 twice as long to scan as the oldest. World Models is 27 phone screens.
 
-- [ ] **Action (after decision D-2):** set a cap (suggest two sentences, about 35 words), trim the
-  43 notes above, and keep result-level detail only where it is the reason to read the thing.
+- [ ] **Action — decided in rev. 2.** The limit is one or two sentences and about 35 words; the
+  checker warns above 45, which is the same 43 notes. Trim them. The contract now also says what
+  a note is not for — "Do not summarise its findings" — and where cost goes (`SITE-21`), so
+  reword both in the same pass.
 
 ### SITE-05 · P2 · Transformers and LLM pages share 11 rows
 
@@ -312,6 +359,12 @@ two predate it.
   carries it too — but the LLM row could become a note link on the GPT-3 row. *Zero to Hero* is on
   three pages (DL, Transformers, LLMs): keep it on DL, where the note calls it "the best hands-on
   course in the field". Freed slots are an opportunity for `TRF-01` and `LLM-02`.
+  **▸ Rev. 2:** "one home per resource" is now in the contract (*Adding a topic*, step 1), with
+  the hinge-work exception this item assumed. `--report` lists all 20 URLs that are rows on more
+  than one page. Besides the 11 here they are the overlaps listed under *Deliberate choices* and
+  a few single shared rows (ViT on Computer Vision and Transformers, CLIP on Computer Vision and
+  Generative AI, the NYU course on Deep Learning and World Models). For each, either make one a
+  note link or make sure both notes say what that page takes from the work.
 
 ### SITE-06 · P3 · The same resource is described differently on different pages
 
@@ -328,6 +381,8 @@ two predate it.
 
 - [ ] **Action:** pick one title, source line and level per resource. A level may legitimately
   differ by page context, but then the notes should say why; otherwise align them.
+  **▸ Rev. 2:** the contract now says a resource on two pages keeps one level unless the pages'
+  prerequisites differ. `--report` flags the mismatches: six by level, five by title.
 
 ### SITE-07 · P2 · Recheck every Coursera cost claim
 
@@ -354,8 +409,8 @@ per-course status not checked except where noted]`
   Part I / II*: "Free in full" — **still true** for Part I (`[Checked]`: the course FAQ says "All
   features of this course are available for free"); confirm Part II.
 
-Use one phrase for each state across the site (e.g. "Free in full", "First module free; the rest
-is paid", "Paid").
+**▸ Rev. 2:** use the contract's access wording (`CLAUDE.md`, *A resource row*): `Free.` · `First
+module free; the rest is paid.` · `Paid.`
 
 ### SITE-08 · P2 · Search tags that lead to a page with nothing on the subject
 
@@ -384,6 +439,17 @@ to fill (cross-referenced) or a tag to remove.
   the tag; otherwise delete it.
 - [ ] Move `scaling laws` and `chinchilla` from the Transformers card to the LLM card (or add them
   to both).
+
+**▸ Rev. 2:** three things changed.
+1. The tag rule is now in the contract — a tag is another name for the topic, or the name of
+   something a row covers — so each entry in the table is a breach, not a judgement call.
+2. There is a ceiling of about 80 tag words, and **seven cards are over it**: World Models 113,
+   Reinforcement Learning 109, Computer Vision 102, Critical Theory 101, Deep Learning 98, GA/GP
+   98, Structuralism 88. Removing unused and repeated words (`SITE-23`) should be enough.
+3. The search filter now matches a query of three characters or fewer at the start of a word.
+   `ai` returns 6 cards instead of 16, so no card needs its acronyms pruned to make search usable.
+
+`--report` reproduces the table.
 
 ### SITE-09 · P3 · Five `http://` links can move to HTTPS
 
@@ -420,6 +486,9 @@ year (living documentation is exempt):
   current state of the scaling roadmap", which only holds if the reader knows when.
 - [ ] `ethereum-and-smart-contracts.html` — the Devcon SEA talk likewise.
 
+**▸ Rev. 2:** the format is now fixed in the contract — `— Author(s), Publisher or Venue (Year)`,
+edition in the title, translator in the source line; only living documentation may omit the year.
+
 ### SITE-11 · P3 · Cost flags
 
 `CLAUDE.md` rule 4: say when a resource costs money.
@@ -427,11 +496,12 @@ year (living documentation is exempt):
 - [ ] `data-structures-and-algorithms.html` — *Grokking Algorithms*, *The Algorithm Design Manual*
   and *Introduction to Algorithms* are paid books with no cost flag (the other four books on the
   page have one).
-- [ ] The flag's position varies: first word on newer pages ("Paid. The gentlest full book…"),
-  last on older ones ("… Paid."). Pick one position site-wide.
+- [x] ~~The flag's position varies: first word on newer pages ("Paid. The gentlest full book…"),
+  last on older ones ("… Paid."). Pick one position site-wide.~~ **Rev. 2:** decided — last. The
+  work is `SITE-21`.
 - [ ] Five rows say "Paywalled on JSTOR" (four on Critical Theory, one on Structuralism). JSTOR
   lets a free personal account read a monthly allowance of articles online. If that still holds
-  for these journals, say so — it changes "paywalled" into "free with registration". `[Lead]`
+  for these journals, say so — the contract's wording for it is `Free with registration.` `[Lead]`
 
 ### SITE-12 · P3 · Spelling
 
@@ -442,6 +512,7 @@ Exceptions in running prose: `data-structures-and-algorithms.html` ("organizing"
 
 - [ ] **Action:** align the three pages. Leave titles, quotations and product names as published
   ("Decentralized Finance", "Specialization", "tokenizer").
+  **▸ Rev. 2:** British spelling in running prose is now in the contract (*Editorial standards*).
 
 ### SITE-13 · P3 · Source concentration in the crypto cluster
 
@@ -469,8 +540,8 @@ would change the page:
 ### SITE-15 · P2 · 👤 Long pages have no in-page navigation
 
 At 375px the pages run from 10 screens (NFTs, DAOs) to 27 (World Models); eight run to 20 or
-more.
-Sections are flat lists: Generative AI's Papers section has 28 rows, World Models' 21, Computer
+more. Sections are flat lists: Generative AI's Papers section has 28 rows, World Models' 21,
+Computer
 Vision's 17. Section headings have no `id`, so nothing can link to "Videos", and a reader who
 wants courses scrolls past every paper.
 
@@ -481,17 +552,21 @@ wants courses scrolls past every paper.
   The notes already narrate the grouping ("the other branch", "the JEPA recipe", "the sceptical
   answer"); a reader skimming titles cannot see it.
 
-### SITE-16 · P2 · 👤 Prerequisite boxes name sibling pages but do not link them
+**▸ Rev. 2:** the contract now has a size ceiling — about 15 rows a section and 60 a page — so the
+three long Papers sections are warnings in their own right; `SITE-20` replaces the thread-label
+idea with a regrouping. In-page navigation is still the owner's decision (`BACKLOG.md`).
+
+### SITE-16 · P2 · Prerequisite boxes name sibling pages but do not link them — decided
 
 Seven prerequisite boxes point at another page in prose (ten mentions in all) — "the deep
 learning page covers that", "see the Ethereum page below", "the RL page covers them" — and the
-reader must scroll to the end of Further Reading to find the link. The cross-link rules in `CLAUDE.md` only allow internal links
-in that last section.
+reader must scroll to the end of Further Reading to find the link. When this was written the
+cross-link rules in `CLAUDE.md` allowed internal links only in that last section.
 
-- [ ] **Action (after decision D-4):** allow a bare-filename, same-tab link inside the prereq box
-  (the same four rules minus the row shape), update `CLAUDE.md` and the checker, then link the
-  mentions (Computer Vision, DeFi, Deep Learning, Ethereum, NFTs, RL and World Models).
-  Reciprocity stays defined by the Further Reading rows.
+- [ ] **Action — decided in rev. 2.** `CLAUDE.md` now allows a bare-filename, same-tab link to a
+  sibling inside the prerequisites box, provided that sibling also has a cross-link row; the
+  checker enforces the proviso. All ten mentions qualify. Link them on Computer Vision, DeFi,
+  Deep Learning, Ethereum, NFTs, RL and World Models. These edits do not change `Last updated`.
 
 ### SITE-17 · P3 · Open items carried over from earlier sessions
 
@@ -509,15 +584,92 @@ Still unresolved; listed so they are not lost. All need a real browser.
   verifies … rather than adding a known `ERROR`". Either find equivalents or record these two as
   accepted exceptions so the rule and the pages agree.
 
+**▸ Rev. 2:** all five are now tracked in `BACKLOG.md` (*Needs a real browser*, and the owner
+decision on the two standing ERROR links). Tick them there, not here.
+
 ### SITE-18 · P3 · Meta descriptions and docs
 
 - [ ] The two humanities pages open their meta description with "Curated resources for studying
   …"; the other nineteen describe the topic first and end "plus curated books, papers …". Align.
-- [ ] `README.md` still says "A sample topic, **Transformers**, ships as a reference example.
-  Feel free to delete it once you've added your own." — stale with 21 pages. The "Live site"
-  line is still a placeholder.
-- [ ] `ARCHITECTURE.md`, *Conventions*: "see *Landing page card order* below" — that section is
-  above it.
+- [x] `README.md` still says "A sample topic, **Transformers**, ships as a reference example.
+  Feel free to delete it once you've added your own." — stale with 21 pages. **Done in rev. 2.**
+  - [ ] The "Live site" line is still a placeholder; only the owner knows the URL.
+- [x] `ARCHITECTURE.md`, *Conventions*: "see *Landing page card order* below" — that section is
+  above it. **Done in rev. 2.**
+
+### SITE-19 · P3 · One course, one row — and where documentation goes *(new in rev. 2)*
+
+The contract now says a course gets one row — in Courses if the row links the course's own site,
+with the recordings linked from the note; in Videos if it links only a lecture playlist; never
+both. It also says reference documentation for something you use belongs in Tools.
+
+- [ ] `artificial-intelligence.html` — CS 188 is a row in Videos (the YouTube channel) and a row
+  in Courses. Keep the Courses row and link the recordings from its note.
+- [ ] `deep-learning.html` — CS231n is the lecture playlist in Videos and the course notes in
+  Courses: one row. *Neural Networks: Zero to Hero* links the course page, so it belongs in
+  Courses (it is there on the two other pages that list it — see `SITE-05`).
+- [ ] `large-language-models.html` — CS336 is in Videos (the 2026 lectures) and in Courses.
+- [ ] `data-structures-and-algorithms.html` — MIT 6.006: already `DSA-02`.
+- [ ] `zero-knowledge-proofs.html` — *Noir Documentation* and *Circom* are in Courses. Both are
+  reference material for a language: move them to Tools, where they lose their pills.
+- [ ] `ethereum-and-smart-contracts.html` — *Solidity Documentation* is in Papers; as a language
+  reference it belongs in Tools. *Ethereum Developer Documentation* may stay — "a project's own
+  maintained account of how it works" is a primary reference under the new rule.
+- [ ] `machine-learning.html` — *scikit-learn User Guide* is in Courses, and its note argues it is
+  "a genuine textbook". A judgement call: move it to Tools, or keep it and let the note say why.
+
+Each merge frees a slot in a Videos or Courses section; recheck `SITE-14` afterwards.
+
+### SITE-20 · P2 · Three sections are over the new ceiling *(new in rev. 2)*
+
+The contract caps a section at about 15 rows, and the checker warns on three. This turns
+`SITE-15`'s remark about flat lists into something to fix, and the contract says where the
+overflow goes: Further Reading is "by purpose, not format" — whatever lies beyond the main arc.
+
+- [ ] `generative-ai-beyond-llms.html` — **Papers 28.** Keep the method lineage in Papers (VAE,
+  GAN, VQ-VAE, the diffusion line, guidance, flow matching, latent diffusion, DiT) and move the
+  modality branches — audio (3 rows), video (2), 3D (4) — to Further Reading. That leaves 19.
+  CLIP is also a row on the Computer Vision page (one home), and the GPT-4o system card and
+  ControlNet are candidates for note links. The page is also exactly at the 60-row ceiling.
+- [ ] `world-models.html` — **Papers 21.** Its four threads are reinforcement learning (9 rows),
+  simulators (5), JEPA (3) and the LLM debate (4). Moving the debate thread to Further Reading
+  leaves 17; two of the simulator or robot papers can become note links.
+- [ ] `computer-vision.html` — **Papers 17,** two over. The 2025 pair (VGGT, LLaVA) or the two
+  history rows are the candidates.
+
+If the owner would rather keep long Papers sections, raise `SECTION_MAX_ROWS` in
+`tests/check_site.py` and the figure in `CLAUDE.md` together; the ceiling is listed in
+`BACKLOG.md` as reversible.
+
+### SITE-21 · P3 · Access wording now has a fixed form *(new in rev. 2)*
+
+The contract puts cost in a final short sentence, in set words (`Paid.` · `Free online; print is
+paid.` · `Paywalled; free copy: <link>.` · `Metered paywall.` · `Free with registration.` · `First
+module free; the rest is paid.`), and reserves `Free.` for things a reader would expect to pay
+for. Today 8 notes open with "Paid." (Computer Vision 3, RL 2, World Models 2, Deep Learning 1)
+and 51 open with "Free" (Deep Learning 11, Computer Vision 5, Generative AI 5, AI 4, Transformers
+4, and others) — many of those as part of the sentence rather than as a flag.
+
+- [ ] **Action:** no sweep. Bring a page into line when it is refreshed, and reword cost while
+  trimming the 43 long notes for `SITE-04`. New and changed rows use the new form from now on.
+
+### SITE-22 · P3 · Tools source lines *(new in rev. 2)*
+
+The contract's form for a tool is `— Maker, what it is`. The 93 Tools rows follow three habits:
+the maker alone on the crypto pages ("— Uniswap Labs"), the description alone on several AI pages
+and the bank page ("— in-browser, no setup"), and both on the rest.
+
+- [ ] **Action:** fix a page's Tools rows when it is refreshed, together with the pill removal in
+  `SITE-01`, which touches the same rows on nine pages.
+
+### SITE-23 · P3 · Tag words that repeat the card's own text *(new in rev. 2)*
+
+The filter searches a card's title and description as well as its tags, and the contract now
+says not to repeat them. About 120 tag words do, on every card — `artificial intelligence` and
+`reinforcement learning` on the AI card, for instance, both of which are in its visible text.
+
+- [ ] **Action:** remove them when working `SITE-08`. On the seven cards over the 80-word ceiling
+  this is the cheapest cut.
 
 ---
 
@@ -552,7 +704,8 @@ description.
   to, beyond Mitchell (2021) and Chollet (2019). One recent, sober essay would bring the
   "how it all got here" thread up to date. Candidate: Narayanan & Kapoor, "AI as Normal
   Technology" (2025).
-- [ ] See `CAL-04` (CS 188, CS221), `CAL-06` (AI Index), `SITE-09` (two HTTPS upgrades).
+- [ ] See `CAL-04` (CS 188, CS221), `CAL-06` (AI Index), `SITE-09` (two HTTPS upgrades),
+  `SITE-19` (CS 188 is listed twice).
 
 #### `machine-learning.html` — updated 2026-09-27 · 39 external rows
 
@@ -632,7 +785,10 @@ retrieval and evaluation.
   is the weakest row; consider retiring it.
 - [ ] **LLM-04 · P3.** Interpretability is one row (Transformer Circuits). Candidate: "On the
   Biology of a Large Language Model" (Anthropic, 2025) as a note link. See also `NEW-02`.
-- [ ] See `CAL-01` (Willison), `CAL-04` (CS336), `CAL-06` (AI Index), `SITE-05`.
+- [ ] See `CAL-01` (Willison), `CAL-04` (CS336), `CAL-06` (AI Index), `SITE-05`, `SITE-19` (CS336 is
+  listed twice).
+  **▸ Rev. 2:** Papers is at the 15-row ceiling. Put the benchmark papers in Further Reading, or
+  free a slot first — `SITE-05` turns the *Attention Is All You Need* row into a note link.
 
 #### `computer-vision.html` — updated 2026-12-07 · 55 external rows
 
@@ -643,7 +799,7 @@ Balanced between geometry and recognition, which most lists are not. Few issues.
 - [ ] **CV-02 · P3.** Detection after 2020: DETR is the last detector listed; the YOLO row is the
   2016 original and the Ultralytics tool carries the rest. A note on what practitioners deploy now
   (real-time DETR variants, current YOLO) would connect paper to tool. `[Lead]`
-- [ ] **CV-03 · P3.** ImageNet PDF — `SITE-17`.
+- [ ] **CV-03 · P3.** ImageNet PDF — `SITE-17`. Papers is two rows over the ceiling — `SITE-20`.
 - [ ] See `CAL-04` (CS231n).
 
 #### `generative-ai-beyond-llms.html` — updated 2026-12-07 · 60 external rows
@@ -666,6 +822,8 @@ The most complete paper trail on the site, and the most Advanced-heavy: 30 Advan
   a newer offering.
 - [ ] **GEN-05 · P3 · Level balance.** Only six Beginner rows, three of them videos. Not a
   defect — but the prereq box could say plainly that most of the page is graduate-level.
+  **▸ Rev. 2 (applies to `GEN-01` to `GEN-03`):** the page is at the 60-row ceiling and Papers
+  has 28 rows against 15. Do `SITE-20` first; after it, each addition here still needs a cut.
 
 #### `world-models.html` — updated 2026-12-07 · 54 external rows
 
@@ -681,6 +839,7 @@ description, 21 notes over 45 words, 27 phone screens.
 - [ ] **WM-03 · P3.** Papers (21) follows four threads — RL, simulators, JEPA, the LLM debate —
   that only the notes reveal. See the second action under `SITE-15`.
 - [ ] See `CAL-04` (Penn CIS 6280), `CAL-07` (Marble pricing, Genie access).
+  **▸ Rev. 2:** superseded by `SITE-20`, which regroups the section instead of labelling it.
 
 #### `reinforcement-learning.html` — updated 2026-12-07 · 51 external rows
 
@@ -704,6 +863,8 @@ Thorough and well balanced by level (15 Beginner). Few issues.
   The editor's view: keep one page. The description treats GP as the GA loop applied to
   programs, and the neuroevolution and LLM-guided threads need both halves.
 - [ ] See `CAL-02` (*Algorithms for Optimization*), `SITE-09` (two HTTPS upgrades).
+  **▸ Rev. 2:** slugs are now permanent (`CLAUDE.md`), so a split would add pages beside this
+  one rather than replace it. Tracked in `BACKLOG.md`.
 
 ### Crypto & blockchain
 
@@ -856,6 +1017,9 @@ edges.
 - [ ] **DEFI-04 · P3.** The Berkeley MOOC note admits the recordings are from Fall 2022. Check for
   a newer run.
 - [ ] See `CAL-03` (ePBS), `CAL-07` (Sky/MKR), `SITE-07` (Coursera).
+  **▸ Rev. 2 (also `DEFI-01`):** Papers has 14 rows against a ceiling of 15. Of the Curve paper,
+  the Compound whitepaper and a liquid-staking source, one can be a Papers row; make the others
+  note links on the matching Tools rows, or use Further Reading, which has two external rows.
 
 ### Traditional finance
 
@@ -903,6 +1067,8 @@ the site, and it is earned.
 - [ ] **STR-04 · P3.** The critics are Habermas, Sokal and Morningstar. The best-known critique of
   Derrida from analytic philosophy is absent: Searle's "The Word Turned Upside Down" (*New York
   Review of Books*, 1983). Optional.
+  **▸ Rev. 2:** Books is at the 15-row ceiling, so adding *Discipline and Punish* means moving
+  one. Dosse's *History of Structuralism* is intellectual history — what Further Reading is for.
 
 #### `critical-theory.html` — updated 2026-09-27 · 47 external rows
 
@@ -941,6 +1107,10 @@ sections are thin and the page has no siblings.
 ---
 
 ## Part E — Decisions for the owner 👤
+
+**Status after rev. 2.** `D-1`, `D-2` and `D-4` are **decided** — on the editor's recommendation,
+when the `CLAUDE.md` review was applied; `BACKLOG.md` lists them as reversible. `D-3`, `D-5`,
+`D-6` and `D-7` are **open**, and `BACKLOG.md` is now the place to record the answers.
 
 - **D-1 · Level pills** (`SITE-01`). Which rule: pill everything; pill nothing in Tools and
   Further Reading; or (recommended) pill Further Reading and not Tools?
@@ -997,19 +1167,23 @@ Semiotics. Ranked by how much the existing pages already point at each one:
 ## Part F — Checker and tooling suggestions
 
 Each of these reports was produced by hand for this review; building them into
-`tests/check_site.py` would make the next review cheap.
+`tests/check_site.py` would make the next review cheap. **Rev. 2:** five are built; the four still
+open (`TOOL-01`, `TOOL-07`, `TOOL-08`, `TOOL-09`) are tracked in `BACKLOG.md`.
 
 - [ ] **TOOL-01 · Treat the title "One moment, please..." as a bot wall (`SKIP`).** Five of
   today's ten WARNs were this hosting challenge, not a real title mismatch: `harpers.org`,
   `jeffe.cs.illinois.edu`, `norvig.com`, `themlbook.com`, `bigocheatsheet.com`. Add the pattern to
   `LEARNINGS.md` as well.
-- [ ] **TOOL-02 · Cross-page duplicate report** (on the wish list since September): the same URL
+- [x] **TOOL-02 · Cross-page duplicate report** (on the wish list since September): the same URL
   as a row on two pages, with a flag when level, title or source differ (`SITE-05`, `SITE-06`).
-- [ ] **TOOL-03 · Pill-convention check**, once D-1 is decided.
-- [ ] **TOOL-04 · Cross-link order check** (`SITE-02`).
-- [ ] **TOOL-05 · Length warnings** for descriptions and notes, once D-2 sets the limits.
-- [ ] **TOOL-06 · Tag coverage report:** tag words that appear nowhere in the page's text or
-  links (`SITE-08`). A report, not a failure — synonyms are legitimate.
+  **Done in rev. 2:** `--report` (flags level and title; not source).
+- [x] **TOOL-03 · Pill-convention check**, once D-1 is decided. **Done in rev. 2:** a warning.
+- [x] **TOOL-04 · Cross-link order check** (`SITE-02`). **Done in rev. 2:** a warning.
+- [x] **TOOL-05 · Length warnings** for descriptions and notes, once D-2 sets the limits. **Done
+  in rev. 2,** with section, page and tag-count ceilings as well.
+- [x] **TOOL-06 · Tag coverage report:** tag words that appear nowhere in the page's text or
+  links (`SITE-08`). A report, not a failure — synonyms are legitimate. **Done in rev. 2:**
+  `--report`.
 - [ ] **TOOL-07 · In `--online`, probe the HTTPS version of every `http://` link** and report the
   ones that work (`SITE-09`).
 - [ ] **TOOL-08 · Staleness report:** pages by `Last updated`; rows whose URL or source line
@@ -1067,9 +1241,25 @@ External rows by section, level mix, and note length (words).
 Dates are 2026. Of the eleven pages dated 7 December, only World Models was written then; the
 other ten were touched for a cross-link row, a rebranded URL or a single sentence, so a December
 date does not mean a December review. The pages with the oldest dates are Blockchain, Ethereum,
-DeFi, the bank page and DSA (25 September).
+DeFi, the bank page and DSA (25 September). **Rev. 2:** the contract no longer bumps the date for
+a reciprocal cross-link row, so a new topic will not re-date its siblings again.
 
-### C. What was not checked
+### C. Checker baseline, after rev. 2
+
+`uv run tests/check_site.py` on the review date: 0 problems, 158 house-style warnings.
+
+| Rule | Warnings | Item |
+|---|---|---|
+| Level pill missing outside Tools, or present in Tools | 81 | `SITE-01` |
+| Note longer than 45 words | 43 | `SITE-04` |
+| Cross-link rows not in landing-page order | 16 | `SITE-02` |
+| Description over 200 words or 2 paragraphs | 8 | `SITE-03` |
+| Landing card with more than 80 tag words | 7 | `SITE-08` |
+| Section over 15 rows, or page over 60 | 3 | `SITE-20` |
+
+`--report`: 20 URLs are rows on more than one page (`SITE-05`, `SITE-06`).
+
+### D. What was not checked
 
 - No resource was opened to judge its quality afresh; the review took existing rows on trust and
   looked for errors, staleness, gaps and inconsistency.

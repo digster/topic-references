@@ -13,6 +13,42 @@ the evidence; its item IDs (`SITE-01`, `FIX-02`, `D-1` …) are cited where they
 
 ---
 
+## Outcome — applied 2026-12-15
+
+**All 32 items are done**, on the reviewer's recommendations for the eight decisions that were the
+owner's to make (they are listed in `BACKLOG.md` so each can be reversed). `CD-9`, a line about
+the reader, is the one thing left: only the owner can write it.
+
+What changed: `CLAUDE.md` (rewritten), `templates/topic-template.html`, `tests/check_site.py` and
+its self-tests, `index.html` (the search filter only), `ARCHITECTURE.md`, `README.md`,
+`LEARNINGS.md`, and a new `BACKLOG.md`. **No topic page was edited.**
+
+Where the result differs from what this document proposed:
+
+| Item | Proposed | Done instead, and why |
+|---|---|---|
+| `CM-03` | Pills on everything except Tools, link directories and cross-links | No exception for link directories. A checker cannot tell a directory from a paper, and an exception it cannot see is how the pill rule drifted in the first place |
+| `CM-04` | `Last updated` = last reviewed; no bump for a cross-link row or a moved URL | Bumped when the page's own rows are added to, replaced or re-verified; never for a reciprocal cross-link row. The label says "updated", and a corrected URL is an update |
+| `CM-05` | Tags under 60 words; every query matches the start of a word | Ceiling of 80 words — at 60, 17 of 21 cards failed on day one. Only queries of three characters or fewer match word starts; longer ones stay substring matches, or `chain` would no longer find "blockchain" |
+| `CM-09` | A course gets one row, in Courses | One row — in Courses if the row links the course's own site, in Videos if it links only a lecture playlist; never both. The first wording would have moved more than a dozen lecture playlists out of Videos |
+| `CM-10` | End the note with an access phrase | Same, but `Free.` is written only where a reader would expect to pay, so it does not appear on every preprint |
+| `CM-13` | About 12 rows a section and 45 a page; in-page navigation | 15 and 60. At 45, ten pages failed on day one — the same mistake as the old "2–4 sentences". Navigation is a site change and stays with the owner (`BACKLOG.md`) |
+| `CM-26`, `CM-27` | A leaner `ARCHITECTURE.md` and a lighter reading load | A new topic now adds table rows instead of a paragraph and edits no counts. But the file is **longer** (about 2,950 → 3,370 words) because it gained the search rule and the checker's design, and `CLAUDE.md` went from 179 to about 320 lines. Session-start reading went up, not down |
+| `CM-30` | Eleven structural checks | Twelve: a sibling linked from a prerequisites box must also have a cross-link row |
+| `CM-31` | Warnings for six drifted rules | Five are warnings, plus section and page size. Duplicate URLs across pages and tag coverage are a `--report` instead: both need a reader's judgement and could never reach zero |
+
+Added without being asked for here: "British spelling in running prose", which is what 18 of the
+21 pages already do (editorial review, `SITE-12`).
+
+**State of the site against the new contract:** 0 problems; 158 house-style warnings (81 pills,
+43 notes, 8 descriptions, 16 cross-link orders, 3 oversized sections, 7 cards with too many tags).
+Working those down is the editorial review's job, not this document's.
+
+**Still untested:** whether the new wording steers a session well. The next new topic is the
+test; expect to adjust.
+
+---
+
 ## How to use this document
 
 1. Every item has an ID and a checkbox. Line references look like `CLAUDE.md:86`.
@@ -72,7 +108,7 @@ needed exist only in memory files, where the next session may not read them.
 
 ## Part A — Rules the site no longer follows
 
-- [ ] **CM-01 · P1 · 👤 · Description length (`CLAUDE.md:17–18`, `:57`).**
+- [x] **CM-01 · P1 · 👤 · Description length (`CLAUDE.md:17–18`, `:57`).**
   "2–4 sentences" appears twice and the template encodes it as two paragraphs of "one or two
   sentences". Actual descriptions run to 370 words; on a phone the first resource appears up to
   3.4 screens down (`SITE-03`). The limit is ignored because it has no check, and because each
@@ -84,7 +120,7 @@ needed exist only in memory files, where the next session may not read them.
   > page covers. History, names and dates belong in the notes of the rows that carry them. The
   > checker warns above 200 words.
 
-- [ ] **CM-02 · P1 · 👤 · Note length (`CLAUDE.md:83`, `:150`).**
+- [x] **CM-02 · P1 · 👤 · Note length (`CLAUDE.md:83`, `:150`).**
   "One line" is not a measurable unit in HTML, and the newest pages write 40- to 60-word notes
   that summarise a paper's results (`SITE-04`). The rule also says what a note should do — "say
   *why* a resource is worth it" — and that half is the part worth keeping.
@@ -94,7 +130,7 @@ needed exist only in memory files, where the next session may not read them.
   > summarise its findings; a figure belongs in a note only when it is the reason to read the
   > thing.
 
-- [ ] **CM-03 · P1 · 👤 · Level pills (`CLAUDE.md:86–87`).**
+- [x] **CM-03 · P1 · 👤 · Level pills (`CLAUDE.md:86–87`).**
   Three problems in two lines.
   1. "Optional per row but encouraged" leaves the choice to each session. In the first five
      sections every one of 665 rows has a pill, so the real rule there is "always". In Tools and
@@ -113,7 +149,7 @@ needed exist only in memory files, where the next session may not read them.
   > working knowledge or graduate-level maths. A resource listed on two pages may differ by one
   > level only if the pages' prerequisites differ.
 
-- [ ] **CM-04 · P2 · 👤 · What `Last updated` means (`CLAUDE.md:38–39`, `:61`, `:107`).**
+- [x] **CM-04 · P2 · 👤 · What `Last updated` means (`CLAUDE.md:38–39`, `:61`, `:107`).**
   Line 107 tells a session to bump a sibling's date when it adds a reciprocal cross-link. The
   World Models session re-dated six pages that way without reviewing them. A reader — or a later
   session deciding what to refresh — cannot tell a reviewed page from a touched one: Blockchain
@@ -125,7 +161,7 @@ needed exist only in memory files, where the next session may not read them.
   > links checked, editions and status claims confirmed. Set it when you create or refresh a
   > page. Do not change it when you only add a reciprocal cross-link or correct a moved URL.
 
-- [ ] **CM-05 · P2 · 👤 · Search tags and the frozen filter (`CLAUDE.md:133–137`).**
+- [x] **CM-05 · P2 · 👤 · Search tags and the frozen filter (`CLAUDE.md:133–137`).**
   The tag rule says to include "synonyms, acronyms, and related terms a user might type". The
   next bullet forbids touching the filter, which is a plain substring match. Together they
   produce two faults.
@@ -155,7 +191,7 @@ needed exist only in memory files, where the next session may not read them.
   > has no resource for. Aim for under 60 words. After adding a card, try three distinctive
   > queries and one acronym.
 
-- [ ] **CM-06 · P3 · Template comments (`CLAUDE.md:64` against the template's own header).**
+- [x] **CM-06 · P3 · Template comments (`CLAUDE.md:64` against the template's own header).**
   `CLAUDE.md` says to remove the template's HTML comments; the template says "or keep the section
   markers if you find them helpful". No page keeps any. **Proposal:** delete the template's
   exception so both say the same thing, and add half a line of reason ("topic pages carry no
@@ -166,7 +202,7 @@ needed exist only in memory files, where the next session may not read them.
 
 ## Part B — Situations the file does not cover
 
-- [ ] **CM-07 · P2 · Only one workflow (`CLAUDE.md:7`, `:33`).**
+- [x] **CM-07 · P2 · Only one workflow (`CLAUDE.md:7`, `:33`).**
   The file calls itself "the contract for how to add content" and has a single workflow. Of the
   last eight sessions, three did something else: an advice-only question, a refresh driven by the
   link sweep, and a review. Each improvised its own procedure.
@@ -176,12 +212,13 @@ needed exist only in memory files, where the next session may not read them.
   - **Act on a feedback document** — read `feedback/`, work by ID, tick items off, verify every
     `[Lead]` before acting, leave 👤 items alone.
   - **Advice only** — no site changes; still log the prompt and the conclusion.
-  - [ ] 👤 **Rename, split or remove a page** needs a policy, not just a workflow. The site is
+  - [x] 👤 **Rename, split or remove a page** needs a policy, not just a workflow. The site is
     static, so an old URL cannot redirect, and the checker fails any page not linked from the
-    landing page, so a redirect stub would have to appear as a card. Until that is decided the rule should be
+    landing page, so a redirect stub would have to appear as a card. Until that is decided the rule
+    should be
     "slugs are permanent" — which bears on the open GA/GP split question.
 
-- [ ] **CM-08 · P1 · No rule on overlap between pages.**
+- [x] **CM-08 · P1 · No rule on overlap between pages.**
   Nothing says what to do when a resource already sits on a sibling page. The Transformers and
   LLM pages share 11 identical rows (`SITE-05`). Later sessions adopted "one shared URL per
   sibling at most" — a good rule that exists only in `memory/2026-12-07.md`. Nor does the
@@ -195,7 +232,7 @@ needed exist only in memory files, where the next session may not read them.
   > subject it is. Elsewhere, mention it in a note or rely on the cross-link. A hinge work may
   > be a row on two pages if each note says what that page takes from it.
 
-- [ ] **CM-09 · P2 · The section taxonomy has no rules for the hard cases (`CLAUDE.md:66–75`).**
+- [x] **CM-09 · P2 · The section taxonomy has no rules for the hard cases (`CLAUDE.md:66–75`).**
   The table gives one line per section and the pages have settled the edge cases differently.
   - **Official documentation** is in Tools on some pages, Papers on others and Courses on a
     third: of 25 rows titled "… Documentation", "… docs" or "User Guide", 17 are in Tools, 6 in
@@ -216,7 +253,7 @@ needed exist only in memory files, where the next session may not read them.
   > note; Videos is for single talks and stand-alone series. Further Reading is by purpose, not
   > format: anything beyond the page's main arc, whatever kind of thing it is.
 
-- [ ] **CM-10 · P2 · The row shape leaves four things open (`CLAUDE.md:77–87`).**
+- [x] **CM-10 · P2 · The row shape leaves four things open (`CLAUDE.md:77–87`).**
   1. **Source line.** The example reads "Author / Publisher / Year"; pages write "Author,
      Publisher (Year)", and about ten Books and Papers rows that are not living documentation
      have no year (`SITE-10`). In Tools the source is an organisation on some pages ("— Uniswap
@@ -241,7 +278,7 @@ needed exist only in memory files, where the next session may not read them.
   > free copy, companion code or a direct successor — at most two per note. Verify them like
   > any row.
 
-- [ ] **CM-11 · P2 · Policies that live only in `LEARNINGS.md` or in memory files.**
+- [x] **CM-11 · P2 · Policies that live only in `LEARNINGS.md` or in memory files.**
   These are editorial policy, not hard-won tricks, and a session that skims `LEARNINGS.md` for
   bot-wall advice may never see them.
   - **The free-copy rule** (`LEARNINGS.md`, under *PDFs*): link single papers hosted by the
@@ -261,7 +298,7 @@ needed exist only in memory files, where the next session may not read them.
     abstract or the page itself. `CLAUDE.md:151` says only "verify it or leave it out".
   **Proposal:** add a short *Editorial standards* section holding these five.
 
-- [ ] **CM-12 · P1 · No freshness rules.**
+- [x] **CM-12 · P1 · No freshness rules.**
   The editorial review lists twelve corrections to live pages (`FIX-01` to `FIX-12`). Nearly
   all fall into six kinds the contract could name: a newer **edition**, a course **term**, a
   **rebrand**, a product or project **shut down**, a person who has **died**, a law or upgrade
@@ -280,7 +317,7 @@ needed exist only in memory files, where the next session may not read them.
   > silently: date any status claim ("as of December 2026"), never leave a note-to-self in a
   > note, and link annual reports at their evergreen address with the year in the source line.
 
-- [ ] **CM-13 · P2 · 👤 · No guidance on page size.**
+- [x] **CM-13 · P2 · 👤 · No guidance on page size.**
   "Never pad" sets a floor on quality but nothing limits length. Pages have grown from 22
   external rows to 60; one Papers section has 28 rows in a single list; the longest page is 27
   phone screens (`SITE-15`). "Curated" implies choosing, and the contract never asks a session to
@@ -288,7 +325,7 @@ needed exist only in memory files, where the next session may not read them.
   with the instruction to cut the weakest row when adding beyond it, and in-page navigation if
   the owner wants long pages (`D-3`).
 
-- [ ] **CM-14 · P2 · Cross-link details (`CLAUDE.md:89–109`).**
+- [x] **CM-14 · P2 · Cross-link details (`CLAUDE.md:89–109`).**
   - **Order is unspecified.** Rows are appended in the order siblings were created; only one
     page matches the landing-page order (`SITE-02`). One sentence fixes it: "order cross-link
     rows as the landing page orders their cards".
@@ -309,36 +346,36 @@ needed exist only in memory files, where the next session may not read them.
 
 ## Part C — Statements that are stale, or will be
 
-- [ ] **CM-15 · P3 · The cluster list (`CLAUDE.md:121–122`).** "Today they are: AI & machine
+- [x] **CM-15 · P3 · The cluster list (`CLAUDE.md:121–122`).** "Today they are: AI & machine
   learning → crypto & blockchain → …" duplicates the comments in `index.html` and the table in
   `ARCHITECTURE.md`, so a new cluster means three edits. Point at `index.html` as the source of
   truth and drop the list.
-- [ ] **CM-16 · P3 · A count (`CLAUDE.md:129–130`).** "the site's one cross-family link" will be
+- [x] **CM-16 · P3 · A count (`CLAUDE.md:129–130`).** "the site's one cross-family link" will be
   wrong the day a second bridge is added. `LEARNINGS.md` has the rule: "Don't hard-code counts".
-- [ ] **CM-17 · P3 · Tool names (`CLAUDE.md:42`, `:52`).** "Use `WebSearch` / `WebFetch`" names
+- [x] **CM-17 · P3 · Tool names (`CLAUDE.md:42`, `:52`).** "Use `WebSearch` / `WebFetch`" names
   tools of one environment; in this session `WebFetch` was not available as a tool at all. Say
   "search and fetch with whatever the session provides" and leave the techniques to
   `LEARNINGS.md`.
-- [ ] **CM-18 · P3 · README (`CLAUDE.md:143`).** "Update `README.md` if the topic list … changes"
+- [x] **CM-18 · P3 · README (`CLAUDE.md:143`).** "Update `README.md` if the topic list … changes"
   — the README has no topic list. It does still call Transformers "a sample topic … feel free to
   delete it" (`SITE-18`).
-- [ ] **CM-19 · P3 · File map (`CLAUDE.md:170–179`).** Omits `ARCHITECTURE.md`, `README.md`,
+- [x] **CM-19 · P3 · File map (`CLAUDE.md:170–179`).** Omits `ARCHITECTURE.md`, `README.md`,
   `PROMPT.md`, `memory/` and the new `feedback/`. A session looking for "where do reviews live"
   finds nothing.
-- [ ] **CM-20 · P3 · Mechanics that belong in `ARCHITECTURE.md` (`CLAUDE.md:131–132`).** The grid's
+- [x] **CM-20 · P3 · Mechanics that belong in `ARCHITECTURE.md` (`CLAUDE.md:131–132`).** The grid's
   CSS and column counts are repeated from `ARCHITECTURE.md`. Keep the consequence ("source order
   is the grouping; no headings in the grid") and drop the mechanics.
-- [ ] **CM-21 · P3 · Partial list of checks (`CLAUDE.md:161–162`).** Omits two of the checker's
+- [x] **CM-21 · P3 · Partial list of checks (`CLAUDE.md:161–162`).** Omits two of the checker's
   nine checks (the form of relative links, and the same URL twice on a page). Point to the
   docstring in `tests/check_site.py` instead of copying it.
-- [ ] **CM-22 · P3 · Framing (`CLAUDE.md:7`).** "The contract for how to add content" — it is
+- [x] **CM-22 · P3 · Framing (`CLAUDE.md:7`).** "The contract for how to add content" — it is
   also the contract for maintaining it.
 
 ---
 
 ## Part D — Housekeeping (`CLAUDE.md:139–145`)
 
-- [ ] **CM-23 · P2 · The section depends on a file outside the repo.**
+- [x] **CM-23 · P2 · The section depends on a file outside the repo.**
   The heading reads "(per the user's global conventions)" and the five bullets assume them. A
   session without that global file — another tool, another person, the "AI model later" these
   feedback documents are written for — does not learn the format of `PROMPT.md` or a memory
@@ -346,7 +383,7 @@ needed exist only in memory files, where the next session may not read them.
   file never says), that screenshots must be deleted, or which identity to commit with.
   **Proposal:** state each convention here in a line. The contract should stand on its own.
 
-- [ ] **CM-24 · P2 · `PROMPT.md` and `memory/` record the same thing twice.**
+- [x] **CM-24 · P2 · `PROMPT.md` and `memory/` record the same thing twice.**
   The rule says "append the user's prompt". Entries are in fact 1.6 to 2.6 KB each: the prompt
   plus a summary that repeats the memory file. Memory files range from 2 KB to 27 KB.
   > *Draft wording:* **`PROMPT.md`:** date, a one-line title, and the prompt verbatim — nothing
@@ -354,7 +391,7 @@ needed exist only in memory files, where the next session may not read them.
   > and why, what is still open. Keep it under about 150 lines; put reusable lessons in
   > `LEARNINGS.md`, not here.
 
-- [ ] **CM-25 · P2 · 👤 · Open items are copied forward by hand.**
+- [x] **CM-25 · P2 · 👤 · Open items are copied forward by hand.**
   Eight of the 14 memory files carry a "carried over" list. The DSA page's open questions appear
   in seven files, the GA/GP split in five, the same checker ideas in four.
   Each session must find and re-copy the list, and an item drops out the first time one forgets.
@@ -362,7 +399,7 @@ needed exist only in memory files, where the next session may not read them.
   ideas), named in `CLAUDE.md` as the place to add and tick off. Memory files then say only what
   that session added or closed.
 
-- [ ] **CM-26 · P2 · When to update `ARCHITECTURE.md` (`CLAUDE.md:142`).**
+- [x] **CM-26 · P2 · When to update `ARCHITECTURE.md` (`CLAUDE.md:142`).**
   "If the change is structural (new section type, new file, layout change)" does not say whether
   a new topic counts. Every session has decided it does, and has added a paragraph of edge
   reasoning, pair counts and grid-row arithmetic. The cross-link section is now about 1,200 of
@@ -371,12 +408,12 @@ needed exist only in memory files, where the next session may not read them.
   **Proposal:** name exactly what a new topic updates — the cluster table and one row per
   accepted or rejected edge in an edge table — and stop recording counts and grid arithmetic.
 
-- [ ] **CM-27 · P3 · Reading load.** A session that follows the conventions reads `CLAUDE.md`,
+- [x] **CM-27 · P3 · Reading load.** A session that follows the conventions reads `CLAUDE.md`,
   `README.md`, `ARCHITECTURE.md`, `LEARNINGS.md` and the last two memory files before it starts:
   about 65 KB, roughly 16,000 tokens, and growing with every topic. `CM-24` to `CM-26` are the
   cure; a line in `CLAUDE.md` giving each file a budget would hold it.
 
-- [ ] **CM-28 · P2 · The verification list has fallen behind practice (`CLAUDE.md:155–168`).**
+- [x] **CM-28 · P2 · The verification list has fallen behind practice (`CLAUDE.md:155–168`).**
   Every recent session did more than the list asks, and the extra steps caught real faults.
   - **Phone width.** A 375px check found a 58px overflow in September. Not in the list.
   - **What to do with sweep results.** Sessions explain every non-OK result on the page they
@@ -386,7 +423,7 @@ needed exist only in memory files, where the next session may not read them.
     session proxy; the list should point there.
   - **Clean-up.** Screenshots must be deleted; `.gitignore` only hides them.
 
-- [ ] **CM-29 · P3 · What to tell the user at the end.**
+- [x] **CM-29 · P3 · What to tell the user at the end.**
   The contract ends at "generate a commit message". Sessions have converged on a useful closing
   report — what was added, what was dropped and why, what could not be verified from here, what
   needs the owner. Make it a rule so a short session does not skip it.
@@ -398,7 +435,7 @@ needed exist only in memory files, where the next session may not read them.
 The pattern in the verdict suggests a rule of thumb for the file itself: **a rule with a number
 in it should have a check.**
 
-- [ ] **CM-30 · P2 · Lock in what already holds.** These contract rules are unenforced and
+- [x] **CM-30 · P2 · Lock in what already holds.** These contract rules are unenforced and
   currently met on all 21 pages, so adding them to `check_site.py` costs nothing today:
 
   | Rule | `CLAUDE.md` | Checked? | Met today? |
@@ -415,12 +452,12 @@ in it should have a check.**
   | Card title equals page title; tags are lower-case | `:116–119` | no | yes |
   | One card per page | `:112` | linkage only | yes |
 
-- [ ] **CM-31 · P2 · Add warnings for the rules that drifted,** once their limits are decided:
+- [x] **CM-31 · P2 · Add warnings for the rules that drifted,** once their limits are decided:
   description length (`CM-01`), note length (`CM-02`), pill convention (`CM-03`), cross-link
   order (`CM-14`), tag count and tag coverage (`CM-05`), the same URL on two pages (`CM-08`).
   Warnings, not failures — the existing pages will not pass on day one.
 
-- [ ] **CM-32 · P3 · Say in `CLAUDE.md` which rules are checked.** A session trusts a green
+- [x] **CM-32 · P3 · Say in `CLAUDE.md` which rules are checked.** A session trusts a green
   checker. One line — "the checker covers structure and links; length, level and editorial
   rules are yours" — tells it where its own attention has to go.
 

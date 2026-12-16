@@ -119,7 +119,7 @@ memory file, so the next session does not re-derive it.
 | 📚 Books | textbooks, definitive references |
 | 📄 Papers & Primary References | papers, and documents that define or decide something |
 | ✍️ Articles & Blog Posts | explainers, essays, deep-dive posts |
-| 🎥 Videos & Talks | single talks, and stand-alone video series |
+| 🎥 Videos & Talks | talks, lecture recordings, stand-alone video series |
 | 🎓 Courses & Tutorials | structured courses, interactive books, guided tutorials |
 | 🔧 Tools & Interactive | software, playgrounds, visualizers, dashboards, reference docs |
 | 🔗 Further Reading / Going Deeper | whatever lies beyond the page's main arc |
@@ -130,7 +130,9 @@ memory file, so the next session does not re-derive it.
   regulator's guide, or a project's own maintained account of how it works → Papers & Primary
   References.
 - A guided tutorial → Courses & Tutorials, even when it lives on a documentation site.
-- A course gets **one row**, in Courses, with its lecture recordings linked from the note.
+- A course gets **one row**. A row that links the course's own site (notes, assignments) goes in
+  Courses, and its note links the recordings. A row that links only a lecture playlist goes in
+  Videos. Never list one course in both.
 - Further Reading is by purpose, not format: adjacent subfields, surveys, critiques, reference
   lists — whatever kind of thing they are.
 

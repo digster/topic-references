@@ -759,3 +759,10 @@ documentation and courses go), statements in it that are stale, a housekeeping s
 depends on a file outside the repo, eleven rules the checker could enforce today, and nine
 decisions for the owner.
 
+---
+
+## 2026-12-15 — Apply the `CLAUDE.md` review, then re-check the topic feedback
+
+> Work on the whole claude file feedback and after that review if it changes any of the topic
+> feedback that you had given.
+
