@@ -362,12 +362,17 @@ class OnlineHelpers(unittest.TestCase):
         self.assertTrue(cs.CHALLENGE_RE.search("One moment, please..."))
 
     def test_untrustworthy_200_pages(self) -> None:
-        self.assertIn("no <title>", cs.page_signal_problem("", "<html><body>x</body></html>", "text/html"))
-        self.assertIn("redirect", cs.page_signal_problem("Redirecting…", "", "text/html"))
-        refresh = '<meta http-equiv="refresh" content="0; url=/new">'
-        self.assertIn("redirect", cs.page_signal_problem("Old page", refresh, "text/html"))
-        self.assertIsNone(cs.page_signal_problem("A Real Title", "<p>body</p>", "text/html"))
-        self.assertIsNone(cs.page_signal_problem("", "%PDF", "application/pdf"))
+        u = "https://example.org/old/"
+        f = cs.page_signal_problem
+        self.assertEqual(f(u, "", "<html><body>x</body></html>", "text/html")[0], "WARN")  # tiny, no title
+        self.assertIsNone(f(u, "", "<p>" + "x" * cs.SHELL_BYTES + "</p>", "text/html"))  # full page, no title
+        self.assertIn("destination", f(u, "Redirecting…", "", "text/html")[1])
+        moved = '<meta http-equiv="refresh" content="0;url=/f22" />'
+        self.assertEqual(f(u, "Old page", moved, "text/html"), ("WARN", "meta refresh to https://example.org/f22 — link the destination"))
+        same = '<meta http-equiv="refresh" content="5; URL=\'/old/\'" />'
+        self.assertEqual(f(u, "", same, "text/html")[0], "SKIP")  # a challenge that reloads itself
+        self.assertIsNone(f(u, "A Real Title", "<p>body</p>", "text/html"))
+        self.assertIsNone(f(u, "", "%PDF", "application/pdf"))
 
     def test_https_variant(self) -> None:
         self.assertEqual(cs.https_variant("http://example.org/a?b=1"), "https://example.org/a?b=1")

@@ -68,9 +68,10 @@ sorts the results into:
   SKIP   unverifiable from a script — bot walls (Cloudflare challenges,
          403/429 access blocks, "One moment, please..." hosting challenges).
          Check these in a browser.
-A 200 HTML page with no <title>, or one titled "Redirecting…" or carrying a
-meta refresh, is a WARN: the title check has nothing to compare, or the page
-is pointing somewhere else. Every http:// link is also tried over https://,
+A 200 HTML page that redirects by meta refresh, or is titled "Redirecting…",
+is a WARN (link the destination); a tiny page with no <title> is a WARN (a
+shell or soft-404); a refresh that reloads the same page is a bot challenge
+(SKIP). Every http:// link is also tried over https://,
 and those that work are listed so the link can be upgraded.
 YouTube links are checked through the oEmbed endpoint and GitHub repos through
 `git ls-remote`, because both hosts block scripted page requests.
@@ -938,22 +939,34 @@ def _fetch(url: str, timeout: int = 30) -> tuple[int, str, str, str]:
         return resp.status, resp.geturl(), resp.headers.get("Content-Type", ""), body
 
 
-REFRESH_RE = re.compile(r"<meta[^>]+http-equiv=[\"']?refresh", re.I)
+REFRESH_RE = re.compile(r"<meta[^>]+http-equiv=[\"']?refresh[\"']?[^>]*?url=['\"]?([^'\">\s]*)", re.I)
+# Below this size a 200 page with no <title> is a shell or soft-404, not a real page.
+SHELL_BYTES = 5_000
 
 
-def page_signal_problem(live_title: str, body: str, ctype: str) -> str | None:
-    """Why a 200 HTML page cannot be trusted on its title alone, or None.
+def page_signal_problem(url: str, live_title: str, body: str, ctype: str) -> tuple[str, str] | None:
+    """(status, reason) when a 200 HTML page cannot be trusted on its title alone, else None.
 
-    A page with no <title> passes a title comparison vacuously (fpcv.cs.columbia.edu,
-    politybooks.com); a "Redirecting…" title or a meta refresh means the content is
-    elsewhere (marcuse.org's old URLs). LEARNINGS.md has both cases.
+    - A meta refresh to another address means the content lives there (marcuse.org's old
+      URLs, defi-learning.org) — WARN, link the destination. A refresh back to the same path
+      is a bot challenge that reloads itself (justice.gov) — SKIP.
+    - A "Redirecting…" title is the same signal without the tag.
+    - A tiny page with no <title> is a shell or soft-404 — WARN. A full-sized page without
+      one is a client-side app or a hand-made page (probml.github.io, worldmodels.github.io)
+      and passes; the title check simply cannot help there.
     """
     if "html" not in ctype:
         return None
-    if re.match(r"redirect", live_title, re.I) or REFRESH_RE.search(body[:20_000]):
-        return f"page redirects by meta refresh or says {live_title[:40]!r} — link the destination"
-    if not live_title:
-        return "page has no <title> — confirm it by its body text"
+    m = REFRESH_RE.search(body[:20_000])
+    if m:
+        target = urllib.parse.urljoin(url, m.group(1))
+        if urllib.parse.urlsplit(target).path.rstrip("/") == urllib.parse.urlsplit(url).path.rstrip("/"):
+            return "SKIP", "bot challenge that reloads itself — check in a browser"
+        return "WARN", f"meta refresh to {target} — link the destination"
+    if re.match(r"redirect", live_title, re.I):
+        return "WARN", f"page says {live_title[:40]!r} — link the destination"
+    if not live_title and len(body) < SHELL_BYTES:
+        return "WARN", f"a {len(body)}-byte page with no <title> — likely a shell or soft-404"
     return None
 
 
@@ -1016,9 +1029,9 @@ def check_url(url: str, listed: tuple[str, str]) -> Result:
         return Result(url, "SKIP", f"HTTP {status} bot challenge — check in a browser")
     if not same_site(url, final):
         return Result(url, "WARN", f"redirected to another site: {final}")
-    signal = page_signal_problem(live_title, body, ctype)
+    signal = page_signal_problem(url, live_title, body, ctype)
     if signal:
-        return Result(url, "WARN", signal)
+        return Result(url, *signal)
     title, source = listed
     if "html" in ctype and title and live_title and not titles_match(title, source, live_title):
         return Result(url, "WARN", f"page title {live_title[:90]!r} shares little with the listed {title[:60]!r}")
