@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Generative AI (Beyond LLMs)</h1>
-      <p class="last-updated">Last updated: 2026-12-07</p>
+      <p class="last-updated">Last updated: 2026-12-16</p>
     </div>
 
     <section class="description">
@@ -68,7 +68,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://udlbook.github.io/udlbook/" target="_blank" rel="noopener">Understanding Deep Learning</a>
-          <span class="res-source">— Simon J.D. Prince, MIT Press (2023)</span>
+          <span class="res-source">— Simon J. D. Prince, MIT Press (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Free PDF with a clean chapter per family — GANs, normalizing flows, VAEs, diffusion — and the best diagrams of any textbook on this list.</p>
         </li>
@@ -94,13 +94,7 @@
           <a class="res-title" href="https://arxiv.org/abs/1406.2661" target="_blank" rel="noopener">Generative Adversarial Networks</a>
           <span class="res-source">— Goodfellow et al., NeurIPS (2014)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Two networks in a minimax game — the idea that dominated generative imagery for six years. Read it for the framing even though diffusion has since overtaken it.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1812.04948" target="_blank" rel="noopener">A Style-Based Generator Architecture for Generative Adversarial Networks</a>
-          <span class="res-source">— Karras, Laine &amp; Aila, CVPR (2019)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">StyleGAN — the high-water mark of GAN image quality, and the origin of the disentangled latent space behind all those "this person does not exist" demos.</p>
+          <p class="resource-note">Two networks in a minimax game — the idea that dominated generative imagery for six years, peaking with <a href="https://arxiv.org/abs/1812.04948" target="_blank" rel="noopener">StyleGAN</a> (2019). Read it for the framing even though diffusion has since overtaken it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1711.00937" target="_blank" rel="noopener">Neural Discrete Representation Learning</a>
@@ -112,25 +106,13 @@
           <a class="res-title" href="https://arxiv.org/abs/2102.12092" target="_blank" rel="noopener">Zero-Shot Text-to-Image Generation (DALL·E)</a>
           <span class="res-source">— Ramesh et al., OpenAI / ICML (2021)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The autoregressive route to images: turn pictures into discrete tokens, then train one transformer over text and image tokens together. <a href="https://arxiv.org/abs/2404.02905" target="_blank" rel="noopener">VAR</a> (NeurIPS 2024) made the approach competitive again by predicting coarse-to-fine scales instead of one token at a time.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf" target="_blank" rel="noopener">Addendum to GPT-4o System Card: Native image generation</a>
-          <span class="res-source">— OpenAI (2025)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Thin on architecture but explicit on the fact that matters here: unlike diffusion-based DALL·E 2 and 3, 4o image generation is autoregressive. Mostly a safety document, so also a look at the provenance and misuse controls shipped with it.</p>
+          <p class="resource-note">The autoregressive route: turn pictures into discrete tokens, then train one transformer over text and image tokens together. <a href="https://arxiv.org/abs/2404.02905" target="_blank" rel="noopener">VAR</a> (2024) made it competitive again, and OpenAI's 4o image generation (2025) is autoregressive too, per its <a href="https://cdn.openai.com/11998be9-5319-4302-bfbf-1167e093f1fb/Native_Image_Generation_System_Card.pdf" target="_blank" rel="noopener">system card</a>.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1503.03585" target="_blank" rel="noopener">Deep Unsupervised Learning using Nonequilibrium Thermodynamics</a>
           <span class="res-source">— Sohl-Dickstein et al., ICML (2015)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The original diffusion paper, five years before anyone noticed. Destroy structure with noise, learn to reverse it — the whole idea is already here.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1907.05600" target="_blank" rel="noopener">Generative Modeling by Estimating Gradients of the Data Distribution</a>
-          <span class="res-source">— Song &amp; Ermon, NeurIPS (2019)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Score matching plus annealed Langevin dynamics — the other half of the diffusion story, arrived at independently. Read it alongside DDPM to see two routes to one method.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models</a>
@@ -148,7 +130,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2011.13456" target="_blank" rel="noopener">Score-Based Generative Modeling through Stochastic Differential Equations</a>
           <span class="res-source">— Song et al., ICLR (2021)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Unifies DDPM and score matching as discretisations of one SDE. This is the paper that turns a bag of tricks into a theory you can reason about.</p>
+          <p class="resource-note">Unifies DDPM and <a href="https://arxiv.org/abs/1907.05600" target="_blank" rel="noopener">score matching with Langevin dynamics</a> (Song &amp; Ermon, 2019) as discretisations of one SDE — the paper that turns a bag of tricks into a theory you can reason about.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener">Classifier-Free Diffusion Guidance</a>
@@ -163,16 +145,16 @@
           <p class="resource-note">Strips the accumulated notation and separates the real design choices — noise schedule, preconditioning, sampler. The clearest paper in the whole literature.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2303.01469" target="_blank" rel="noopener">Consistency Models</a>
+          <span class="res-source">— Song, Dhariwal, Chen &amp; Sutskever, OpenAI / ICML (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Map any point on the noising path straight back to the data, so one step generates an image and more steps are optional. One of the main routes from a thousand sampling steps to a handful.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener">Flow Matching for Generative Modeling</a>
           <span class="res-source">— Lipman et al., ICLR (2023)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Learn a velocity field that transports noise to data along straight paths. Simpler than diffusion, and where the newest image and video models have moved.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">Learning Transferable Visual Models From Natural Language Supervision</a>
-          <span class="res-source">— Radford et al., OpenAI / ICML (2021)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">CLIP put images and text in one embedding space. Not generative itself, but it is the component that made "type a prompt, get a picture" possible.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models</a>
@@ -191,66 +173,6 @@
           <span class="res-source">— Esser et al., Stability AI / ICML (2024)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Rectified flow (straight-line flow matching) plus a transformer that keeps separate weights for text and image tokens, in one production model — the convergence described above, backed by a large-scale study of which choices matter.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2302.05543" target="_blank" rel="noopener">Adding Conditional Control to Text-to-Image Diffusion Models</a>
-          <span class="res-source">— Zhang, Rao &amp; Agrawala, ICCV (2023)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">ControlNet — condition generation on a pose, depth map or scribble, so you get composition control instead of prompt roulette. Immediately practical.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1609.03499" target="_blank" rel="noopener">WaveNet: A Generative Model for Raw Audio</a>
-          <span class="res-source">— van den Oord et al., DeepMind (2016)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Generating audio one sample at a time was supposed to be impossible. This is where neural speech synthesis stopped sounding robotic.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2306.05284" target="_blank" rel="noopener">Simple and Controllable Music Generation</a>
-          <span class="res-source">— Copet et al., Meta / NeurIPS (2023)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">MusicGen: one transformer over EnCodec tokens, conditioned on text or a melody. The clearest illustration of why discrete audio tokens matter.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2301.02111" target="_blank" rel="noopener">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers (VALL-E)</a>
-          <span class="res-source">— Wang et al., Microsoft (2023)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Speech synthesis recast as language modelling over audio-codec tokens: three seconds of someone's voice is enough to continue in it. WaveNet's modern successor — and why voice cloning became a real misuse risk.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener">Video Diffusion Models</a>
-          <span class="res-source">— Ho et al., Google / NeurIPS (2022)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Extends diffusion to time with a 3D U-Net and factorised space-time attention. The starting point for every text-to-video system that followed.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2410.13720" target="_blank" rel="noopener">Movie Gen: A Cast of Media Foundation Models</a>
-          <span class="res-source">— Polyak et al., Meta (2024)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">A 30B-parameter transformer generating 16-second 1080p video with synchronised audio, with the architecture, training objective, data curation, evaluation and parallelism all written up — far more detail than any closed video model has published.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a>
-          <span class="res-source">— Mildenhall et al., ECCV (2020)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Strictly this <em>reconstructs</em> a scene from photos rather than generating one — but it defines the 3D representation that generative text-to-3D builds on. The <a href="https://www.matthewtancik.com/nerf" target="_blank" rel="noopener">project page</a> has the videos that make it click.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2201.05989" target="_blank" rel="noopener">Instant Neural Graphics Primitives with a Multiresolution Hash Encoding</a>
-          <span class="res-source">— Müller et al., NVIDIA / SIGGRAPH (2022)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Took NeRF training from hours to seconds with a hash-grid encoding. The engineering paper that made neural rendering practical to experiment with.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2308.04079" target="_blank" rel="noopener">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a>
-          <span class="res-source">— Kerbl et al., INRIA / SIGGRAPH (2023)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Drops neural fields for millions of explicit 3D Gaussians and hits real-time rendering. Also reconstruction, and it has largely displaced NeRF in practice — see the <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" target="_blank" rel="noopener">project page</a>.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2209.14988" target="_blank" rel="noopener">DreamFusion: Text-to-3D using 2D Diffusion</a>
-          <span class="res-source">— Poole et al., Google / ICLR (2023)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Genuinely generative 3D with no 3D training data — distil a 2D image model into a NeRF via score distillation sampling. Results on the <a href="https://dreamfusion3d.github.io/" target="_blank" rel="noopener">project page</a>.</p>
         </li>
       </ul>
     </section>
@@ -422,6 +344,72 @@
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2302.05543" target="_blank" rel="noopener">Adding Conditional Control to Text-to-Image Diffusion Models</a>
+          <span class="res-source">— Zhang, Rao &amp; Agrawala, ICCV (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">ControlNet — condition generation on a pose, depth map or scribble, so you get composition control instead of prompt roulette. <a href="https://arxiv.org/abs/2208.12242" target="_blank" rel="noopener">DreamBooth</a> (2023) is the other kind of control: teach the model one subject from a few photos.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1609.03499" target="_blank" rel="noopener">WaveNet: A Generative Model for Raw Audio</a>
+          <span class="res-source">— van den Oord et al., DeepMind (2016)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Generating audio one sample at a time was supposed to be impossible. This is where neural speech synthesis stopped sounding robotic.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2306.05284" target="_blank" rel="noopener">Simple and Controllable Music Generation</a>
+          <span class="res-source">— Copet et al., Meta / NeurIPS (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">MusicGen: one transformer over EnCodec tokens, conditioned on text or a melody. The clearest illustration of why discrete audio tokens matter.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2301.02111" target="_blank" rel="noopener">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers (VALL-E)</a>
+          <span class="res-source">— Wang et al., Microsoft (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Speech synthesis recast as language modelling over audio-codec tokens: three seconds of someone's voice is enough to continue in it. WaveNet's modern successor — and why voice cloning became a real misuse risk.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2204.03458" target="_blank" rel="noopener">Video Diffusion Models</a>
+          <span class="res-source">— Ho et al., Google / NeurIPS (2022)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Extends diffusion to time with a 3D U-Net and factorised space-time attention. The starting point for every text-to-video system that followed.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2410.13720" target="_blank" rel="noopener">Movie Gen: A Cast of Media Foundation Models</a>
+          <span class="res-source">— Polyak et al., Meta (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">A 30B-parameter transformer generating 16-second 1080p video with synchronised audio, with the architecture, training objective, data curation, evaluation and parallelism all written up — far more detail than any closed video model has published.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2503.20314" target="_blank" rel="noopener">Wan: Open and Advanced Large-Scale Video Generative Models</a>
+          <span class="res-source">— Team Wan, Alibaba (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">An open suite of video models on a diffusion transformer, with a 60-page report on its VAE, pretraining, data curation and evaluation — one of the most detailed public accounts of how a current video generator is built.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a>
+          <span class="res-source">— Mildenhall et al., ECCV (2020)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Strictly this <em>reconstructs</em> a scene from photos rather than generating one — but it defines the 3D representation that generative text-to-3D builds on. The <a href="https://www.matthewtancik.com/nerf" target="_blank" rel="noopener">project page</a> has the videos that make it click.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2201.05989" target="_blank" rel="noopener">Instant Neural Graphics Primitives with a Multiresolution Hash Encoding</a>
+          <span class="res-source">— Müller et al., NVIDIA / SIGGRAPH (2022)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Took NeRF training from hours to seconds with a hash-grid encoding. The engineering paper that made neural rendering practical to experiment with.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2308.04079" target="_blank" rel="noopener">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a>
+          <span class="res-source">— Kerbl et al., INRIA / SIGGRAPH (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Drops neural fields for millions of explicit 3D Gaussians and hits real-time rendering. Also reconstruction, and it has largely displaced NeRF in practice — see the <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" target="_blank" rel="noopener">project page</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2209.14988" target="_blank" rel="noopener">DreamFusion: Text-to-3D using 2D Diffusion</a>
+          <span class="res-source">— Poole et al., Google / ICLR (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Genuinely generative 3D with no 3D training data — distil a 2D image model into a NeRF via score distillation sampling. Results on the <a href="https://dreamfusion3d.github.io/" target="_blank" rel="noopener">project page</a>.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2209.00796" target="_blank" rel="noopener">Diffusion Models: A Comprehensive Survey of Methods and Applications</a>
           <span class="res-source">— Yang et al. (2022, revised since)</span>
           <p class="resource-note">A structured map of hundreds of papers, sorted by technique and application. Use it to find whatever this page had to leave out.</p>
@@ -439,7 +427,7 @@
         <li class="resource-item">
           <a class="res-title" href="https://c2pa.org/" target="_blank" rel="noopener">C2PA — Coalition for Content Provenance and Authenticity</a>
           <span class="res-source">— open technical standard</span>
-          <p class="resource-note">Signed "content credentials" that record how a piece of media was made and edited — the industry's main answer to telling generated images from captured ones, and what the provenance controls above plug into.</p>
+          <p class="resource-note">Signed "content credentials" that record how a piece of media was made and edited — the industry's main answer to telling generated images from captured ones. <a href="https://deepmind.google/models/synthid/" target="_blank" rel="noopener">SynthID</a> takes the other route: an invisible watermark in the content itself.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
@@ -469,7 +457,7 @@
         <li class="resource-item">
           <a class="res-title" href="computer-vision.html">Computer Vision</a>
           <span class="res-source">— on this site</span>
-          <p class="resource-note">The same pixels analysed rather than generated: recognition, segmentation, and the structure-from-motion camera poses NeRF and Gaussian splatting are trained from.</p>
+          <p class="resource-note">The same pixels analysed rather than generated: recognition, segmentation, CLIP's shared image–text space, and the structure-from-motion camera poses NeRF and Gaussian splatting are trained from.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="world-models.html">World Models</a>

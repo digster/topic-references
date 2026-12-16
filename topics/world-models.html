@@ -126,13 +126,7 @@
           <a class="res-title" href="https://www.nature.com/articles/s41586-025-08744-2" target="_blank" rel="noopener">Mastering diverse control tasks through world models (DreamerV3)</a>
           <span class="res-source">— Danijar Hafner, Jurgis Pasukonis, Jimmy Ba &amp; Timothy Lillicrap, <em>Nature</em> (2025)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">One configuration across more than 150 tasks — and the first algorithm to collect diamonds in Minecraft from scratch, without human data or curricula. This is the open-access <em>Nature</em> version of the preprint on the RL page; the <a href="https://danijar.com/dreamer3" target="_blank" rel="noopener">project page</a> has the videos.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2206.14176" target="_blank" rel="noopener">DayDreamer: World Models for Physical Robot Learning</a>
-          <span class="res-source">— Philipp Wu, Alejandro Escontrela, Danijar Hafner, Ken Goldberg &amp; Pieter Abbeel, CoRL (2022)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Dreamer on four real robots, with no simulator. A quadruped learned to roll off its back, stand up and walk from scratch, without resets, in one hour — strong evidence that a world model saves real-world trial and error. <a href="https://www.youtube.com/watch?v=xAXvfVTgqr0" target="_blank" rel="noopener">Watch it learn</a>.</p>
+          <p class="resource-note">One configuration across more than 150 tasks, and the first algorithm to collect diamonds in Minecraft from scratch. Open access; the RL page links the preprint. On real robots with no simulator, see <a href="https://arxiv.org/abs/2206.14176" target="_blank" rel="noopener">DayDreamer</a> (2022).</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2310.16828" target="_blank" rel="noopener">TD-MPC2: Scalable, Robust World Models for Continuous Control</a>
@@ -165,16 +159,10 @@
           <p class="resource-note">From games to the real world. By combining datasets that each cover one aspect of experience — objects in images, actions in robot data, movement in navigation video — one video model simulates the outcome of both "open the drawer" and low-level controls. An ICLR 2024 Outstanding Paper.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2309.17080" target="_blank" rel="noopener">GAIA-1: A Generative World Model for Autonomous Driving</a>
-          <span class="res-source">— Anthony Hu et al., Wayve (2023)</span>
-          <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">World modelling as next-token prediction for driving: video, text and actions become tokens, and the model generates realistic scenes with fine-grained control over the car's behaviour and the scene itself — a way to produce the situations a test fleet rarely meets.</p>
-        </li>
-        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener">Cosmos World Foundation Model Platform for Physical AI</a>
           <span class="res-source">— NVIDIA (2025)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">"Physical AI needs to be trained digitally first." Pretrained world foundation models for robots and vehicles, with the video tokenizers and data-curation pipeline behind them, released as open weights under permissive licences. The <a href="https://www.nvidia.com/en-us/ai/cosmos/" target="_blank" rel="noopener">platform page</a> and <a href="https://github.com/nvidia-cosmos/cosmos-predict2.5" target="_blank" rel="noopener">GitHub</a> have the current models.</p>
+          <p class="resource-note">"Physical AI needs to be trained digitally first." World foundation models for robots and vehicles, with their video tokenizers and data pipeline, as <a href="https://github.com/nvidia-cosmos/cosmos-predict2.5" target="_blank" rel="noopener">open weights</a>. For driving alone, Wayve's <a href="https://arxiv.org/abs/2309.17080" target="_blank" rel="noopener">GAIA-1</a> (2023) treats it as next-token prediction.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://openreview.net/forum?id=BZ5a1r-kVsf" target="_blank" rel="noopener">A Path Towards Autonomous Machine Intelligence</a>
@@ -193,30 +181,6 @@
           <span class="res-source">— Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun &amp; Randall Balestriero (2026)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The JEPA recipe made small and stable: two loss terms and a single tunable loss hyperparameter (the only end-to-end alternative needs six), about 15M parameters trained on one GPU in a few hours, and planning up to 48× faster than world models built on foundation models. Its latent space also flags physically implausible events. <a href="https://le-wm.github.io/" target="_blank" rel="noopener">Project page and code</a>.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2210.13382" target="_blank" rel="noopener">Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task (Othello-GPT)</a>
-          <span class="res-source">— Kenneth Li et al., ICLR (2023)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The experiment at the centre of the "do LLMs have world models?" debate. A GPT trained only on sequences of legal Othello moves turned out to hold an internal picture of the board, which probes can read and interventions can edit to change its moves. Two of the articles below tell the story.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2406.03689" target="_blank" rel="noopener">Evaluating the World Model Implicit in a Generative Model</a>
-          <span class="res-source">— Keyon Vafa, Justin Y. Chen, Ashesh Rambachan, Jon Kleinberg &amp; Sendhil Mullainathan (2024)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The sceptical answer, with sharper tests. A transformer trained on New York taxi rides proposes a valid next turn nearly every time, yet the street map implied by its predictions has streets at impossible angles and flyovers above other streets. The follow-up <a href="https://arxiv.org/abs/2507.06952" target="_blank" rel="noopener">inductive-bias probe</a> (ICML 2025) finds the same for planetary orbits: good predictions, no Newtonian mechanics.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2506.01622" target="_blank" rel="noopener">General agents contain world models</a>
-          <span class="res-source">— Jonathan Richens, David Abel, Alexis Bellot &amp; Tom Everitt, ICML (2025)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">A formal answer to whether model-free learning is enough. Any agent that generalises to multi-step, goal-directed tasks must have learned a predictive model of its environment, and that model can be extracted from its policy; the more capable the agent, the more accurate the model has to be.</p>
-        </li>
-        <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/2411.02385" target="_blank" rel="noopener">How Far is Video Generation from World Model: A Physical Law Perspective</a>
-          <span class="res-source">— Bingyi Kang et al., ICML (2025)</span>
-          <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Does a video model discover physics? On a 2D world of moving, colliding objects governed by simple laws, diffusion models generalise perfectly within their training distribution, improve with scale on new combinations, and fail outside it. <a href="https://arxiv.org/abs/2501.09038" target="_blank" rel="noopener">Physics-IQ</a> (Motamed et al., 2025) finds physical understanding in commercial video models severely limited, and unrelated to how realistic they look.</p>
         </li>
       </ul>
     </section>
@@ -333,7 +297,7 @@
           <p class="resource-note">The best single overview of model-based RL, in four recorded parts with slides: learning models, model-based control, control with the model in the loop, and what lies beyond the basic recipe — plus a long bibliography. For a lecture-course version, lectures 15 and 16 of Berkeley's CS 185/285 (on the RL page) cover model-based RL.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://atcold.github.io/NYU-DLSP21/" target="_blank" rel="noopener">Deep Learning (NYU, Spring 2021)</a>
+          <a class="res-title" href="https://atcold.github.io/NYU-DLSP21/" target="_blank" rel="noopener">NYU Deep Learning (DS-GA 1008, Spring 2021)</a>
           <span class="res-source">— Yann LeCun &amp; Alfredo Canziani, NYU</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The course behind the JEPA view. Its energy-based-model themes and its control theme — planning and control, the truck backer-upper, prediction and planning under uncertainty — come with video, slides and notebooks. The deep learning page lists the course as a whole.</p>
@@ -387,6 +351,30 @@
     <section class="resource-section">
       <h2>🔗 Further Reading / Going Deeper</h2>
       <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2210.13382" target="_blank" rel="noopener">Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task (Othello-GPT)</a>
+          <span class="res-source">— Kenneth Li et al., ICLR (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The experiment at the centre of the "do LLMs have world models?" debate. A GPT trained only on sequences of legal Othello moves turned out to hold an internal picture of the board, which probes can read and interventions can edit to change its moves. Two of the articles below tell the story.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2406.03689" target="_blank" rel="noopener">Evaluating the World Model Implicit in a Generative Model</a>
+          <span class="res-source">— Keyon Vafa, Justin Y. Chen, Ashesh Rambachan, Jon Kleinberg &amp; Sendhil Mullainathan (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The sceptical answer, with sharper tests. A transformer trained on New York taxi rides proposes a valid next turn nearly every time, yet the street map implied by its predictions has streets at impossible angles and flyovers above other streets. The follow-up <a href="https://arxiv.org/abs/2507.06952" target="_blank" rel="noopener">inductive-bias probe</a> (ICML 2025) finds the same for planetary orbits: good predictions, no Newtonian mechanics.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2506.01622" target="_blank" rel="noopener">General agents contain world models</a>
+          <span class="res-source">— Jonathan Richens, David Abel, Alexis Bellot &amp; Tom Everitt, ICML (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">A formal answer to whether model-free learning is enough. Any agent that generalises to multi-step, goal-directed tasks must have learned a predictive model of its environment, and that model can be extracted from its policy; the more capable the agent, the more accurate the model has to be.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2411.02385" target="_blank" rel="noopener">How Far is Video Generation from World Model: A Physical Law Perspective</a>
+          <span class="res-source">— Bingyi Kang et al., ICML (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Does a video model discover physics? On a 2D world of moving, colliding objects governed by simple laws, diffusion models generalise perfectly within their training distribution, improve with scale on new combinations, and fail outside it. <a href="https://arxiv.org/abs/2501.09038" target="_blank" rel="noopener">Physics-IQ</a> (Motamed et al., 2025) finds physical understanding in commercial video models severely limited, and unrelated to how realistic they look.</p>
+        </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2411.14499" target="_blank" rel="noopener">Understanding World or Predicting Future? A Comprehensive Survey of World Models</a>
           <span class="res-source">— Jingtao Ding et al. (2024; extended version of the <em>ACM Computing Surveys</em> paper)</span>
