@@ -69,11 +69,11 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   Crossref (`https://api.crossref.org/works/<doi>`), which returns title, journal, volume and
   pages without touching the bot-walled publisher.
 
-- **A living page can announce its own death.** Four rows passed every sweep in December 2026 while
-  the product was closing or gone: Marble (the notice is only in its docs), Tally (now Cactus),
-  Anthropic's prompt tutorial (a banner in the README) and Solidity Patterns (a line on its home
-  page). For any tool, product or tutorial, read the page and the README, and search "<name> shut
-  down" at each refresh.
+- **A living page can announce its own death.** Five rows passed every sweep in December 2026 while
+  the thing was closing or abandoned: Marble (the notice is only in its docs), Tally (now Cactus),
+  Anthropic's prompt tutorial (a banner in the README), Solidity Patterns and Consensys's best
+  practices (a line at the top). `--online` now lists such notices, but a client-rendered page hides
+  them, so still search "<name> shut down" at each refresh.
 - **The right title on the wrong document.** A PDF named `1966-StructureSignAndPlay.pdf`, headed with
   the essay's full citation, was a reader's bullet-point notes on Derrida's essay plus a licence.
   Read past page one of any free copy, and check for a translator's credit at the end.
@@ -84,6 +84,10 @@ Most of it is about one problem: **proving a link is right, not just alive.**
 
 - **YouTube** rate-limits page loads; use `https://www.youtube.com/oembed?format=json&url=…`,
   which returns the real title and channel. A 401 can just mean embedding is disabled.
+- **Dating a video without its watch page** (which answers 429 or a sign-in): a playlist's RSS feed
+  (`youtube.com/feeds/videos.xml?playlist_id=…`) gives exact dates; the creator's own site often
+  does too; and `archive.org/wayback/available?url=…&timestamp=20060101` returns the earliest
+  capture, a firm upper bound. If none settles the year, write `(undated)`.
 - **GitHub** returns 403 to scripted page loads; use `git ls-remote https://github.com/o/r HEAD`
   for existence and `raw.githubusercontent.com` for file contents.
 - **Cloudflare, Akamai and similar** block curl and Python differently: a host can pass curl and

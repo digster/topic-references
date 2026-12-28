@@ -91,14 +91,15 @@ design decision:
 
 - **Problems** (exit code 1) are structure: a page that breaks one is malformed. Every structural
   rule in `CLAUDE.md` is here, including the ones that had always held.
-- **Warnings** (never affect the exit code) are the house-style rules that carry a number —
-  description and note length, pills, cross-link order, section and page size, tag count. They
+- **Warnings** (never affect the exit code) are the house-style rules that can be counted —
+  description and note length, pills, a year on every video and article, cross-link order, section
+  and page size, tag count. They
   are warnings because pages written under the old wording do not meet them yet, and a wall of
   failures would hide real breakage. The default run prints one count per rule; `--warnings
   [page]` lists them. A page that is created or refreshed must have none.
 - **Reports** (`--report`) need a reader's judgement and so can never reach zero: the same URL as
-  a row on two pages (allowed for a hinge work), and tag words a page never mentions (a synonym
-  is a fair tag).
+  a row on two pages (allowed for a hinge work), one title at two addresses, notes that lean on a
+  superlative, and tag words a page never mentions (a synonym is a fair tag).
 
 The limits are deliberately set at what the best existing pages already do — a ceiling of 60
 rows a page and 15 a section, 80 tag words a card — not at an ideal no page meets. A limit that
@@ -228,6 +229,11 @@ since many good hand-made pages have none; and every working `http://` link is *
 `https://`** and listed for upgrade if it answers. Hosting-provider interstitials titled "One
 moment, please…" count as bot walls. `--report` adds a staleness list — pages by date, rows tied
 to a course term or a dated URL, and notes whose wording dates them.
+Since 2026-12-28 the sweep also reads what a page **says about itself**. A review found rows whose
+links all answered `200` while the product was closing, renamed or abandoned, so pages and GitHub
+READMEs with a retirement or renaming notice near the top are listed under `NOTICES`, whatever their
+status. The phrases are few and specific, because a list with false alarms is a list nobody reads;
+a notice on a client-rendered page is still missed, which is why `CLAUDE.md` asks for a search too.
 Online mode is opt-in because it is slow and needs the network; the offline checks are what
 every change should pass.
 

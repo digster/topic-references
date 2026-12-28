@@ -22,14 +22,17 @@ file points at them instead of copying them.
   the owner raises a page's ceiling in `CEILING_EXCEPTIONS` (`tests/check_site.py`), with a reason.
   Generative AI is the first: 75 rows a page, 30 in Papers, where its audio, video and 3D papers
   are back. Other pages near a ceiling are not candidates unless the same test applies.
-- [ ] **Two `CLAUDE.md` rules nothing counts** (`RULE-01` in the 2026-12-28 review): a year in every
-  source line, and fixed wording for cost. Enforce or relax each? Reviewer's view: enforce the year
-  on videos and articles; relax the cost wording.
 - [ ] **Two links fail every sweep** for known reasons — the Sokal page on `physics.nyu.edu`
   (certificate chain) and the ImageNet PDF on `image-net.org`. Replace them with equivalents that
   verify, or accept them as standing exceptions (`SITE-17`).
 
 ### Decided on the editor's recommendation — say if any should be reversed
+
+Applied on 2026-12-28 with the content review (`RULE-01`):
+
+- Every video and article is dated: a year, or `maintained`, `ongoing`, `annual` or `undated`. The
+  checker warns (`DATED_SECTIONS` in `tests/check_site.py`).
+- The cost of a resource goes in the note's last sentence, but no longer in fixed words.
 
 Applied on 2026-12-15 when the `CLAUDE.md` review was acted on. Each is one rule in `CLAUDE.md`
 and, where it has a number, one constant in `tests/check_site.py`.
@@ -46,15 +49,15 @@ and, where it has a number, one constant in `tests/check_site.py`.
 
 ## Open feedback documents
 
-- [ ] `feedback/2026-12-28-content-review.md` — a fact-check of the notes against their sources: 45
-  items, none acted on yet. Start with its *Do these first* table; `OLD-01` has a deadline.
+- [x] `feedback/2026-12-28-content-review.md` — a fact-check of the notes against their sources; all
+  45 items acted on the same day. Its *Outcome* table lists where the result differs.
 - [x] `feedback/2026-12-15-editorial-review.md` — acted on 2026-12-16 (its *Revision 3* section
   has the summary). Everything it leaves open is listed in this file.
 - [x] `feedback/2026-12-15-claude-md-review.md` — every item applied on 2026-12-15.
 
 ## House-style debt
 
-None among the rules the checker counts: `uv run tests/check_site.py` reported 0 warnings on 2026-12-16 (158 when the limits were
+None: `uv run tests/check_site.py` reported 0 warnings on 2026-12-16 (158 when the limits were
 introduced). Keep it at zero — a page you add or refresh must come out clean.
 
 ## Calendar — dated items not yet due
@@ -62,8 +65,6 @@ introduced). Keep it at zero — a page you add or refresh must come out clean.
 From the editorial review's Part B, and the 2026-12-28 content review. Each needs a look on or after
 its date.
 
-- [ ] **By 2027-01-08** — World Models page: Marble is discontinued that day; replace the row with its
-  successor, Atlas (`OLD-01`).
 - [ ] **After 2027-01-03** — Blockchain page: the CLARITY Act lapses when the Congress ends; recheck
   the MiCA note's "no market-structure law".
 - [ ] **After 2026-12-31** — LLM page: Simon Willison's "2025: The year in LLMs"; replace or pair
@@ -80,8 +81,6 @@ its date.
 
 ## Leads not yet checked
 
-- [x] ~~World Models: Marble's pricing (`CAL-07`).~~ Moot: the product closes on 8 January 2027
-  (calendar, above).
 - [ ] Bank page: "the RBI still licenses no standalone neobanks" (`CAL-07`).
 - [ ] ZK page: do the RISC Zero and SP1 notes still describe each project fairly (`ZK-05`)?
 - [ ] Source-line years for *The MoonMath Manual* and *Open Data Structures* — neither site
@@ -90,10 +89,17 @@ its date.
 - [ ] Single-row Videos sections on DeFi, Layer 2, NFTs and DAOs: add one only if a strong,
   verified talk turns up (`SITE-14`).
 
+- [ ] Bank page: the Fed's payment-account proposal (May 2026) and the FDIC custodial-deposit rule are
+  both "not final as of December 2026". Recheck at the next refresh.
+- [ ] Superlatives: Machine Learning, the bank page, GA/GP and NFTs lean on them most (`--report`).
+  Reword when a page is next refreshed (`ED-05`).
+
 ## Needs a real browser
 
 Links that cannot be verified from a cloud session.
 
+- [ ] Upload years for four videos marked `undated`: Princeton's Lecture 1 (Blockchain), *Walter
+  Benjamin* by Then & Now (Critical Theory), and the Sugrue and Salmon talks (Structuralism).
 - [ ] `structuralism-and-post-structuralism.html` — JHU handle `1774.2/66902` (Derrida recordings).
 - [ ] `computer-vision.html` — the ImageNet CVPR 2009 PDF on `image-net.org`.
 - [ ] `starting-a-new-bank.html` — the OCC de novo chartering link (redirects scripts to the home
@@ -136,8 +142,8 @@ Ranked by how much the existing pages already point at each (editorial review, `
 
 ## Checker ideas
 
-- [ ] `--online`: report lifecycle notices in the page text; read the README of GitHub links; report
-  the same title at two addresses (`RULE-02` to `RULE-04`, 2026-12-28 review).
+- [x] `--online` lists retirement and renaming notices, READMEs included; `--report` lists one title
+  at two addresses and superlatives per page — done 2026-12-28 (`RULE-02` to `RULE-04`).
 - [x] "One moment, please..." titles are a bot wall; HTTPS probe for `http://` links; a
   staleness report; warnings for meta refreshes and tiny title-less pages — done 2026-12-16
   (`TOOL-01`, `-07`, `-08`, `-09`).
