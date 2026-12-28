@@ -57,11 +57,15 @@ a number with no check behind it is a rule that drifts:
   - cross-link rows not in landing-page order;
   - a section over 15 rows, or a page over 60 external rows — unless the
     owner has raised that page's ceiling in CEILING_EXCEPTIONS;
+  - a Videos or Articles row whose source line gives neither a year nor one of
+    the four words that explain why there is none (maintained, ongoing, annual,
+    undated);
   - a landing card with more than 80 tag words.
 
 Reports (`--report`) list things worth a look that are not errors: the same
 URL as a row on more than one page (and whether its level or title differ),
-search-tag words that never appear on the page they lead to, and a staleness
+the same title at two addresses on two pages, how many notes on each page lean
+on a superlative, search-tag words that never appear on the page they lead to, and a staleness
 list — pages by date, rows tied to a course term or a dated URL, and notes
 whose wording dates them ("is due in", "was offline", "check whether"); and
 each raised ceiling with how much of it the page uses.
@@ -85,6 +89,11 @@ shell or soft-404); a refresh that reloads the same page is a bot challenge
 and those that work are listed so the link can be upgraded.
 YouTube links are checked through the oEmbed endpoint and GitHub repos through
 `git ls-remote`, because both hosts block scripted page requests.
+Whatever their status, pages and GitHub READMEs that announce their own end or a
+new name near the top ("no longer maintained", "will be discontinued", "is now
+called") are listed under NOTICES: a link can answer 200 long after the thing it
+points at has been retired. Client-rendered pages can hide such a notice, so a
+commercial product still needs a search at each refresh.
 
 Exit code is 0 when everything passes, 1 otherwise — handy for CI later.
 """
@@ -742,7 +751,13 @@ WARNING_RULES = {
     "order": "cross-link rows not in landing-page order",
     "size": f"section over {SECTION_MAX_ROWS} rows, or page over {PAGE_MAX_ROWS} external rows (or a raised ceiling)",
     "tags": f"landing card with more than {TAGS_MAX_WORDS} tag words",
+    "date": "Videos or Articles row with no year (or: maintained, ongoing, annual, undated) in its source line",
 }
+
+# Sections whose rows must be dated: a talk or a post is a snapshot, and its age is the
+# first thing a reader needs. Rows that are not snapshots say so in one of four words.
+DATED_SECTIONS = {SECTIONS[2], SECTIONS[3]}
+SOURCE_DATE_RE = re.compile(r"(?<!\d)(?:1[5-9]|20)\d{2}(?!\d)|\b(?:maintained|ongoing|annual|undated)\b", re.I)
 
 
 @dataclass
@@ -782,6 +797,8 @@ def page_warnings(name: str, page: Page, card_order: list[str]) -> list[Warning_
             out.append(Warning_(where, "pill", f"Tools row {it.title!r} carries a level pill"))
         elif it.section != TOOLS and it.level is None:
             out.append(Warning_(where, "pill", f"{it.title!r} has no level pill"))
+        if it.section in DATED_SECTIONS and not SOURCE_DATE_RE.search(it.source):
+            out.append(Warning_(where, "date", f"{it.title!r} has no year in its source line"))
 
     # Size: a soft ceiling, set at what the largest good pages already are, and
     # raised only where the owner has granted a page more room.
@@ -869,6 +886,46 @@ def duplicate_rows(pages: dict[str, Page]) -> list[str]:
     return lines
 
 
+def duplicate_titles(pages: dict[str, Page]) -> list[str]:
+    """Report lines for one title listed on two pages at two different addresses.
+
+    The same paper can be a row twice — once at the journal, once as a free copy — and
+    `duplicate_rows`, which compares URLs, cannot see it. Text in brackets (an edition, an
+    acronym) is ignored; very short titles are skipped because they repeat by chance.
+    """
+    by_title: dict[str, list[tuple[str, Item]]] = {}
+    for name, page in pages.items():
+        for it in page.items:
+            key = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", "", it.title).lower()))
+            if is_external(it.href) and len(key) > 12:
+                by_title.setdefault(key, []).append((name, it))
+    lines: list[str] = []
+    for rows in by_title.values():
+        if len({n for n, _ in rows}) > 1 and len({it.href.rstrip("/") for _, it in rows}) > 1:
+            lines.append(f"  {rows[0][1].title}")
+            lines += [f"      {name:<52} {it.level or '-':<13} {it.href}" for name, it in rows]
+    return lines
+
+
+# "The best", "the clearest", "the most cited": useful once a page, noise in every other note.
+SUPERLATIVE_RE = re.compile(
+    r"\bthe (?:single )?(?:best|clearest|fastest|most|gentlest|standard|quickest|definitive|strongest"
+    r"|sharpest|canonical|closest|friendliest|tightest)\b",
+    re.I,
+)
+
+
+def superlative_report(pages: dict[str, Page]) -> list[str]:
+    """One line per page: how many external notes lean on a superlative, worst first."""
+    rows = []
+    for name, page in pages.items():
+        notes = [it.note for it in page.items if is_external(it.href)]
+        n = sum(1 for note in notes if SUPERLATIVE_RE.search(note))
+        if n:
+            rows.append((n / len(notes), f"  {n:3d} of {len(notes):<3d} {name}"))
+    return [line for _, line in sorted(rows, key=lambda r: -r[0])]
+
+
 def tag_report(cards: list[Card], raw: dict[str, str]) -> list[str]:
     """Report lines for search-tag words a page never mentions.
 
@@ -952,6 +1009,11 @@ def print_report(pages: dict[str, Page], cards: list[Card], raw: dict[str, str])
     dup = duplicate_rows(pages)
     print("\nSame URL as a row on more than one page (one home per resource — CLAUDE.md):")
     print("\n".join(dup) if dup else "  none")
+    titles = duplicate_titles(pages)
+    print("\nSame title at two addresses on two pages:")
+    print("\n".join(titles) if titles else "  none")
+    print("\nNotes that lean on a superlative — say why instead, when a page is refreshed:")
+    print("\n".join(superlative_report(pages)) or "  none")
     tags = tag_report(cards, raw)
     print("\nSearch-tag words that never appear on the page (synonyms are fine; check the rest):")
     print("\n".join(tags) if tags else "  none")
@@ -993,6 +1055,7 @@ class Result:
     detail: str
     pages: list[str] = field(default_factory=list)
     https_ok: bool = False  # an http:// URL that also answers over https://
+    notice: str = ""  # what the page says about its own retirement or renaming, if anything
 
 
 def title_words(text: str) -> set[str]:
@@ -1111,6 +1174,40 @@ def page_signal_problem(url: str, live_title: str, body: str, ctype: str) -> tup
     return None
 
 
+# How a page announces that it is finished, or has become something else. Every phrase
+# here is about the page or product itself; plain prose ("the firm was shut down") is not
+# matched, and only the top of the page is read, where such banners live.
+_RETIRED = r"(?:maintained|updated|supported|developed|available)"
+NOTICE_RE = re.compile(
+    rf"no longer (?:being )?(?:actively )?{_RETIRED}"
+    r"|not (?:under active development|actively (?:maintained|developed))"
+    r"|(?:will be|has been|have been|is being|is|are) (?:discontinued|deprecated|sunset|retired|archived|shut down)"
+    r"|(?:is|are) (?:shutting|winding) down"
+    r"|may be out of date|being revamped"
+    r"|is now (?:called|known as)|has been renamed|new name, same",
+    re.I,
+)
+NOTICE_CHARS = 6_000  # visible characters read from the top of a page
+
+
+def lifecycle_notice(body: str) -> str:
+    """The sentence in which a page announces its own end or new name, else ""."""
+    text = re.sub(r"<(script|style|svg|noscript)\b.*?</\1>", " ", body, flags=re.S | re.I)
+    text = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", text)).split())[:NOTICE_CHARS]
+    m = NOTICE_RE.search(text)
+    return text[max(0, m.start() - 90):m.end() + 90].strip() if m else ""
+
+
+def readme_notice(repo: str) -> str:
+    """lifecycle_notice() of a GitHub repo's README. `git ls-remote` proves only that a
+    repo exists; the README is where it says that it has been abandoned."""
+    try:
+        _, _, _, body = _fetch(f"https://raw.githubusercontent.com/{repo}/HEAD/README.md", timeout=20)
+    except (urllib.error.URLError, OSError):
+        return ""  # no README.md at the root, or a transient error: nothing to report
+    return lifecycle_notice(body[:4_000])
+
+
 def https_variant(url: str) -> str | None:
     """The https:// form of an http:// URL, or None for anything else."""
     return "https://" + url[len("http://"):] if url.startswith("http://") else None
@@ -1144,7 +1241,7 @@ def check_url(url: str, listed: tuple[str, str]) -> Result:
         except subprocess.TimeoutExpired:
             return Result(url, "ERROR", "git ls-remote timed out")
         if proc.returncode == 0:
-            return Result(url, "OK", "GitHub repo exists (git ls-remote)")
+            return Result(url, "OK", "GitHub repo exists (git ls-remote)", notice=readme_notice(repo))
         if "not found" in proc.stderr.lower():
             return Result(url, "FAIL", "GitHub repo not found")
         return Result(url, "ERROR", f"git ls-remote: {proc.stderr.strip()[:120]}")
@@ -1170,13 +1267,15 @@ def check_url(url: str, listed: tuple[str, str]) -> Result:
         return Result(url, "SKIP", f"HTTP {status} bot challenge — check in a browser")
     if not same_site(url, final):
         return Result(url, "WARN", f"redirected to another site: {final}")
+    notice = lifecycle_notice(body) if "html" in ctype else ""
     signal = page_signal_problem(url, live_title, body, ctype)
     if signal:
-        return Result(url, *signal)
+        return Result(url, *signal, notice=notice)
     title, source = listed
     if "html" in ctype and title and live_title and not titles_match(title, source, live_title):
-        return Result(url, "WARN", f"page title {live_title[:90]!r} shares little with the listed {title[:60]!r}")
-    return Result(url, "OK", live_title[:90] or ctype)
+        detail = f"page title {live_title[:90]!r} shares little with the listed {title[:60]!r}"
+        return Result(url, "WARN", detail, notice=notice)
+    return Result(url, "OK", live_title[:90] or ctype, notice=notice)
 
 
 def run_online(pages: dict[str, Page], workers: int = 8) -> int:
@@ -1226,6 +1325,11 @@ def run_online(pages: dict[str, Page], workers: int = 8) -> int:
         print(f"\nHTTPS available ({len(upgradable)}) — switch these links to https://:")
         for r in upgradable:
             print(f"  - {r.url}  [{', '.join(r.pages)}]")
+    noticed = [r for r in results if r.notice]
+    if noticed:
+        print(f"\nNOTICES ({len(noticed)}) — the page announces its own end or a new name; read it:")
+        for r in noticed:
+            print(f"  - {r.url}  [{', '.join(r.pages)}]\n      …{r.notice}…")
     print("\n" + "  ".join(f"{k}: {v}" for k, v in counts.items()))
     return counts["FAIL"]
 

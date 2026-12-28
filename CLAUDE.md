@@ -71,7 +71,10 @@ or remove a page without the owner's decision; it is listed in `BACKLOG.md` when
   `BACKLOG.md` for a browser check.
 - **Freshness.** Your own knowledge is older than today. For every row, search for what changed
   since: a newer **edition**, the current course **term**, a **rename**, a **shutdown**, a
-  **death**, a change in legal or release **status**.
+  **death**, a change in legal or release **status**. For a product or a repo, read its page and
+  README for a retirement notice, and search "<name> shut down": the link answers `200` long after
+  the thing has closed.
+- **Read the document, not its title.** Open a free copy past page one, and check who translated it.
 
 **3. Write the page** by copying `templates/topic-template.html` to `topics/<slug>.html`, filling
 every `{{PLACEHOLDER}}` and following *Page anatomy*. Remove the template's comments: topic pages
@@ -162,7 +165,12 @@ is used.
   rel="noopener"`.
 - **Source line:** `— Author(s), Publisher or Venue (Year)`. The edition goes in the title; the
   translator goes in the source line when the work is translated. A talk is `— Speaker, Event
-  (Year)`; a tool is `— Maker, what it is`. Only living documentation may omit the year.
+  (Year)`; a tool is `— Maker, what it is`. A paper keeps its full title, subtitle included.
+- **Date every video and article.** A talk or a post is a snapshot, so its source line gives a year,
+  or one word saying why there is none: `(maintained)` kept current · `(ongoing)` still being added
+  to · `(annual)` · `(undated)` no date given, or none could be verified. An encyclopedia entry takes
+  the year of its last revision: `(rev. 2024)`. The checker warns when both are missing. In other
+  sections only living documentation may omit the year.
 - **Level pill:** required on every external row except in Tools, where it is never used. Judge
   the level against this page's own prerequisites box: **Beginner** needs nothing beyond it;
   **Intermediate** assumes the page's beginner material; **Advanced** assumes working knowledge of
@@ -170,11 +178,14 @@ is used.
   pages' prerequisites differ.
 - **Note:** one or two sentences, about 35 words (the checker warns above 45). Say why this
   resource and not another — what it does better, who it suits. Do not summarise its findings; a
-  figure belongs in a note only when it is the reason to read the thing.
-- **Access:** state cost in a final short sentence, in these words — `Paid.` · `Free online; print
-  is paid.` · `Paywalled; free copy: <link>.` · `Metered paywall.` · `Free with registration.` ·
-  `First module free; the rest is paid.` Write `Free.` only where a reader would expect to pay (a
-  book, a course, a journal article), never on a blog post or a preprint.
+  figure belongs in a note only when it is the reason to read the thing. Give the reason, not the
+  superlative: "the clearest" in every third note tells a reader nothing. Mark one starting point a
+  page.
+- **Access:** if reading it costs money, or a reader would expect it to, say so in the note's last
+  sentence, in plain words. The usual forms: `Paid.` · `Free online; print is paid.` · `Paywalled;
+  free copy: <link>.` · `Metered paywall.` · `Free with registration.` · `First module free; the
+  rest is paid.` A sentence that says more is fine (`Paid; the code is free on GitHub.`). Never write
+  `Free.` on a blog post or a preprint.
 - **Note links:** a link inside a note is for a free copy, companion code or a direct successor —
   two at most. Verify it like any row.
 
@@ -248,7 +259,8 @@ Add **one card** to `#topic-grid` in `index.html`:
 - **Carry the strongest critique.** Where a topic is contested, the best case against it belongs
   on the page.
 - **Claims in notes come from the source itself** — its abstract, its own page — not from memory
-  or from coverage of it. If you're unsure a claim is correct, verify it or leave it out.
+  or from coverage of it. If you're unsure a claim is correct, verify it or leave it out. Quotation
+  marks go only around words copied from the source.
 - Tone: concise, neutral, helpful. British spelling in running prose; titles and names as
   published. Semantic headings and meaningful link text (never "click here").
 - No external CSS, JavaScript or CDNs. Everything is self-contained.
@@ -260,15 +272,17 @@ Add **one card** to `#topic-grid` in `index.html`:
 - **`uv run tests/check_site.py`** — run after every change; fast and offline. It must report no
   problems. Its docstring lists exactly what it enforces: page structure, link form, cross-link
   rows and reciprocity, landing cards.
-- **House-style warnings.** The same run counts the rules that carry a number (description and
-  note length, pills, cross-link order, section and page size, tag count). Older pages still have
+- **House-style warnings.** The same run counts the rules that can be counted (description and
+  note length, pills, dates, cross-link order, section and page size, tag count). Older pages still have
   some. A page you create or refresh must have none — list them with
   `uv run tests/check_site.py --warnings <slug>`.
-- **`--report`** lists URLs that are rows on more than one page, and tag words a page never
-  mentions. Read both for your page; they need judgement, so they are not warnings.
+- **`--report`** lists URLs and titles that are rows on more than one page, notes that lean on a
+  superlative, and tag words a page never mentions. Read them for your page; they need judgement,
+  so they are not warnings.
 - **`--online`** fetches every external URL — run it when you add or refresh resources. `FAIL` is
   dead, `ERROR` could not connect, `WARN` redirected elsewhere or the live title no longer matches,
   `SKIP` is bot-walled (check in a browser). A `WARN` is a prompt to look, not proof of a problem.
+  `NOTICES` lists pages and READMEs that announce their own end or a new name: act on every one.
   Explain every non-OK result on the page you changed in the memory file. Report findings on
   *other* pages to the user and add them to `BACKLOG.md`; do not fix them unasked.
 - **In a browser, at 1280px and 375px:** on the landing page, cards render, the count updates, an
