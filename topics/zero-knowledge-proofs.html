@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Zero-Knowledge Proofs</h1>
-      <p class="last-updated">Last updated: 2026-12-16</p>
+      <p class="last-updated">Last updated: 2026-12-28</p>
     </div>
 
     <section class="description">
@@ -30,8 +30,8 @@
         true while revealing nothing beyond its truth — not the password, not the inputs, not the
         witness. The idea is from 1985 and sat mostly in theory for thirty years. What changed is
         <em>succinctness</em>: modern constructions (<em>SNARKs</em> and <em>STARKs</em>) produce
-        proofs of a few hundred bytes that verify in milliseconds no matter how large the computation
-        being proved was.
+        short proofs that are quick to check however large the computation being proved was — a few
+        hundred bytes for the most compact SNARKs, far more for STARKs, which need no trusted setup.
       </p>
       <p>
         That property turns out to be more useful for <em>scaling</em> than for privacy. If a proof
@@ -117,6 +117,12 @@
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Folding: merge two claims into one without proving either, so long or recursive computations cost far less than proving each step. The paper behind the folding schemes in much recent recursion work.</p>
         </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://eprint.iacr.org/2024/2010" target="_blank" rel="noopener">Anonymous Credentials from ECDSA</a>
+          <span class="res-source">— Matteo Frigo &amp; abhi shelat, Google, IACR ePrint (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Prove "I am over 18" from a digital ID and reveal nothing else, using the signatures that issuers and phones already use. The anonymous-credentials half of this page's promise, now deployable: Google <a href="https://github.com/google/longfellow-zk" target="_blank" rel="noopener">open-sourced the library</a> in 2025.</p>
+        </li>
       </ul>
     </section>
 
@@ -125,13 +131,13 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://ethereum.org/zero-knowledge-proofs/" target="_blank" rel="noopener">Zero-Knowledge Proofs</a>
-          <span class="res-source">— ethereum.org</span>
+          <span class="res-source">— ethereum.org (maintained)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">What the guarantee is, what the trade-offs between SNARKs and STARKs are, and where they're actually used. The right orientation before anything heavier.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://zkintro.com/" target="_blank" rel="noopener">zkIntro</a>
-          <span class="res-source">— zkintro.com</span>
+          <span class="res-source">— zkintro.com (2023–25)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">A friendly, well-paced introduction aimed at developers, building intuition with worked examples before any algebra shows up.</p>
         </li>
@@ -173,7 +179,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.rareskills.io/post/groth16" target="_blank" rel="noopener">Groth16 Explained</a>
-          <span class="res-source">— RareSkills</span>
+          <span class="res-source">— RareSkills (2023, updated since)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Walks the whole pipeline — circuit to R1CS to QAP to the final pairing check — with the algebra written out. The best companion to Groth's paper.</p>
         </li>
@@ -185,7 +191,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://a16zfrontier.com/posts/article/zero-knowledge-canon/" target="_blank" rel="noopener">Zero Knowledge Canon</a>
-          <span class="res-source">— a16z Frontier (formerly a16z crypto)</span>
+          <span class="res-source">— a16z Frontier (2022; formerly a16z crypto)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">A large annotated reading list ordered from intuition to research frontier, with each entry's difficulty flagged. Useful as a map once you know what you're looking for.</p>
         </li>
@@ -197,19 +203,19 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=fOGdb1CTu5c" target="_blank" rel="noopener">Computer Scientist Explains One Concept in 5 Levels of Difficulty</a>
-          <span class="res-source">— Amit Sahai, WIRED</span>
+          <span class="res-source">— Amit Sahai, WIRED (2022)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">A leading cryptographer explaining zero knowledge to a child, then a teenager, then a grad student, then a peer. The best available intuition pump.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=HUs1bH85X9I" target="_blank" rel="noopener">Zero Knowledge Proofs</a>
-          <span class="res-source">— Computerphile</span>
+          <span class="res-source">— Computerphile (2017)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The classic interactive protocols — cave, graph colouring — worked through on paper. Ten minutes, and it makes the definition concrete.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://zkhack.dev/whiteboard/" target="_blank" rel="noopener">ZK Whiteboard Sessions</a>
-          <span class="res-source">— ZK Hack / Dan Boneh et al.</span>
+          <span class="res-source">— ZK Hack / Dan Boneh et al. (2022)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">A structured whiteboard series from "what is a SNARK?" through PLONK, lookup arguments and zkVMs, taught by the people who built them. Also on <a href="https://www.youtube.com/playlist?list=PLj80z0cJm8QErn3akRcqvxUsyXWC81OGq" target="_blank" rel="noopener">YouTube</a>.</p>
         </li>

@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Ethereum and Smart Contracts</h1>
-      <p class="last-updated">Last updated: 2026-12-16</p>
+      <p class="last-updated">Last updated: 2026-12-28</p>
     </div>
 
     <section class="description">
@@ -118,21 +118,21 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://ethereum.org/developers/docs/smart-contracts/" target="_blank" rel="noopener">Introduction to Smart Contracts</a>
-          <span class="res-source">— ethereum.org</span>
+          <span class="res-source">— ethereum.org (maintained)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">What a contract is, what it can and can't do, and the limitations people usually discover the hard way — no randomness, no scheduled execution, no outside data.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://fravoll.github.io/solidity-patterns/" target="_blank" rel="noopener">Solidity Patterns</a>
-          <span class="res-source">— Franz Volland</span>
+          <span class="res-source">— Franz Volland (undated)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">A catalogue of the standard idioms — checks-effects-interactions, pull payments, guard checks — each with rationale and sample code. Short and high value per page.</p>
+          <p class="resource-note">A catalogue of the standard idioms — checks-effects-interactions, pull payments, guard checks — each with its rationale. No longer maintained, and its author warns that parts are out of date: read it for the reasoning, and take working code from OpenZeppelin, below.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://consensysdiligence.github.io/smart-contract-best-practices/" target="_blank" rel="noopener">Smart Contract Best Practices</a>
-          <span class="res-source">— Consensys Diligence</span>
+          <a class="res-title" href="https://scsfg.io/" target="_blank" rel="noopener">Smart Contract Security Field Guide</a>
+          <span class="res-source">— Dominik Muhs, scsfg.io (maintained)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The long-running practitioner guide to known attacks and defensive patterns, maintained by a team that audits for a living.</p>
+          <p class="resource-note">Known attacks for auditors and defensive practice for developers, each explained with code, by a former Consensys Diligence auditor. The recommended successor to Consensys's <a href="https://consensysdiligence.github.io/smart-contract-best-practices/" target="_blank" rel="noopener">Smart Contract Best Practices</a>, which is no longer maintained.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://blog.ethereum.org/2016/06/17/critical-update-re-dao-vulnerability" target="_blank" rel="noopener">CRITICAL UPDATE Re: DAO Vulnerability</a>
@@ -148,13 +148,13 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://ethereum.org/roadmap/account-abstraction/" target="_blank" rel="noopener">Account abstraction</a>
-          <span class="res-source">— ethereum.org</span>
+          <span class="res-source">— ethereum.org (maintained)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Why accounts controlled by a single private key are the weak point, and the two routes to smart-contract wallets: <a href="https://eips.ethereum.org/EIPS/eip-4337" target="_blank" rel="noopener">ERC-4337</a>'s parallel transaction system and <a href="https://eips.ethereum.org/EIPS/eip-7702" target="_blank" rel="noopener">EIP-7702</a>, which shipped in the 2025 Pectra upgrade.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://samczsun.com/" target="_blank" rel="noopener">samczsun's blog</a>
-          <span class="res-source">— samczsun</span>
+          <span class="res-source">— samczsun (ongoing)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">First-hand write-ups of real vulnerabilities found and disclosed, with the reasoning shown. The closest thing to watching an expert think about contract security.</p>
         </li>
@@ -172,13 +172,13 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=ZE2HxTmxfrI" target="_blank" rel="noopener">Smart contracts — Simply Explained</a>
-          <span class="res-source">— Simply Explained</span>
+          <span class="res-source">— Simply Explained (2017)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Five minutes, no jargon, no token pitch. The right thing to send someone who has heard the phrase and wants to know what it actually means.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=pWGLtjG-F5c" target="_blank" rel="noopener">Code Is Law? Smart Contracts Explained</a>
-          <span class="res-source">— Finematics</span>
+          <span class="res-source">— Finematics (2020)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Covers the mechanics and then the uncomfortable part — what "code is law" meant in practice when The DAO was drained and the chain forked anyway.</p>
         </li>
@@ -257,7 +257,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.evm.codes/" target="_blank" rel="noopener">evm.codes</a>
-          <span class="res-source">— Smlxl, interactive opcode reference</span>
+          <span class="res-source">— Dune, interactive opcode reference</span>
           <p class="resource-note">An interactive opcode reference with gas costs and a playground that steps through execution. Indispensable once you're reading bytecode or writing assembly.</p>
         </li>
         <li class="resource-item">
@@ -283,10 +283,10 @@
           <p class="resource-note">Program-analysis-driven security guidance from a serious audit firm — fuzzing with Echidna, symbolic execution, and how to actually run a review.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://owasp.org/www-project-smart-contract-top-10/" target="_blank" rel="noopener">OWASP Smart Contract Top 10</a>
-          <span class="res-source">— OWASP (2025)</span>
+          <a class="res-title" href="https://scs.owasp.org/sctop10/" target="_blank" rel="noopener">OWASP Smart Contract Top 10</a>
+          <span class="res-source">— OWASP (2026)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The maintained ranking of vulnerability classes — access control, oracle manipulation, logic errors, reentrancy and the rest — with examples and mitigations. It supersedes the older <a href="https://swcregistry.io/" target="_blank" rel="noopener">SWC Registry</a>, which is no longer expanded.</p>
+          <p class="resource-note">The maintained ranking of vulnerability classes — access control, business logic, oracle manipulation, flash loans and the rest — with examples and mitigations. It supersedes the older <a href="https://swcregistry.io/" target="_blank" rel="noopener">SWC Registry</a>, which is no longer expanded.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://ethereum.org/ethereum-forks/" target="_blank" rel="noopener">Timeline of all Ethereum forks</a>
