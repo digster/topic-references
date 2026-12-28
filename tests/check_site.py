@@ -1177,14 +1177,14 @@ def page_signal_problem(url: str, live_title: str, body: str, ctype: str) -> tup
 # How a page announces that it is finished, or has become something else. Every phrase
 # here is about the page or product itself; plain prose ("the firm was shut down") is not
 # matched, and only the top of the page is read, where such banners live.
-_RETIRED = r"(?:maintained|updated|supported|developed|available)"
+_RETIRED = r"(?:maintained|updated|supported|developed)"
 NOTICE_RE = re.compile(
     rf"no longer (?:being )?(?:actively )?{_RETIRED}"
     r"|not (?:under active development|actively (?:maintained|developed))"
     r"|(?:will be|has been|have been|is being|is|are) (?:discontinued|deprecated|sunset|retired|archived|shut down)"
     r"|(?:is|are) (?:shutting|winding) down"
     r"|may be out of date|being revamped"
-    r"|is now (?:called|known as)|has been renamed|new name, same",
+    r"|(?<!what )is now (?:called|known as)|has been renamed|new name, same",
     re.I,
 )
 NOTICE_CHARS = 6_000  # visible characters read from the top of a page
@@ -1192,7 +1192,7 @@ NOTICE_CHARS = 6_000  # visible characters read from the top of a page
 
 def lifecycle_notice(body: str) -> str:
     """The sentence in which a page announces its own end or new name, else ""."""
-    text = re.sub(r"<(script|style|svg|noscript)\b.*?</\1>", " ", body, flags=re.S | re.I)
+    text = re.sub(r"<(script|style|svg|noscript)\b.*?</\1>", " ", strip_comments(body), flags=re.S | re.I)
     text = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", text)).split())[:NOTICE_CHARS]
     m = NOTICE_RE.search(text)
     return text[max(0, m.start() - 90):m.end() + 90].strip() if m else ""

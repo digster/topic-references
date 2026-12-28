@@ -282,7 +282,8 @@ Add **one card** to `#topic-grid` in `index.html`:
 - **`--online`** fetches every external URL — run it when you add or refresh resources. `FAIL` is
   dead, `ERROR` could not connect, `WARN` redirected elsewhere or the live title no longer matches,
   `SKIP` is bot-walled (check in a browser). A `WARN` is a prompt to look, not proof of a problem.
-  `NOTICES` lists pages and READMEs that announce their own end or a new name: act on every one.
+  `NOTICES` lists pages and READMEs that announce their own end or a new name: act on each one that
+  the row's note does not already mention.
   Explain every non-OK result on the page you changed in the memory file. Report findings on
   *other* pages to the user and add them to `BACKLOG.md`; do not fix them unasked.
 - **In a browser, at 1280px and 375px:** on the landing page, cards render, the count updates, an

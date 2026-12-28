@@ -516,6 +516,11 @@ class OnlineHelpers(unittest.TestCase):
         self.assertEqual(f("<p>The institute was closed by the Gestapo in 1933. Rollups are now cheap.</p>"), "")
         self.assertEqual(f("<script>var s = 'no longer maintained';</script><p>Fine.</p>"), "")
         self.assertEqual(f("<p>" + "word " * cs.NOTICE_CHARS + "no longer maintained</p>"), "")
+        # False alarms from the first full sweep: an encyclopedia's phrasing, an HTML comment
+        # about a CSS library, and an interface string for a removed forum post.
+        self.assertEqual(f("<p>Turing proposed what is now known as the Turing Test.</p>"), "")
+        self.assertEqual(f("<!-- <p>The layout classes are deprecated</p> --><p>GAN Lab</p>"), "")
+        self.assertEqual(f("<p>This item is no longer available</p>"), "")
 
     def test_https_variant(self) -> None:
         self.assertEqual(cs.https_variant("http://example.org/a?b=1"), "https://example.org/a?b=1")
