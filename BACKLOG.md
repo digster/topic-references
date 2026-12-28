@@ -22,6 +22,9 @@ file points at them instead of copying them.
   the owner raises a page's ceiling in `CEILING_EXCEPTIONS` (`tests/check_site.py`), with a reason.
   Generative AI is the first: 75 rows a page, 30 in Papers, where its audio, video and 3D papers
   are back. Other pages near a ceiling are not candidates unless the same test applies.
+- [ ] **Two `CLAUDE.md` rules nothing counts** (`RULE-01` in the 2026-12-28 review): a year in every
+  source line, and fixed wording for cost. Enforce or relax each? Reviewer's view: enforce the year
+  on videos and articles; relax the cost wording.
 - [ ] **Two links fail every sweep** for known reasons — the Sokal page on `physics.nyu.edu`
   (certificate chain) and the ImageNet PDF on `image-net.org`. Replace them with equivalents that
   verify, or accept them as standing exceptions (`SITE-17`).
@@ -43,19 +46,26 @@ and, where it has a number, one constant in `tests/check_site.py`.
 
 ## Open feedback documents
 
+- [ ] `feedback/2026-12-28-content-review.md` — a fact-check of the notes against their sources: 45
+  items, none acted on yet. Start with its *Do these first* table; `OLD-01` has a deadline.
 - [x] `feedback/2026-12-15-editorial-review.md` — acted on 2026-12-16 (its *Revision 3* section
   has the summary). Everything it leaves open is listed in this file.
 - [x] `feedback/2026-12-15-claude-md-review.md` — every item applied on 2026-12-15.
 
 ## House-style debt
 
-None: `uv run tests/check_site.py` reported 0 warnings on 2026-12-16 (158 when the limits were
+None among the rules the checker counts: `uv run tests/check_site.py` reported 0 warnings on 2026-12-16 (158 when the limits were
 introduced). Keep it at zero — a page you add or refresh must come out clean.
 
 ## Calendar — dated items not yet due
 
-From the editorial review's Part B. Each needs a look on or after its date.
+From the editorial review's Part B, and the 2026-12-28 content review. Each needs a look on or after
+its date.
 
+- [ ] **By 2027-01-08** — World Models page: Marble is discontinued that day; replace the row with its
+  successor, Atlas (`OLD-01`).
+- [ ] **After 2027-01-03** — Blockchain page: the CLARITY Act lapses when the Congress ends; recheck
+  the MiCA note's "no market-structure law".
 - [ ] **After 2026-12-31** — LLM page: Simon Willison's "2025: The year in LLMs"; replace or pair
   it with his 2026 review once published (`CAL-01`).
 - [ ] **After 2027-01-05** — GA/GP page: *Algorithms for Optimization* 2nd ed. is out; update
@@ -70,8 +80,8 @@ From the editorial review's Part B. Each needs a look on or after its date.
 
 ## Leads not yet checked
 
-- [ ] World Models: Marble's pricing ("paid plans start at $20 a month") — the docs no longer
-  show it (`CAL-07`).
+- [x] ~~World Models: Marble's pricing (`CAL-07`).~~ Moot: the product closes on 8 January 2027
+  (calendar, above).
 - [ ] Bank page: "the RBI still licenses no standalone neobanks" (`CAL-07`).
 - [ ] ZK page: do the RISC Zero and SP1 notes still describe each project fairly (`ZK-05`)?
 - [ ] Source-line years for *The MoonMath Manual* and *Open Data Structures* — neither site
@@ -97,8 +107,8 @@ Links that cannot be verified from a cloud session.
 - [ ] `deep-learning.html` — an author-hosted copy of the LSTM paper to replace the CMU course
   copy at a semester-scoped URL (`DL-04`); JKU's server was unreachable from here.
 - [ ] `data-structures-and-algorithms.html` — Runestone's *Problem Solving with Algorithms and Data
-  Structures using Python* as a free interactive on-ramp (`DSA-03`); bot-walled from here. Also a
-  free copy of Dijkstra (1959): OpenAlex lists TU/e's repository, which refuses scripts.
+  Structures using Python* as a free interactive on-ramp (`DSA-03`); bot-walled from here. (The
+  free copy of Dijkstra (1959) is settled: CWI hosts it, `FREE-04`.)
 - [ ] `critical-theory.html`, `structuralism-and-post-structuralism.html` — can the five JSTOR
   articles be read free with a personal JSTOR account? If so, say "Free with registration."
   (`SITE-11`).
@@ -126,6 +136,8 @@ Ranked by how much the existing pages already point at each (editorial review, `
 
 ## Checker ideas
 
+- [ ] `--online`: report lifecycle notices in the page text; read the README of GitHub links; report
+  the same title at two addresses (`RULE-02` to `RULE-04`, 2026-12-28 review).
 - [x] "One moment, please..." titles are a bot wall; HTTPS probe for `http://` links; a
   staleness report; warnings for meta refreshes and tiny title-less pages — done 2026-12-16
   (`TOOL-01`, `-07`, `-08`, `-09`).

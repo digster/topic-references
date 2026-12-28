@@ -69,6 +69,17 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   Crossref (`https://api.crossref.org/works/<doi>`), which returns title, journal, volume and
   pages without touching the bot-walled publisher.
 
+- **A living page can announce its own death.** Four rows passed every sweep in December 2026 while
+  the product was closing or gone: Marble (the notice is only in its docs), Tally (now Cactus),
+  Anthropic's prompt tutorial (a banner in the README) and Solidity Patterns (a line on its home
+  page). For any tool, product or tutorial, read the page and the README, and search "<name> shut
+  down" at each refresh.
+- **The right title on the wrong document.** A PDF named `1966-StructureSignAndPlay.pdf`, headed with
+  the essay's full citation, was a reader's bullet-point notes on Derrida's essay plus a licence.
+  Read past page one of any free copy, and check for a translator's credit at the end.
+- **Quotation marks need the source open.** A famous line was quoted from memory with one word wrong
+  ("tiny" for "small"). Copy quotations from the document, never from recall.
+
 ## Verifying through bot walls, without disabling TLS
 
 - **YouTube** rate-limits page loads; use `https://www.youtube.com/oembed?format=json&url=…`,
