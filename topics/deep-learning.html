@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Deep Learning</h1>
-      <p class="last-updated">Last updated: 2026-12-16</p>
+      <p class="last-updated">Last updated: 2026-12-28</p>
     </div>
 
     <section class="description">
@@ -34,8 +34,9 @@
         rule applied in reverse — to work out how each weight should move, and take a small step.
       </p>
       <p>
-        The ideas are old — backprop was published in 1986, convolutional nets in 1998 — but the
-        field became inevitable in 2012, when a GPU-trained network halved the ImageNet error rate.
+        The ideas are old — backpropagation reached a wide audience in 1986, and convolutional
+        networks trained with it date from 1989 — but the field became inevitable in 2012, when a
+        GPU-trained network cut the ImageNet error rate by about two-fifths.
         That recipe of depth, data and compute has since absorbed vision, speech, language, protein
         folding and image generation. This page runs from the fundamentals through convolutional and
         recurrent networks to the attention-based architectures that replaced them; the sibling
@@ -102,7 +103,7 @@
           <a class="res-title" href="https://www.manning.com/books/deep-learning-with-python-third-edition" target="_blank" rel="noopener">Deep Learning with Python (3rd ed.)</a>
           <span class="res-source">— François Chollet &amp; Matthew Watson, Manning (2025)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">Paid, and worth it: Keras's creator on how to actually build things, now covering Keras 3 across PyTorch and JAX plus generative models. Strong on judgement, not just syntax.</p>
+          <p class="resource-note">Keras's creator on how to actually build things, now covering Keras 3 across PyTorch and JAX plus generative models. Strong on judgement, not just syntax. <a href="https://deeplearningwithpython.io/" target="_blank" rel="noopener">Free online</a>; print is paid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.deeplearningbook.org/" target="_blank" rel="noopener">Deep Learning</a>
@@ -132,7 +133,7 @@
           <a class="res-title" href="http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf" target="_blank" rel="noopener">Gradient-Based Learning Applied to Document Recognition</a>
           <span class="res-source">— LeCun, Bottou, Bengio &amp; Haffner, Proceedings of the IEEE (1998)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">LeNet-5, and the paper that established convolution, pooling and weight sharing as the way to handle images. It was reading cheques commercially fourteen years before ImageNet. HTTP-only host.</p>
+          <p class="resource-note">LeNet-5, and the paper that established convolution, pooling and weight sharing as the way to handle images. It was reading cheques commercially fourteen years before AlexNet. HTTP-only host.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener">ImageNet Classification with Deep Convolutional Neural Networks</a>
@@ -153,7 +154,7 @@
           <p class="resource-note">The optimiser behind most training runs — in practice its <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">AdamW</a> variant, which decouples weight decay. Read it once so the defaults (β₁, β₂, ε) stop being magic numbers.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1502.03167" target="_blank" rel="noopener">Batch Normalization</a>
+          <a class="res-title" href="https://arxiv.org/abs/1502.03167" target="_blank" rel="noopener">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>
           <span class="res-source">— Sergey Ioffe &amp; Christian Szegedy, ICML (2015)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Made deep networks trainable at higher learning rates and turned normalisation into a standard layer. The paper's own explanation has since been challenged — the technique works regardless.</p>
@@ -250,21 +251,21 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank" rel="noopener">Neural networks</a>
-          <span class="res-source">— 3Blue1Brown</span>
+          <span class="res-source">— 3Blue1Brown (from 2017)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Start here. Grant Sanderson animates what a layer does, what gradient descent is searching, and what backprop is really computing — the visual intuition every other resource assumes you already have.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI" target="_blank" rel="noopener">MIT 6.S191: Introduction to Deep Learning</a>
-          <span class="res-source">— Alexander Amini &amp; Ava Amini, MIT</span>
+          <span class="res-source">— Alexander Amini &amp; Ava Amini, MIT (annual; 2026 edition)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">MIT's intensive bootcamp, re-recorded every year and posted free — so the material stays current in a way most university lecture series don't. Labs at <a href="https://introtodeeplearning.com/" target="_blank" rel="noopener">introtodeeplearning.com</a>.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb" target="_blank" rel="noopener">Stanford CS230: Deep Learning</a>
-          <span class="res-source">— Andrew Ng &amp; Kian Katanforoosh, Stanford (Autumn 2018)</span>
+          <a class="res-title" href="https://www.youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X" target="_blank" rel="noopener">Stanford CS230: Deep Learning</a>
+          <span class="res-source">— Andrew Ng &amp; Kian Katanforoosh, Stanford (Autumn 2025)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The free lecture recordings for Stanford's deep learning course. Strongest on the part courses usually skip: how to structure a project, diagnose a bad model, and choose what to try next.</p>
+          <p class="resource-note">Strong on the part courses usually skip — running a project end to end, strategy, looking inside your model — and now also on agents and retrieval. For more on the fundamentals, see the <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb" target="_blank" rel="noopener">2018 recordings</a>.</p>
         </li>
       </ul>
     </section>
@@ -282,7 +283,7 @@
           <a class="res-title" href="https://www.coursera.org/specializations/deep-learning" target="_blank" rel="noopener">Deep Learning Specialization</a>
           <span class="res-source">— Andrew Ng, DeepLearning.AI on Coursera</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">Five courses, bottom-up, building the fundamentals by hand before reaching for a framework. The CS230 recordings above cover much of the same ground free. First module free; the rest is paid, with financial aid.</p>
+          <p class="resource-note">Five courses, bottom-up, building the fundamentals by hand before reaching for a framework. CS230, above, is taught alongside it. First module free; the rest is paid, with financial aid.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Neural Networks: Zero to Hero</a>
@@ -358,7 +359,7 @@
           <p class="resource-note">Free, and the accumulated hyperparameter judgement that normally takes years to acquire — search strategy, batch size, when a result is real and when it's noise.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1803.03635" target="_blank" rel="noopener">The Lottery Ticket Hypothesis</a>
+          <a class="res-title" href="https://arxiv.org/abs/1803.03635" target="_blank" rel="noopener">The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks</a>
           <span class="res-source">— Jonathan Frankle &amp; Michael Carbin, ICLR (2019)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Dense networks contain small subnetworks that train to the same accuracy alone — if you know the initialisation. A good entry point into pruning, sparsity and why over-parameterisation helps.</p>

@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Layer 2 and Scaling</h1>
-      <p class="last-updated">Last updated: 2026-12-16</p>
+      <p class="last-updated">Last updated: 2026-12-28</p>
     </div>
 
     <section class="description">
@@ -35,12 +35,14 @@
         nothing to challenge.
       </p>
       <p>
-        This is where Ethereum's roadmap went: since 2020 the base layer has been optimised as a
-        settlement and data-availability layer for rollups, with EIP-4844's blobs cutting L2 costs
-        by orders of magnitude in 2024 and PeerDAS (December 2025) letting nodes sample blob data
-        rather than download it all. It matters because it decides where applications are deployed,
-        what a transaction costs, and — through sequencers, upgrade keys and escape hatches — how
-        much of the security story is real.
+        This is where Ethereum's roadmap went from 2020: the base layer became a settlement and
+        data-availability layer for rollups, with EIP-4844's blobs cutting L2 costs by orders of
+        magnitude in 2024 and PeerDAS (December 2025) letting nodes sample blob data rather than
+        download it all. The plan is now contested: in February 2026 Vitalik Buterin, who proposed
+        it, wrote that its original form "no longer makes sense", because L2s had decentralised
+        slowly while the base layer was scaling itself. What is at stake is where applications run,
+        what they cost, and — through sequencers, upgrade keys and escape hatches — how much of the
+        security story is real.
       </p>
 
       <div class="prereq">
@@ -80,7 +82,7 @@
           <a class="res-title" href="https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698" target="_blank" rel="noopener">A rollup-centric ethereum roadmap</a>
           <span class="res-source">— Vitalik Buterin, Ethereum Magicians (2020)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The forum post that redirected the entire protocol roadmap away from execution sharding. Short, and everything since follows from it.</p>
+          <p class="resource-note">The forum post that redirected the protocol roadmap away from execution sharding. Read it with his <a href="https://www.theblock.co/news/ecosystems/2026-02-03-vitalik-buterin-reevaluates-rollup-centric-roadmap-arguing-l2s-decentralized-far-slower-while-ethereum-base-layer-advanced-388285" target="_blank" rel="noopener">change of course</a> in February 2026: "the original vision of L2s and their role in Ethereum no longer makes sense, and we need a new path".</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://eips.ethereum.org/EIPS/eip-4844" target="_blank" rel="noopener">EIP-4844: Shard Blob Transactions</a>
@@ -116,7 +118,7 @@
           <a class="res-title" href="https://arxiv.org/abs/1908.04756" target="_blank" rel="noopener">A scalable verification solution for blockchains</a>
           <span class="res-source">— Jason Teutsch &amp; Christian Reitwießner (2019)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">The TrueBit paper, where interactive dispute resolution — bisecting a disagreement down to a single step — was worked out. Every optimistic rollup's fraud proof is a descendant.</p>
+          <p class="resource-note">The TrueBit paper, where interactive dispute resolution — bisecting a disagreement down to a single step — was worked out. The interactive fraud proofs that optimistic rollups use descend from it.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2404.10491" target="_blank" rel="noopener">BoLD: Fast and Cheap Dispute Resolution</a>
@@ -150,7 +152,7 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://ethereum.org/layer-2/" target="_blank" rel="noopener">Layer 2</a>
-          <span class="res-source">— ethereum.org</span>
+          <span class="res-source">— ethereum.org (maintained)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The user-facing version: what an L2 is, what bridging means, and what you're actually trusting when you move funds onto one.</p>
         </li>
@@ -162,7 +164,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://finematics.com/rollups-explained/" target="_blank" rel="noopener">Rollups — The Ultimate Ethereum Scaling Solution</a>
-          <span class="res-source">— Finematics</span>
+          <span class="res-source">— Finematics (2021)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The friendlier walkthrough of the same material, with diagrams. Good to read before Vitalik's piece if the gas arithmetic there is heavy going.</p>
         </li>
@@ -206,7 +208,7 @@
           <a class="res-title" href="https://www.youtube.com/watch?v=BWvThjrjTmw" target="_blank" rel="noopener">Ethereum (Roadmap) in 30min</a>
           <span class="res-source">— Vitalik Buterin, Devconnect (2025)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
-          <p class="resource-note">The current state of the scaling roadmap straight from the source — what shipped, what blobs changed, and which parts of the L2 security story are still incomplete.</p>
+          <p class="resource-note">The scaling roadmap as its author saw it in late 2025, months before he rethought it — what had shipped, what blobs changed, and which parts of the L2 security story are still incomplete.</p>
         </li>
       </ul>
     </section>

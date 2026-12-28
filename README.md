@@ -67,7 +67,7 @@ not required to view the site:
 uv run tests/check_site.py                   # fast, offline: structure, plus a warning count
 uv run tests/check_site.py --warnings        # list every house-style warning
 uv run tests/check_site.py --warnings world  # ... only for pages whose name contains "world"
-uv run tests/check_site.py --report          # duplicate rows, unused tags, stale dates, raised ceilings
+uv run tests/check_site.py --report          # duplicates, superlatives, unused tags, stale dates, raised ceilings
 uv run tests/check_site.py --online          # also fetch every external link (a few minutes)
 uv run tests/test_check_site.py              # self-tests for the checker itself
 ```
@@ -76,10 +76,12 @@ The offline run has two tiers. **Problems** fail the run: a page missing from `i
 reverse, a section out of order, a jump list that doesn't match the page's sections, an unfilled
 placeholder, a row with no source or note, an external link that does not open in a new tab, a
 cross-link that is malformed or not answered by the other page. **Warnings** never fail it: they
-count the house-style limits — description and note length, level pills, cross-link order, page
-size, tag count — so you can see where a page has drifted. `--online` additionally reports links
-that are dead, redirected to another site, or now showing a page whose title no longer matches the
-resource, and lists the hosts that block scripts so you can check them in a browser.
+count the house-style limits — description and note length, level pills, undated videos and
+articles, cross-link order, page size, tag count — so you can see where a page has drifted.
+`--online` additionally reports links that are dead, redirected to another site, or now showing a
+page whose title no longer matches the resource, and lists the hosts that block scripts so you can
+check them in a browser. It also lists **notices**: pages and GitHub READMEs that say the thing is
+retired or renamed, which a working link otherwise hides.
 
 ## Deploy to GitHub Pages
 

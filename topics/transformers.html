@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Transformers</h1>
-      <p class="last-updated">Last updated: 2026-12-16</p>
+      <p class="last-updated">Last updated: 2026-12-28</p>
     </div>
 
     <section class="description">
@@ -36,7 +36,8 @@
         Transformers are the backbone of essentially every modern large language model, and they
         have spread well past text into vision, audio, code and protein structure. The core idea has
         barely changed since 2017, but the working architecture has: rotary position embeddings,
-        mixture-of-experts layers, and IO-aware attention kernels are all standard now. This page
+        mixture-of-experts layers, keys and values that heads share, and IO-aware attention kernels
+        are all standard now. This page
         follows that arc — get the mechanism first, then see what a 2026 model actually does
         differently.
       </p>
@@ -93,7 +94,7 @@
           <p class="resource-note">The paper that introduced the Transformer. Short, and much easier once you have the intuition from the explainers below.</p>
         </li>
         <li class="resource-item">
-          <a class="res-title" href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">BERT: Pre-training of Deep Bidirectional Transformers</a>
+          <a class="res-title" href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>
           <span class="res-source">— Devlin et al., NAACL (2019)</span>
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">The encoder branch of the family, and the paper that established pre-train-then-fine-tune as the default recipe. Still the right model class for embeddings and classification.</p>
@@ -134,6 +135,18 @@
           <span class="level" data-level="advanced">Advanced</span>
           <p class="resource-note">Same attention, reorganised around the GPU memory hierarchy. The clearest example of how hardware-aware engineering, not new maths, unlocked long contexts.</p>
         </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a>
+          <span class="res-source">— Ainslie et al., Google, EMNLP (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Let groups of query heads share one set of keys and values: the cache shrinks and generation speeds up, with little loss of quality. Raschka's comparison, below, calls it the new standard replacement for multi-head attention.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">DeepSeek-V3 Technical Report</a>
+          <span class="res-source">— DeepSeek-AI (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The pieces above in one large open model: 671B parameters with 37B active per token, and latent attention that compresses the cache. Read it for how a recent architecture is put together, not only described.</p>
+        </li>
       </ul>
     </section>
 
@@ -142,9 +155,9 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer</a>
-          <span class="res-source">— Jay Alammar</span>
+          <span class="res-source">— Jay Alammar (2018)</span>
           <span class="level" data-level="beginner">Beginner</span>
-          <p class="resource-note">The most-read visual walkthrough of the architecture, and still the best first thing to read.</p>
+          <p class="resource-note">Start here: a picture-by-picture walk through the architecture, with no more maths than it needs.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://lilianweng.github.io/posts/2018-06-24-attention/" target="_blank" rel="noopener">Attention? Attention!</a>
@@ -154,13 +167,13 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://peterbloem.nl/blog/transformers" target="_blank" rel="noopener">Transformers from Scratch</a>
-          <span class="res-source">— Peter Bloem, VU Amsterdam</span>
+          <span class="res-source">— Peter Bloem, VU Amsterdam (2019)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Builds self-attention up from a plain weighted average, one honest step at a time — the explainer that makes the equations feel inevitable rather than arbitrary.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://nlp.seas.harvard.edu/annotated-transformer/" target="_blank" rel="noopener">The Annotated Transformer</a>
-          <span class="res-source">— Harvard NLP</span>
+          <span class="res-source">— Harvard NLP (2022 edition)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The original paper reproduced line by line, with a working PyTorch implementation interleaved into the text.</p>
         </li>
@@ -184,13 +197,13 @@
       <ul class="resource-list">
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank" rel="noopener">Transformers, the tech behind LLMs (Ch. 5)</a>
-          <span class="res-source">— 3Blue1Brown</span>
+          <span class="res-source">— 3Blue1Brown (2024)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">Animated tour of the whole forward pass — embeddings, attention, MLP layers, softmax — before any equations.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=eMlx5fFNoYc" target="_blank" rel="noopener">Attention in transformers, step-by-step (Ch. 6)</a>
-          <span class="res-source">— 3Blue1Brown</span>
+          <span class="res-source">— 3Blue1Brown (2024)</span>
           <span class="level" data-level="beginner">Beginner</span>
           <p class="resource-note">The companion chapter on attention itself: what queries, keys and values are actually doing, shown geometrically.</p>
         </li>
@@ -202,7 +215,7 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">Let's build GPT: from scratch, in code, spelled out</a>
-          <span class="res-source">— Andrej Karpathy</span>
+          <span class="res-source">— Andrej Karpathy (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">Two hours from empty file to a working, training GPT — type along rather than watch. Part of his <a href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener">Zero to Hero</a> course, which starts from backpropagation by hand.</p>
         </li>
@@ -247,8 +260,8 @@
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://github.com/TransformerLensOrg/TransformerLens" target="_blank" rel="noopener">TransformerLens</a>
-          <span class="res-source">— Neel Nanda and contributors, interpretability library</span>
-          <p class="resource-note">Load a few thousand open models and read or patch their internal activations mid-forward-pass. The standard toolkit for doing interpretability yourself.</p>
+          <span class="res-source">— created by Neel Nanda, maintained by Bryce Meyer &amp; Jonah Larson, interpretability library</span>
+          <p class="resource-note">Load any of thousands of open models and read or patch their internal activations mid-forward-pass: the working toolkit for doing interpretability yourself.</p>
         </li>
       </ul>
     </section>

@@ -304,6 +304,20 @@ class Warnings(unittest.TestCase):
         # A cross-link never carries a pill, and is never asked for one.
         self.assertEqual(self.rules(page(CROSS_ROW)), [])
 
+    def test_videos_and_articles_must_be_dated(self) -> None:
+        undated = EXTERNAL_ROW.replace("— Someone (2024)", "— Someone")
+        for section in (cs.SECTIONS[2], cs.SECTIONS[3]):
+            self.assertEqual(self.rules(page(undated, section=section)), ["date"])
+            # A year glued to a name counts (TED2015), and so does a word saying why there is none.
+            for source in ("— Someone, TED2015", "— Someone (rev. 2024)", "— Someone (maintained)",
+                           "— Someone (ongoing)", "— Someone (annual)", "— Someone (undated)"):
+                row = EXTERNAL_ROW.replace("— Someone (2024)", source)
+                self.assertEqual(self.rules(page(row, section=section)), [], source)
+        # Other sections hold living sites and references, and are not checked.
+        self.assertEqual(self.rules(page(undated, section=cs.SECTIONS[4])), [])
+        # A long number is not a year.
+        self.assertFalse(cs.SOURCE_DATE_RE.search("— Paper 120245"))
+
     def test_cross_link_order_follows_the_landing_page(self) -> None:
         to_c = CROSS_ROW.replace("b.html", "c.html")
         self.assertEqual(self.rules(page(CROSS_ROW + to_c)), [])
@@ -355,6 +369,22 @@ class Reports(unittest.TestCase):
         self.assertEqual(len(lines), 3)
         # A URL on one page only, or only inside a note, is not a duplicate.
         self.assertEqual(cs.duplicate_rows({"topics/a.html": pages["topics/a.html"]}), [])
+
+    def test_same_title_at_two_addresses(self) -> None:
+        row = EXTERNAL_ROW.replace("A Book", "Human-level control (2nd ed.)")
+        copy = row.replace("https://example.org/book", "https://example.net/copy.pdf").replace(" (2nd ed.)", "")
+        pages = {"topics/a.html": cs.parse_page(page(row)), "topics/b.html": cs.parse_page(page(copy))}
+        lines = cs.duplicate_titles(pages)
+        self.assertEqual(len(lines), 3)
+        self.assertIn("example.net/copy.pdf", lines[2])
+        # The same address twice is duplicate_rows' business, not this report's.
+        same = {"topics/a.html": cs.parse_page(page(row)), "topics/b.html": cs.parse_page(page(row))}
+        self.assertEqual(cs.duplicate_titles(same), [])
+
+    def test_superlatives_are_counted_per_page(self) -> None:
+        praised = EXTERNAL_ROW.replace("Good.", "The single best book there is.")
+        pages = {"topics/a.html": cs.parse_page(page(praised + CROSS_ROW)), "topics/b.html": cs.parse_page(page(EXTERNAL_ROW))}
+        self.assertEqual(cs.superlative_report(pages), ["    1 of 1   topics/a.html"])
 
     def test_staleness_report(self) -> None:
         termed = EXTERNAL_ROW.replace("https://example.org/book", "https://example.edu/cs101/fa26/")
@@ -470,6 +500,27 @@ class OnlineHelpers(unittest.TestCase):
         self.assertEqual(f(u, "", same, "text/html")[0], "SKIP")  # a challenge that reloads itself
         self.assertIsNone(f(u, "A Real Title", "<p>body</p>", "text/html"))
         self.assertIsNone(f(u, "", "%PDF", "application/pdf"))
+
+    def test_lifecycle_notices_seen_in_december_2026(self) -> None:
+        f = cs.lifecycle_notice
+        for text in (
+            "⚠ No longer maintained. This tutorial was written for models that have been retired",
+            "Please note that this resource is no longer actively maintained.",
+            "This repository is not under active development anymore",
+            "Marble and the Marble API will be discontinued on January 8, 2027.",
+            "These docs are being revamped as part of the platform transition and may be out of date.",
+            "Tally is now Cactus. New name, same platform.",
+        ):
+            self.assertTrue(f(f"<body><p>{text}</p></body>"), text)
+        # Ordinary prose, script source and text far down the page are not notices.
+        self.assertEqual(f("<p>The institute was closed by the Gestapo in 1933. Rollups are now cheap.</p>"), "")
+        self.assertEqual(f("<script>var s = 'no longer maintained';</script><p>Fine.</p>"), "")
+        self.assertEqual(f("<p>" + "word " * cs.NOTICE_CHARS + "no longer maintained</p>"), "")
+        # False alarms from the first full sweep: an encyclopedia's phrasing, an HTML comment
+        # about a CSS library, and an interface string for a removed forum post.
+        self.assertEqual(f("<p>Turing proposed what is now known as the Turing Test.</p>"), "")
+        self.assertEqual(f("<!-- <p>The layout classes are deprecated</p> --><p>GAN Lab</p>"), "")
+        self.assertEqual(f("<p>This item is no longer available</p>"), "")
 
     def test_https_variant(self) -> None:
         self.assertEqual(cs.https_variant("http://example.org/a?b=1"), "https://example.org/a?b=1")

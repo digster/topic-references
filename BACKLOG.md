@@ -28,6 +28,12 @@ file points at them instead of copying them.
 
 ### Decided on the editor's recommendation — say if any should be reversed
 
+Applied on 2026-12-28 with the content review (`RULE-01`):
+
+- Every video and article is dated: a year, or `maintained`, `ongoing`, `annual` or `undated`. The
+  checker warns (`DATED_SECTIONS` in `tests/check_site.py`).
+- The cost of a resource goes in the note's last sentence, but no longer in fixed words.
+
 Applied on 2026-12-15 when the `CLAUDE.md` review was acted on. Each is one rule in `CLAUDE.md`
 and, where it has a number, one constant in `tests/check_site.py`.
 
@@ -43,6 +49,8 @@ and, where it has a number, one constant in `tests/check_site.py`.
 
 ## Open feedback documents
 
+- [x] `feedback/2026-12-28-content-review.md` — a fact-check of the notes against their sources; all
+  45 items acted on the same day. Its *Outcome* table lists where the result differs.
 - [x] `feedback/2026-12-15-editorial-review.md` — acted on 2026-12-16 (its *Revision 3* section
   has the summary). Everything it leaves open is listed in this file.
 - [x] `feedback/2026-12-15-claude-md-review.md` — every item applied on 2026-12-15.
@@ -54,8 +62,11 @@ introduced). Keep it at zero — a page you add or refresh must come out clean.
 
 ## Calendar — dated items not yet due
 
-From the editorial review's Part B. Each needs a look on or after its date.
+From the editorial review's Part B, and the 2026-12-28 content review. Each needs a look on or after
+its date.
 
+- [ ] **After 2027-01-03** — Blockchain page: the CLARITY Act lapses when the Congress ends; recheck
+  the MiCA note's "no market-structure law".
 - [ ] **After 2026-12-31** — LLM page: Simon Willison's "2025: The year in LLMs"; replace or pair
   it with his 2026 review once published (`CAL-01`).
 - [ ] **After 2027-01-05** — GA/GP page: *Algorithms for Optimization* 2nd ed. is out; update
@@ -70,8 +81,6 @@ From the editorial review's Part B. Each needs a look on or after its date.
 
 ## Leads not yet checked
 
-- [ ] World Models: Marble's pricing ("paid plans start at $20 a month") — the docs no longer
-  show it (`CAL-07`).
 - [ ] Bank page: "the RBI still licenses no standalone neobanks" (`CAL-07`).
 - [ ] ZK page: do the RISC Zero and SP1 notes still describe each project fairly (`ZK-05`)?
 - [ ] Source-line years for *The MoonMath Manual* and *Open Data Structures* — neither site
@@ -80,10 +89,17 @@ From the editorial review's Part B. Each needs a look on or after its date.
 - [ ] Single-row Videos sections on DeFi, Layer 2, NFTs and DAOs: add one only if a strong,
   verified talk turns up (`SITE-14`).
 
+- [ ] Bank page: the Fed's payment-account proposal (May 2026) and the FDIC custodial-deposit rule are
+  both "not final as of December 2026". Recheck at the next refresh.
+- [ ] Superlatives: Machine Learning, the bank page, GA/GP and NFTs lean on them most (`--report`).
+  Reword when a page is next refreshed (`ED-05`).
+
 ## Needs a real browser
 
 Links that cannot be verified from a cloud session.
 
+- [ ] Upload years for four videos marked `undated`: Princeton's Lecture 1 (Blockchain), *Walter
+  Benjamin* by Then & Now (Critical Theory), and the Sugrue and Salmon talks (Structuralism).
 - [ ] `structuralism-and-post-structuralism.html` — JHU handle `1774.2/66902` (Derrida recordings).
 - [ ] `computer-vision.html` — the ImageNet CVPR 2009 PDF on `image-net.org`.
 - [ ] `starting-a-new-bank.html` — the OCC de novo chartering link (redirects scripts to the home
@@ -97,8 +113,8 @@ Links that cannot be verified from a cloud session.
 - [ ] `deep-learning.html` — an author-hosted copy of the LSTM paper to replace the CMU course
   copy at a semester-scoped URL (`DL-04`); JKU's server was unreachable from here.
 - [ ] `data-structures-and-algorithms.html` — Runestone's *Problem Solving with Algorithms and Data
-  Structures using Python* as a free interactive on-ramp (`DSA-03`); bot-walled from here. Also a
-  free copy of Dijkstra (1959): OpenAlex lists TU/e's repository, which refuses scripts.
+  Structures using Python* as a free interactive on-ramp (`DSA-03`); bot-walled from here. (The
+  free copy of Dijkstra (1959) is settled: CWI hosts it, `FREE-04`.)
 - [ ] `critical-theory.html`, `structuralism-and-post-structuralism.html` — can the five JSTOR
   articles be read free with a personal JSTOR account? If so, say "Free with registration."
   (`SITE-11`).
@@ -126,6 +142,8 @@ Ranked by how much the existing pages already point at each (editorial review, `
 
 ## Checker ideas
 
+- [x] `--online` lists retirement and renaming notices, READMEs included; `--report` lists one title
+  at two addresses and superlatives per page — done 2026-12-28 (`RULE-02` to `RULE-04`).
 - [x] "One moment, please..." titles are a bot wall; HTTPS probe for `http://` links; a
   staleness report; warnings for meta refreshes and tiny title-less pages — done 2026-12-16
   (`TOOL-01`, `-07`, `-08`, `-09`).

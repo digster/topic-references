@@ -795,3 +795,15 @@ decisions for the owner.
 ## 2026-12-16 — Raise the Generative AI ceiling; add an in-page jump list
 
 > Yes, raise it, and you can also add the in page jump list.
+
+---
+
+## 2026-12-28 — In-depth review of the content (feedback document only)
+
+> Do an in-depth review of the content.
+
+---
+
+## 2026-12-28 — Act on the whole content review
+
+> Okay, work on everything.
