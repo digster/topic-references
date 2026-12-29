@@ -825,3 +825,9 @@ decisions for the owner.
 ## 2026-12-29 — Raise the Robotics ceiling for the rows worth it
 
 > If things that were mentioned to be left out to be under sixty are genuinely worth it, make an exception for those(only the ones worth it).
+
+---
+
+## 2026-12-29 — Label the unverified Robotics links on the page
+
+> Also the links that block scripts, if they are worth it list them, but mention in the brackets that they could not be verified instead of adding them in the backlog(if they are really worth it).
