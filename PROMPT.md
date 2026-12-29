@@ -813,3 +813,9 @@ decisions for the owner.
 ## 2026-12-29 — Plan a Robotics topic (plan only)
 
 > plan to add a topic on robotics and wait for my word.
+
+---
+
+## 2026-12-29 — Build the Robotics page, with hardware
+
+> Yes, but also, point number 4 will be good to have.

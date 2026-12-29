@@ -75,9 +75,14 @@ its date.
   update the forks note (Ethereum), the description and Danksharding note (Layer 2), the MEV rows
   (DeFi) and the PBS mention (DAOs) once it ships (`CAL-03`).
 - [ ] **January 2027** — course terms: CS 188 (`/fa26/`, `/sp27/` already exists), CS221, CS234,
-  CS 185/285, CS224R, CS231n, CS336, Penn CIS 6280 (`CAL-04`; `--report` lists them).
+  CS 185/285, CS224R, CS231n, CS336, Penn CIS 6280 (`CAL-04`; `--report` lists them). Robotics page:
+  MIT's *Underactuated Robotics* and CMU 16-745 usually run in spring.
 - [ ] **January–February 2027** — Blockchain page: the Chainalysis crime report links the 2026
   edition; Chainalysis has no evergreen URL (`CAL-05`).
+
+- [ ] **At the next Robotics refresh** — is the printed *SLAM Handbook* out (the editors' page said
+  early 2026, still unlinked in December)? Has Hugging Face finished its Robotics Course? Is there a
+  paper for Physical Intelligence's π1?
 
 ## Leads not yet checked
 
@@ -98,6 +103,9 @@ its date.
 
 Links that cannot be verified from a cloud session.
 
+- [ ] `robotics.html` — five links scripts cannot open, each confirmed another way: Kalman (1960) at
+  ASME, *Probabilistic Robotics* at MIT Press, *Learn Robotics Programming* at Packt, the ROS 2
+  docs, and Tedrake's Stanford seminar on YouTube (`TN1M6vg4CsQ`, embedding disabled).
 - [ ] Upload years for four videos marked `undated`: Princeton's Lecture 1 (Blockchain), *Walter
   Benjamin* by Then & Now (Critical Theory), and the Sugrue and Salmon talks (Structuralism).
 - [ ] `structuralism-and-post-structuralism.html` — JHU handle `1774.2/66902` (Derrida recordings).
@@ -131,7 +139,6 @@ Links that cannot be verified from a cloud session.
 Ranked by how much the existing pages already point at each (editorial review, `NEW-01` to
 `NEW-08`).
 
-- [ ] Robotics — asked for by the owner and planned (`memory/2026-12-29.md`); waiting for the go-ahead
 - [ ] AI Safety and Alignment
 - [ ] Mechanistic Interpretability
 - [ ] Cryptography

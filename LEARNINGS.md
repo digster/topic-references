@@ -74,6 +74,12 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   Anthropic's prompt tutorial (a banner in the README), Solidity Patterns and Consensys's best
   practices (a line at the top). `--online` now lists such notices, but a client-rendered page hides
   them, so still search "<name> shut down" at each refresh.
+- **A course can be live and unfinished.** Hugging Face's Robotics Course answers `200` and describes
+  the whole syllabus, but its own table marked the later units "Coming Soon" in December 2026. Read
+  the unit list before calling something a course.
+- **"Free" on the author's site has terms.** *Introduction to Autonomous Robots* looks like a free
+  book, but its README says no PDF may be posted, only the source. *Modern Robotics*' PDF is stamped
+  "personal use only", so link the authors' page, not the file.
 - **The right title on the wrong document.** A PDF named `1966-StructureSignAndPlay.pdf`, headed with
   the essay's full citation, was a reader's bullet-point notes on Derrida's essay plus a licence.
   Read past page one of any free copy, and check for a translator's credit at the end.
@@ -162,6 +168,10 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   cards) animate their colours over 0.12s, so an immediate capture showed white text on a
   half-faded blue that looked unreadable. Wait about 300 ms, or read the computed colours,
   before judging contrast.
+
+- **Test jump links with reduced motion.** The page scrolls smoothly, so a script that measures after
+  a fixed wait reports chips landing hundreds of pixels off. Open the context with
+  `reducedMotion: 'reduce'`.
 
 ## PDFs
 

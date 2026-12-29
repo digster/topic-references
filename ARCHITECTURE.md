@@ -182,6 +182,10 @@ descriptions above.
 | `world-models` ↔ `large-language-models` | The "do LLMs have world models?" debate, and LeCun's case against text prediction alone | 2026-12-07 |
 | `world-models` ↔ `artificial-intelligence` | Model-based agents and planning; Brooks's *Intelligence Without Representation*, on the AI page, is the case for doing without one | 2026-12-07 |
 | `world-models` ↔ `computer-vision` | The judgement call: here vision is the model itself — JEPA is self-supervised video representation learning, and spatial world models generate the 3D scenes the CV page reconstructs | 2026-12-07 |
+| `robotics` ↔ `artificial-intelligence` | A robot is the parent field's agent with a body; the AI page keeps Brooks's *Intelligence Without Representation* | 2026-12-29 |
+| `robotics` ↔ `computer-vision` | Camera geometry and structure from motion are what visual SLAM and grasping run on | 2026-12-29 |
+| `robotics` ↔ `world-models` | Learned simulators for robots (Cosmos, V-JEPA 2) on one page; the hand-built simulators and real machines on the other | 2026-12-29 |
+| `robotics` ↔ `reinforcement-learning` | Legged locomotion is RL trained in simulation; the RL page keeps the algorithms and the drone-racing paper | 2026-12-29 |
 | `structuralism-and-post-structuralism` ↔ `critical-theory` | The two traditions argued with each other directly (Habermas against Foucault and Derrida), and the feminist, postcolonial and queer theory at the end of the Critical Theory page builds on post-structuralist ideas | 2026-09-27 |
 | `decentralized-finance` ↔ `starting-a-new-bank` | The same functions — deposits, lending, payments — licensed on one page and rebuilt as contracts on the other. The site's bridge between clusters | — |
 
@@ -199,6 +203,10 @@ re-argue it. A shared field is the usual reason.
 | `world-models` ↔ `machine-learning` | A shared grandparent field only |
 | `world-models` ↔ `transformers` | An implementation detail, as for RL |
 | `world-models` ↔ `genetic-algorithms-and-genetic-programming` | CMA-ES trained the 2018 paper's controller, but that is one detail |
+| `robotics` ↔ `deep-learning`, ↔ `machine-learning` | Needed for the learning half only, so named in the prerequisites box in plain words |
+| `robotics` ↔ `large-language-models`, ↔ `transformers` | Vision-language-action models are one thread of the page, and neither page is a next step from the other |
+| `robotics` ↔ `generative-ai-beyond-llms` | Diffusion Policy is one paper, as for RL |
+| `robotics` ↔ `genetic-algorithms-and-genetic-programming`, ↔ `data-structures-and-algorithms` | Evolved robots and graph search are details here |
 | `zero-knowledge-proofs` ↔ `decentralized-finance`, ↔ `nfts-and-digital-ownership`, ↔ `crypto-economics-and-daos` | Neither page is the next step from the other |
 | `layer-2-and-scaling` ↔ `crypto-economics-and-daos` | Neither page is the next step from the other |
 | `structuralism-and-post-structuralism` ↔ `large-language-models` | Saussure's "system of differences" resembles distributional semantics, but a reader of one page is not thereby ready for the other. An intellectual resemblance is not a next step |
@@ -248,7 +256,7 @@ beside the pages it links to.
 
 | # | Cluster | Pages, in card order |
 |---|---|---|
-| 1 | AI & machine learning | `artificial-intelligence` → `machine-learning` → `deep-learning` → `transformers` → `large-language-models` → `computer-vision` → `generative-ai-beyond-llms` → `world-models` → `reinforcement-learning` → `genetic-algorithms-and-genetic-programming` |
+| 1 | AI & machine learning | `artificial-intelligence` → `machine-learning` → `deep-learning` → `transformers` → `large-language-models` → `computer-vision` → `generative-ai-beyond-llms` → `world-models` → `reinforcement-learning` → `robotics` → `genetic-algorithms-and-genetic-programming` |
 | 2 | Crypto & blockchain | `blockchain-and-cryptocurrency` → `ethereum-and-smart-contracts` → `layer-2-and-scaling` → `zero-knowledge-proofs` → `nfts-and-digital-ownership` → `crypto-economics-and-daos` → `decentralized-finance` |
 | 3 | Traditional finance | `starting-a-new-bank` |
 | 4 | Humanities | `structuralism-and-post-structuralism` → `critical-theory` |
@@ -259,9 +267,11 @@ Within a cluster the order is a **learning path** — the parent field first, th
 
 - **A side branch goes after the main path, not inside it.** GA/GP closes the AI cluster because
   its advanced material (neuroevolution, LLM-guided evolution) builds on the DL and LLM pages.
-  Reinforcement Learning is a side branch for the same reason and sits immediately before GA/GP:
-  the two learn from a score rather than from labels, and adjacency puts their shared edge side by
-  side.
+  Reinforcement Learning is a side branch for the same reason and sits near GA/GP: the two learn
+  from a score rather than from labels.
+- **Robotics follows the pages it draws on.** It uses vision, world models and RL, and RL is its
+  closest neighbour, so it comes straight after RL. That separates RL from GA/GP, whose adjacency
+  was a convenience and not one of the two below.
 - **A main-path page goes inside it.** Computer Vision applies the DL and Transformers
   foundations, so it sits between LLMs (which meet it in vision-language models) and GenAI (which
   builds on its pieces).
