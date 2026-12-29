@@ -181,6 +181,12 @@ CEILING_EXCEPTIONS: dict[str, dict] = {
         "granted": "2026-12-16",
         "reason": "four modalities (image, audio, video, 3D), each with its own landmark papers",
     },
+    "robotics.html": {
+        "page": 62,
+        "granted": "2026-12-29",
+        "reason": "control, SLAM, planning, robot learning and hardware each have their own canonical "
+        "sources; raised by exactly the three rows the owner let back in",
+    },
 }
 
 
