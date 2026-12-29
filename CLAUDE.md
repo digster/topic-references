@@ -22,7 +22,8 @@ example's shape exactly.
 3. **Real, verified links only.** Search for and fetch every URL with whatever tools the session
    provides, combined with your own knowledge of canonical resources. **Open and verify every URL
    before including it** — title, author, edition, not just a `200`. Drop anything dead or
-   uncertain. A short list of real links beats a long list of guesses.
+   uncertain: a short list of real links beats a long list of guesses. The one exception is a
+   blocked link that earns a label — see *Unverified links* under *A resource row*.
 4. **Paid is fine — quality is the only filter.** If a resource is one of the best ways to learn
    the topic, list it even though it costs money, say so in the note, and link a free equivalent
    alongside it when a real one exists. Never drop a seminal paper or a definitive book because it
@@ -67,8 +68,7 @@ or remove a page without the owner's decision; it is listed in `BACKLOG.md` when
 - Prefer primary and authoritative sources. Aim for a spread of levels and formats.
 - **A `200` is not verification.** Confirm the live page is the resource you mean. Recycled URLs,
   soft redirects to home pages and plausible-but-wrong IDs have all shipped before. `LEARNINGS.md`
-  has the techniques for bot walls; if nothing verifies a link, leave it out and add it to
-  `BACKLOG.md` for a browser check.
+  has the techniques for bot walls; if none of them works, follow *Unverified links* below.
 - **Freshness.** Your own knowledge is older than today. For every row, search for what changed
   since: a newer **edition**, the current course **term**, a **rename**, a **shutdown**, a
   **death**, a change in legal or release **status**. For a product or a repo, read its page and
@@ -188,6 +188,12 @@ is used.
   `Free.` on a blog post or a preprint.
 - **Note links:** a link inside a note is for a free copy, companion code or a direct successor —
   two at most. Verify it like any row.
+- **Unverified links:** when a site refuses `curl`, the checker and `WebFetch` alike, keep the row
+  only if it is really worth it: it does a job no other row on the page does, no address that can be
+  verified would serve, and the work itself is confirmed elsewhere (Crossref, Open Library, the
+  publisher's listing in a search index). End its source line with `(link could not be verified)`.
+  Any other blocked link goes to `BACKLOG.md` for a browser check. Never label a dead link, and
+  remove the label once someone has opened the page.
 
 ### Cross-linking to other topic pages
 When a sibling page is a genuine next step, add it as a row at the **end of 🔗 Further Reading**,
@@ -281,7 +287,7 @@ Add **one card** to `#topic-grid` in `index.html`:
   so they are not warnings.
 - **`--online`** fetches every external URL — run it when you add or refresh resources. `FAIL` is
   dead, `ERROR` could not connect, `WARN` redirected elsewhere or the live title no longer matches,
-  `SKIP` is bot-walled (check in a browser). A `WARN` is a prompt to look, not proof of a problem.
+  `SKIP` is bot-walled (see *Unverified links*). A `WARN` is a prompt to look, not proof of a problem.
   `NOTICES` lists pages and READMEs that announce their own end or a new name: act on each one that
   the row's note does not already mention.
   Explain every non-OK result on the page you changed in the memory file. Report findings on

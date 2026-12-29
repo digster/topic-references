@@ -21,7 +21,11 @@ file points at them instead of copying them.
 - [x] **Per-page ceilings for broad topics?** Approved 2026-12-16: 15 / 60 stay the default and
   the owner raises a page's ceiling in `CEILING_EXCEPTIONS` (`tests/check_site.py`), with a reason.
   Generative AI is the first: 75 rows a page, 30 in Papers, where its audio, video and 3D papers
-  are back. Other pages near a ceiling are not candidates unless the same test applies.
+  are back. Robotics is the second (2026-12-29): 61 rows, for ORB-SLAM3, Drake and the Arduino
+  documentation. Other pages near a ceiling are not candidates unless the same test applies.
+- [x] **Links that block every script?** Decided 2026-12-29: keep one that is really worth it, labelled
+  `(link could not be verified)` in its source line; the rest wait under *Needs a real browser*. The
+  rule is in `CLAUDE.md` (*Unverified links*). Pages take it up when they are next refreshed.
 - [ ] **Two links fail every sweep** for known reasons — the Sokal page on `physics.nyu.edu`
   (certificate chain) and the ImageNet PDF on `image-net.org`. Replace them with equivalents that
   verify, or accept them as standing exceptions (`SITE-17`).
@@ -75,9 +79,14 @@ its date.
   update the forks note (Ethereum), the description and Danksharding note (Layer 2), the MEV rows
   (DeFi) and the PBS mention (DAOs) once it ships (`CAL-03`).
 - [ ] **January 2027** — course terms: CS 188 (`/fa26/`, `/sp27/` already exists), CS221, CS234,
-  CS 185/285, CS224R, CS231n, CS336, Penn CIS 6280 (`CAL-04`; `--report` lists them).
+  CS 185/285, CS224R, CS231n, CS336, Penn CIS 6280 (`CAL-04`; `--report` lists them). Robotics page:
+  MIT's *Underactuated Robotics* and CMU 16-745 usually run in spring.
 - [ ] **January–February 2027** — Blockchain page: the Chainalysis crime report links the 2026
   edition; Chainalysis has no evergreen URL (`CAL-05`).
+
+- [ ] **At the next Robotics refresh** — is the printed *SLAM Handbook* out (the editors' page said
+  early 2026, still unlinked in December)? Has Hugging Face finished its Robotics Course? Is there a
+  paper for Physical Intelligence's π1?
 
 ## Leads not yet checked
 

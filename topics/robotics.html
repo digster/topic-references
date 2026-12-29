@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics — Topic References</title>
+  <meta name="description" content="Robotics from kinematics, control, SLAM and motion planning to imitation learning and vision-language-action models, with electronics, motors and robot kits for building your own — plus curated books, papers, articles, videos, courses and tools." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="../index.html">📚 Topic References</a>
+      <span class="site-tagline">curated places to study further</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="../index.html">← All topics</a>
+
+    <div class="topic-header">
+      <h1>Robotics</h1>
+      <p class="last-updated">Last updated: 2026-12-29</p>
+    </div>
+
+    <section class="description">
+      <p>
+        Robotics is the study of machines that sense the world, decide what to do and act on it with
+        a body. The body is what makes it hard. A robot must work out where its hand is from the
+        angles of its joints, estimate where it stands from noisy sensors, plan a path that hits
+        nothing, and turn that plan into motor currents many times a second — and a dropped glass,
+        unlike a software bug, cannot be undone.
+      </p>
+      <p>
+        Classical robotics solves each of these with an explicit model. A newer approach trains one
+        network on human demonstrations to go straight from camera images to motion, and how far that
+        will carry is the field's live argument. This page covers both, along with the electronics,
+        motors and kits you need to build a robot of your own. Camera geometry stays with the
+        computer vision page, general reinforcement learning with its own page, and learned
+        simulators with the world models page.
+      </p>
+
+      <div class="prereq">
+        <strong>Good to know first:</strong> basic Python, vectors and matrices, and first courses in
+        calculus and probability. The building rows assume no electronics. The learning half assumes
+        you know how a neural network is trained; <a href="reinforcement-learning.html">the
+        reinforcement learning page</a> covers the training-by-trial methods, and <a
+        href="computer-vision.html">the computer vision page</a> covers what the cameras feed in.
+      </div>
+    </section>
+
+    <nav class="jump-list" aria-label="Sections on this page">
+      <ul>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#further-reading">Further reading</a></li>
+      </ul>
+    </nav>
+
+    <section class="resource-section" id="books">
+      <h2>📚 Books</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://make.co/gift-guides/make-electronics-3rd-edition-pdf/" target="_blank" rel="noopener">Make: Electronics (3rd ed.)</a>
+          <span class="res-source">— Charles Platt, Make Community (2021)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Electronics by experiment, for someone who has never wired a breadboard: you build the circuit first and get the theory after. It ends with Arduino, which is where a robot's wiring starts. Paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.packtpub.com/en-us/product/learn-robotics-programming-9781803246987" target="_blank" rel="noopener">Learn Robotics Programming (3rd ed.)</a>
+          <span class="res-source">— Danny Staple, Packt (2026) (link could not be verified)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">One robot from bare parts to a finished machine: motors, sensors and encoders around a Raspberry Pi, then a camera and voice control in Python. It asks only for basic coding. Paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://introduction-to-autonomous-robots.github.io/" target="_blank" rel="noopener">Introduction to Autonomous Robots: Mechanisms, Sensors, Actuators, and Algorithms</a>
+          <span class="res-source">— Nikolaus Correll, Bradley Hayes, Christoffer Heckman &amp; Alessandro Roncone, MIT Press (2022)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Gives mechanisms, sensors and actuators as much room as algorithms, so it joins the two halves of this page. Print is paid; the authors may not post a PDF, but their <a href="https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots" target="_blank" rel="noopener">LaTeX source</a> is free to compile.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics" target="_blank" rel="noopener">Modern Robotics: Mechanics, Planning, and Control</a>
+          <span class="res-source">— Kevin M. Lynch &amp; Frank C. Park, Cambridge University Press (2017)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The spine of the classical half: kinematics, dynamics, planning and control for arms and wheeled robots, with Lie-group methods made fit for undergraduates. Lynch also teaches it <a href="https://www.coursera.org/specializations/modernrobotics" target="_blank" rel="noopener">on Coursera</a>. Free preprint and videos online; print and the courses are paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://petercorke.com/rvc3p/home/" target="_blank" rel="noopener">Robotics, Vision and Control: Fundamental Algorithms in Python (3rd ed.)</a>
+          <span class="res-source">— Peter Corke, Springer (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Theory you can run: each idea comes with a few lines of Python, from arm kinematics to steering a robot by camera. Pick it over <em>Modern Robotics</em> if you learn by trying things. Paid; the toolboxes are free.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.mheducation.com/highered/mhp/product/practical-electronics-inventors-fourth-edition.html" target="_blank" rel="noopener">Practical Electronics for Inventors (4th ed.)</a>
+          <span class="res-source">— Paul Scherz &amp; Simon Monk, McGraw-Hill (2016)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The reference for the bench once your first circuits work: motors, servos, sensors, power supplies and microcontrollers in one volume. Look things up in it instead of reading it through. Paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://mitpress.mit.edu/9780262201629/probabilistic-robotics/" target="_blank" rel="noopener">Probabilistic Robotics</a>
+          <span class="res-source">— Sebastian Thrun, Wolfram Burgard &amp; Dieter Fox, MIT Press (2005) (link could not be verified)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">How a robot acts when it is never sure where it is: filters, localisation, mapping and planning under uncertainty, each with pseudocode, derivations and advice from practice. Paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lavalle.pl/planning/" target="_blank" rel="noopener">Planning Algorithms</a>
+          <span class="res-source">— Steven M. LaValle, Cambridge University Press (2006)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">By the inventor of the RRT, and far wider than it: configuration spaces, sampling-based planning, uncertainty, and vehicles that cannot move sideways. Free online; print is paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://asrl.utias.utoronto.ca/~tdb/bib/barfoot_ser24.pdf" target="_blank" rel="noopener">State Estimation for Robotics (2nd ed.)</a>
+          <span class="res-source">— Timothy D. Barfoot, Cambridge University Press (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Estimation done properly in three dimensions, where rotations break the textbook Kalman filter. This is the publisher's draft, which the author still corrects (last in September 2026). Free online; print is paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://asrl.utias.utoronto.ca/~tdb/slam/" target="_blank" rel="noopener">SLAM Handbook: From Localization and Mapping to Spatial Intelligence</a>
+          <span class="res-source">— ed. Luca Carlone, Ayoung Kim, Timothy Barfoot, Daniel Cremers &amp; Frank Dellaert, Cambridge University Press (manuscript, 2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Many of SLAM's own researchers, a chapter each. Read Part I for the shared mathematics, then only the sensors you use. Free PDF from the editors, whose page still listed the printed edition as forthcoming in December 2026.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="papers">
+      <h2>📄 Papers &amp; Primary References</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://asmedigitalcollection.asme.org/fluidsengineering/article/82/1/35/397706/A-New-Approach-to-Linear-Filtering-and-Prediction" target="_blank" rel="noopener">A New Approach to Linear Filtering and Prediction Problems</a>
+          <span class="res-source">— R. E. Kalman, Journal of Basic Engineering (1960) (publisher link could not be verified)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The Kalman filter at its source: estimating a changing state from noisy measurements, one step at a time. Dense, so read the illustrated article below first. Paywalled; free copy: <a href="http://www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf" target="_blank" rel="noopener">Yale</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf" target="_blank" rel="noopener">A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation</a>
+          <span class="res-source">— Oussama Khatib, IEEE Journal on Robotics and Automation (1987)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Control the hand, not the joints. Khatib rewrites an arm's dynamics around its end-effector, so that moving and pressing on something become one control problem.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.kavrakilab.org/publications/kavraki-svestka1996probabilistic-roadmaps-for.pdf" target="_blank" rel="noopener">Probabilistic Roadmaps for Path Planning in High-Dimensional Configuration Spaces</a>
+          <span class="res-source">— Lydia E. Kavraki, Petr Švestka, Jean-Claude Latombe &amp; Mark H. Overmars, IEEE Transactions on Robotics and Automation (1996)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Planning for a many-jointed arm by sampling: scatter random collision-free poses, join them into a graph, and answer every later query from it. The paper's planner answers in a fraction of a second on a 1990s workstation.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lavalle.pl/papers/Lav98c.pdf" target="_blank" rel="noopener">Rapidly-Exploring Random Trees: A New Tool for Path Planning</a>
+          <span class="res-source">— Steven M. LaValle, Iowa State University (1998)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Four pages, and the natural sequel to roadmaps: grow one tree by applying controls, so the path already respects what a car can physically do.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1606.05830" target="_blank" rel="noopener">Past, Present, and Future of Simultaneous Localization And Mapping: Towards the Robust-Perception Age</a>
+          <span class="res-source">— Cadena et al., IEEE Transactions on Robotics (2016)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Tutorial and position paper in one: it sets out the standard formulation of SLAM, then takes on two questions the field argues about — do robots need it, and is it solved?</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2007.11898" target="_blank" rel="noopener">ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM</a>
+          <span class="res-source">— Campos, Elvira, Gómez Rodríguez, Montiel &amp; Tardós, IEEE Transactions on Robotics (2021)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">A whole SLAM system to set beside the theory: it tracks a camera and maps the room in real time, with or without a motion sensor. The <a href="https://github.com/UZ-SLAMLab/ORB_SLAM3" target="_blank" rel="noopener">code</a> is open; its latest release is from 2021.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://dspace.mit.edu/handle/1721.1/118671" target="_blank" rel="noopener">A Low Cost Modular Actuator for Dynamic Robots</a>
+          <span class="res-source">— Benjamin G. Katz, MIT thesis (2018)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The hardware paper of this section: how to design a cheap motor, gearbox and controller as one unit, by an engineer whose small quadruped did a backflip on twelve of them.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1703.06907" target="_blank" rel="noopener">Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World</a>
+          <span class="res-source">— Tobin et al., IROS (2017)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The simplest idea in sim-to-real: vary the simulator's look so much that reality passes for one more variation. A detector trained on unrealistic simulated images then guides a real gripper.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2010.11251" target="_blank" rel="noopener">Learning Quadrupedal Locomotion over Challenging Terrain</a>
+          <span class="res-source">— Joonho Lee, Jemin Hwangbo, Lorenz Wellhausen, Vladlen Koltun &amp; Marco Hutter, Science Robotics (2020)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">What simulation bought for walking robots: a controller trained only in a simulator that crosses mud, snow and rubble by feel, without cameras.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a>
+          <span class="res-source">— Tony Z. Zhao, Vikash Kumar, Sergey Levine &amp; Chelsea Finn, RSS (2023)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">ALOHA and ACT: two cheap arms copy a human operator, and the network predicts short runs of actions so that small errors compound less. A good first paper on imitation learning.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a>
+          <span class="res-source">— Chi et al., RSS (2023; extended journal version)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Image generation's method turned on motion. It matters because people solve one task in several ways, and a policy that averages their demonstrations does none of them.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a>
+          <span class="res-source">— Brohan et al., Google DeepMind (2023)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The paper that named vision-language-action models. It writes robot motions as text tokens, so a model trained on the web can act on objects and instructions its robot data never contained.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a>
+          <span class="res-source">— Open X-Embodiment Collaboration, ICRA (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The shared dataset that open models such as OpenVLA build on: 22 kinds of robot pooled by 21 institutions, with evidence that training on all of them improves several.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2406.09246" target="_blank" rel="noopener">OpenVLA: An Open-Source Vision-Language-Action Model</a>
+          <span class="res-source">— Kim et al. (2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The one to take apart: weights, training code and fine-tuning notebooks are all public, and a consumer GPU is enough to adapt it. Newer open models are in LeRobot, under Tools.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener">π<sub>0</sub>: A Vision-Language-Action Flow Model for General Robot Control</a>
+          <span class="res-source">— Black et al., Physical Intelligence, RSS (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The company line to follow, replacing RT-2's text tokens with flow matching for continuous control. <a href="https://arxiv.org/abs/2604.15483" target="_blank" rel="noopener">π<sub>0.7</sub></a> came in April 2026 and π<sub>1</sub> that December; the results are the maker's own.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="articles">
+      <h2>✍️ Articles &amp; Blog Posts</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://learn.adafruit.com/adafruit-motor-selection-guide" target="_blank" rel="noopener">Adafruit Motor Selection Guide</a>
+          <span class="res-source">— Bill Earl, Adafruit (2014)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The first hardware choice in any robot: brushed, brushless, servo or stepper, and what gearing does to each. Adafruit sells motors, but the comparison is by type, not by product.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/" target="_blank" rel="noopener">How a Kalman filter works, in pictures</a>
+          <span class="res-source">— Tim Babb, Bzarg (2015)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The predict-and-correct idea in coloured blobs, with the matrices introduced only once you can see what they do. Read it before Kalman's paper or <em>Probabilistic Robotics</em>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.wescottdesign.com/articles/pid/pidWithoutAPhd.pdf" target="_blank" rel="noopener">PID Without a PhD</a>
+          <span class="res-source">— Tim Wescott, Wescott Design Services (rev. 2018)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">How to write and tune the controller that will hold your motor at a speed, with code and no control theory. Its author is frank about where the method stops working.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lilianweng.github.io/posts/2019-05-05-domain-randomization/" target="_blank" rel="noopener">Domain Randomization for Sim2Real Transfer</a>
+          <span class="res-source">— Lilian Weng (2019)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Where the Tobin paper led: why randomising a simulator works at all, and how to choose what to vary instead of varying everything.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/" target="_blank" rel="noopener">Why Today's Humanoids Won't Learn Dexterity</a>
+          <span class="res-source">— Rodney Brooks (2025)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The strongest case against the humanoid boom, from someone who has built robots for decades: dexterity depends on touch, and today's training data barely records it. His own company sells wheeled warehouse robots.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://autolab.berkeley.edu/assets/publications/media/Data-Debate-Science-Robotics-Aug-2025-scirobotics.aea7897.pdf" target="_blank" rel="noopener">“Data will solve robotics and automation: True or false?”: A debate</a>
+          <span class="res-source">— Amato, Hutchinson, Garg, Billard, Rus, Tedrake, Park &amp; Goldberg, Science Robotics (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Four pages of leading researchers arguing both sides. Read Goldberg's <a href="https://autolab.berkeley.edu/assets/publications/media/GOFE-Can-Close-the-100000-Year-Robot-Data-Gap-Science-Robotics-Aug-2025-scirobotics.aea7390.pdf" target="_blank" rel="noopener">companion editorial</a> for the middle position; he co-founded Ambi Robotics, one of its two examples.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="videos">
+      <h2>🎥 Videos &amp; Talks</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y" target="_blank" rel="noopener">Understanding PID Control</a>
+          <span class="res-source">— MATLAB (2018)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Seven short videos on what each PID term does and what goes wrong on real hardware, such as noise and saturation. Made by MATLAB's publisher, but useful without it.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m" target="_blank" rel="noopener">Control Bootcamp</a>
+          <span class="res-source">— Steve Brunton (2017)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The step from tuning by hand to designing a controller: state space, stability, LQR and the Kalman filter, worked through on an inverted pendulum. Do this before the MIT and CMU courses below.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.youtube.com/playlist?list=PLgnQpQtFTOGQrZ4O5QzbIHgl3b1JHimN_" target="_blank" rel="noopener">SLAM Course (2013)</a>
+          <span class="res-source">— Cyrill Stachniss, University of Freiburg (2013–14)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">A full lecture course on mapping, from Kalman filters through particle filters to graph-based SLAM. Older than the <em>SLAM Handbook</em> but far gentler, and a good way into it.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://www.dwarkesh.com/p/sergey-levine-2" target="_blank" rel="noopener">Sergey Levine – Will we unlock general-purpose robotics in 2027?</a>
+          <span class="res-source">— Dwarkesh Podcast (2026)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The optimist's case, with transcript: robots must learn from real experience, so deployed robots become the data source. Levine co-founded Physical Intelligence; set him against Brooks above.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="courses">
+      <h2>🎓 Courses &amp; Tutorials</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.roboticsbook.org/intro.html" target="_blank" rel="noopener">Introduction to Robotics and Perception</a>
+          <span class="res-source">— Frank Dellaert &amp; Seth Hutchinson, Georgia Tech (maintained)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Start here. Six robots, from a rubbish sorter to a drone, each adding one layer of sensing, planning and learning, in notebooks you can run. The authors still call it preliminary.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://articulatedrobotics.xyz/category/build-a-mobile-robot-with-ros/" target="_blank" rel="noopener">Build a Mobile Robot with ROS</a>
+          <span class="res-source">— Josh Newans, Articulated Robotics (2022)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The build to follow: a small wheeled robot that maps a room and drives itself, with <a href="https://www.youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT" target="_blank" rel="noopener">videos</a>. Everything runs in simulation first, so you can start before buying parts. It targets an older ROS 2 release; expect to adapt commands.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://robotacademy.net.au/" target="_blank" rel="noopener">Robot Academy</a>
+          <span class="res-source">— Peter Corke, Queensland University of Technology (2017)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">Over 200 short lessons, each rated for difficulty, on rotations, arm kinematics, sensors and vision. Use it to fill one gap at a time while reading Corke's or Lynch's book.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/" target="_blank" rel="noopener">Design and Manufacturing I (2.007)</a>
+          <span class="res-source">— Daniel Frey &amp; David Gossard, MIT OpenCourseWare (Spring 2009)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The mechanical side the other courses skip: the notes and problem sets for the class in which each MIT student designs a robot for a contest. No lecture videos.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/index.html" target="_blank" rel="noopener">Train an SO-101 Robot From Sim-to-Real With NVIDIA Isaac</a>
+          <span class="res-source">— NVIDIA (maintained)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The sim-to-real gap on your own desk: train a model in simulation, watch it struggle on a real SO-101 arm, then try four ways to close the gap. NVIDIA's own tools throughout, tested only on its high-end GPUs.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2510.12403" target="_blank" rel="noopener">Robot Learning: A Tutorial</a>
+          <span class="res-source">— Francesco Capuano et al., Hugging Face (2025)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">The bridge between this page's halves: from classical control to imitation learning and general-purpose models, with LeRobot code throughout. Hugging Face's gentler <a href="https://huggingface.co/learn/robotics-course/unit0/1" target="_blank" rel="noopener">course version</a> had released only its opening units by December 2026.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://manipulation.csail.mit.edu/" target="_blank" rel="noopener">Robotic Manipulation</a>
+          <span class="res-source">— Russ Tedrake, MIT (Fall 2026)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Picking things up as a complete problem — perception, grasping, planning, force control and learning — in notes with runnable examples. The newest public lecture videos are from <a href="https://www.youtube.com/playlist?list=PLkx8KyIQkMfWr191lqbN8WfV08j-ui8WX" target="_blank" rel="noopener">Fall 2023</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://underactuated.csail.mit.edu/" target="_blank" rel="noopener">Underactuated Robotics</a>
+          <span class="res-source">— Russ Tedrake, MIT (Spring 2024)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">For robots that walk, swing and fly, which cannot simply command every joint and must work with their own dynamics. Notes, code and <a href="https://www.youtube.com/playlist?list=PLkx8KyIQkMfU5szP43GlE_S1QGSPQfL9s" target="_blank" rel="noopener">lectures</a>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://optimalcontrol.ri.cmu.edu/" target="_blank" rel="noopener">Optimal Control and Reinforcement Learning (CMU 16-745)</a>
+          <span class="res-source">— Zachary Manchester, Carnegie Mellon University (Spring 2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The numerical side of making robots move fast: trajectory optimisation and model predictive control, implemented by you. More computational than <em>Underactuated Robotics</em>, with <a href="https://www.youtube.com/playlist?list=PLZnJoM76RM6IAJfMXd1PgGNXn3dxhkVgI" target="_blank" rel="noopener">recorded lectures</a>.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="tools">
+      <h2>🔧 Tools &amp; Interactive</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://wokwi.com/" target="_blank" rel="noopener">Wokwi</a>
+          <span class="res-source">— Wokwi, in-browser electronics simulator</span>
+          <p class="resource-note">Wire up an Arduino, ESP32 or Raspberry Pi Pico with motors and sensors on screen, and run real code on it before you buy or burn anything. Free for public projects; private ones are paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://docs.arduino.cc/learn/" target="_blank" rel="noopener">Arduino Documentation</a>
+          <span class="res-source">— Arduino (owned by Qualcomm), board and programming guides</span>
+          <p class="resource-note">The reference behind the Wokwi and SimpleFOC rows: short guides to servos, steppers, switching a motor with a transistor, power supplies and soldering. Go here when a circuit works on screen but not on the bench.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">SO-101</a>
+          <span class="res-source">— The Robot Studio &amp; Hugging Face, open-source 3D-printed robot arm</span>
+          <p class="resource-note">The arm that the LeRobot and NVIDIA tutorials here use: a leader you move by hand and a follower that copies it. The parts for both came to about $230 in December 2026, before 3D printing.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://docs.simplefoc.com/" target="_blank" rel="noopener">SimpleFOC</a>
+          <span class="res-source">— SimpleFOC community, Arduino library for brushless motors</span>
+          <p class="resource-note">The next step after hobby servos: smooth torque, speed and position control of brushless motors on cheap boards, with a theory section that explains the field-oriented control underneath.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://atsushisakai.github.io/PythonRobotics/" target="_blank" rel="noopener">PythonRobotics</a>
+          <span class="res-source">— Atsushi Sakai et al., algorithm collection in Python</span>
+          <p class="resource-note">Short, readable, animated versions of the algorithms on this page — Kalman and particle filters, SLAM, RRT, path tracking. Read one beside the chapter that derives it.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://docs.ros.org/en/lyrical/index.html" target="_blank" rel="noopener">ROS 2</a>
+          <span class="res-source">— Open Robotics, robot middleware and its documentation (link could not be verified)</span>
+          <p class="resource-note">The plumbing most research robots share: separate programs for sensing, planning and motors that pass messages. Begin with its tutorials. Lyrical Luth is the current long-term release, supported until May 2031.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://gazebosim.org/" target="_blank" rel="noopener">Gazebo</a>
+          <span class="res-source">— Open Robotics, robot simulator</span>
+          <p class="resource-note">The simulator that pairs with ROS 2: give your robot a room, a lidar and a camera, and the same code later runs on the real one.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://nav2.org/" target="_blank" rel="noopener">Nav2</a>
+          <span class="res-source">— Open Navigation, mobile-robot navigation for ROS 2</span>
+          <p class="resource-note">Mapping, planning and obstacle avoidance for wheeled robots, ready to configure. It is what the mobile-robot build above ends with, and a good place to see planners working together.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://moveit.ai/" target="_blank" rel="noopener">MoveIt</a>
+          <span class="res-source">— PickNik, motion planning for robot arms</span>
+          <p class="resource-note">Sampling-based planning, inverse kinematics and collision checking for arms under ROS, so you can use an RRT before writing one. PickNik was bought by Qualcomm in 2026, which says MoveIt stays open source.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://mujoco.readthedocs.io/en/stable/overview.html" target="_blank" rel="noopener">MuJoCo</a>
+          <span class="res-source">— Google DeepMind, open-source physics engine</span>
+          <p class="resource-note">Fast, accurate contact physics, which is what grasping and walking depend on. Runs on a laptop or <a href="https://live.mujoco.org" target="_blank" rel="noopener">in the browser</a>, so it is the easiest simulator here to start with.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://drake.mit.edu/" target="_blank" rel="noopener">Drake</a>
+          <span class="res-source">— Toyota Research Institute and MIT, modelling and optimisation toolbox</span>
+          <p class="resource-note">What both of Tedrake's MIT courses are written in. It exposes the equations most simulators hide, so you can optimise through a robot's dynamics and contacts. Choose it for planning and control, and MuJoCo for learning.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://isaac-sim.github.io/IsaacLab/main/index.html" target="_blank" rel="noopener">Isaac Lab</a>
+          <span class="res-source">— NVIDIA, GPU robot-learning framework</span>
+          <p class="resource-note">Thousands of simulated robots training at once, with ready-made arms, quadrupeds and humanoids. Open source, but built around NVIDIA GPUs; choose MuJoCo if you do not have one.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://huggingface.co/docs/lerobot/index" target="_blank" rel="noopener">LeRobot</a>
+          <span class="res-source">— Hugging Face, robot-learning library in PyTorch</span>
+          <p class="resource-note">Record demonstrations, train a policy and run it on a cheap arm with one toolkit. ACT, Diffusion Policy and the open π models are all included, so you can compare papers from above.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="resource-section" id="further-reading">
+      <h2>🔗 Further Reading / Going Deeper</h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a class="res-title" href="https://www.human-robot-interaction.org/" target="_blank" rel="noopener">Human–Robot Interaction: An Introduction (2nd ed.)</a>
+          <span class="res-source">— Bartneck, Belpaeme, Eyssel, Kanda, Keijsers &amp; Šabanović, Cambridge University Press (2024)</span>
+          <span class="level" data-level="beginner">Beginner</span>
+          <p class="resource-note">The subject the rest of this page leaves out: how people read, trust and misread robots, and how to test a robot with them. Free PDF from the authors; print is paid.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://dspace.mit.edu/handle/1721.1/100772" target="_blank" rel="noopener">Design, fabrication and control of soft robots</a>
+          <span class="res-source">— Daniela Rus &amp; Michael T. Tolley, Nature (2015)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">What changes when the body bends: octopus-like machines with no rigid links, for which the rigid-body mathematics above no longer holds. Free author's copy.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2507.05331" target="_blank" rel="noopener">A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation</a>
+          <span class="res-source">— TRI LBM Team, Toyota Research Institute (2025)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">How to test a robot model honestly: blind, randomised trials and error bars, which demo videos never show. The method generalises; <a href="https://arxiv.org/abs/2409.09491" target="_blank" rel="noopener">Robot Learning as an Empirical Science</a> sets it out as advice.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2611.18372" target="_blank" rel="noopener">Vision-Language-Action Models: A Life-Cycle Survey of Design, Training and Deployment</a>
+          <span class="res-source">— Suvarna Kadam &amp; Soran Parsa (2026)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">The map for everything after π<sub>0</sub>: 22 models compared by data, size, speed and hardware, up to October 2026, including those that ace a benchmark and fail when the scene shifts slightly.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="artificial-intelligence.html">Artificial Intelligence</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The parent field's view of a robot: an agent that searches, plans and reasons. It also has Brooks's earlier attack on that picture, <em>Intelligence Without Representation</em>.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="computer-vision.html">Computer Vision</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The robot's eyes: camera models, calibration, depth and structure from motion — the geometry that visual SLAM and grasping take for granted here.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="world-models.html">World Models</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">Simulators that are learned instead of programmed: Cosmos, V-JEPA 2 and Dreamer let a robot practise, or plan, inside a model of the world.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="reinforcement-learning.html">Reinforcement Learning</a>
+          <span class="res-source">— on this site</span>
+          <p class="resource-note">The algorithms behind the walking robots above — PPO, SAC, offline RL and reward design — and the drone that beat human racing champions.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="../index.html">← Back to all topics</a>
+    </div>
+  </footer>
+</body>
+</html>

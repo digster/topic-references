@@ -807,3 +807,33 @@ decisions for the owner.
 ## 2026-12-28 — Act on the whole content review
 
 > Okay, work on everything.
+
+---
+
+## 2026-12-29 — Plan a Robotics topic (plan only)
+
+> plan to add a topic on robotics and wait for my word.
+
+---
+
+## 2026-12-29 — Build the Robotics page, with hardware
+
+> Yes, but also, point number 4 will be good to have.
+
+---
+
+## 2026-12-29 — Raise the Robotics ceiling for the rows worth it
+
+> If things that were mentioned to be left out to be under sixty are genuinely worth it, make an exception for those(only the ones worth it).
+
+---
+
+## 2026-12-29 — Label the unverified Robotics links on the page
+
+> Also the links that block scripts, if they are worth it list them, but mention in the brackets that they could not be verified instead of adding them in the backlog(if they are really worth it).
+
+---
+
+## 2026-12-29 — Make the unverified-link rule site-wide
+
+> Yes, the rule can be made that unverified links can be kept if they are really worth it. Rest can go to backlog.
