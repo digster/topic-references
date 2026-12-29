@@ -819,3 +819,9 @@ decisions for the owner.
 ## 2026-12-29 — Build the Robotics page, with hardware
 
 > Yes, but also, point number 4 will be good to have.
+
+---
+
+## 2026-12-29 — Raise the Robotics ceiling for the rows worth it
+
+> If things that were mentioned to be left out to be under sixty are genuinely worth it, make an exception for those(only the ones worth it).

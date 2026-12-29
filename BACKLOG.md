@@ -21,7 +21,8 @@ file points at them instead of copying them.
 - [x] **Per-page ceilings for broad topics?** Approved 2026-12-16: 15 / 60 stay the default and
   the owner raises a page's ceiling in `CEILING_EXCEPTIONS` (`tests/check_site.py`), with a reason.
   Generative AI is the first: 75 rows a page, 30 in Papers, where its audio, video and 3D papers
-  are back. Other pages near a ceiling are not candidates unless the same test applies.
+  are back. Robotics is the second (2026-12-29): 62 rows, for ORB-SLAM3, Drake and the Arduino
+  documentation. Other pages near a ceiling are not candidates unless the same test applies.
 - [ ] **Two links fail every sweep** for known reasons — the Sokal page on `physics.nyu.edu`
   (certificate chain) and the ImageNet PDF on `image-net.org`. Replace them with equivalents that
   verify, or accept them as standing exceptions (`SITE-17`).
@@ -106,6 +107,7 @@ Links that cannot be verified from a cloud session.
 - [ ] `robotics.html` — five links scripts cannot open, each confirmed another way: Kalman (1960) at
   ASME, *Probabilistic Robotics* at MIT Press, *Learn Robotics Programming* at Packt, the ROS 2
   docs, and Tedrake's Stanford seminar on YouTube (`TN1M6vg4CsQ`, embedding disabled).
+  Corke's book page (`petercorke.com`) is a standing checker `ERROR` but opens normally.
 - [ ] Upload years for four videos marked `undated`: Princeton's Lecture 1 (Blockchain), *Walter
   Benjamin* by Then & Now (Critical Theory), and the Sugrue and Salmon talks (Structuralism).
 - [ ] `structuralism-and-post-structuralism.html` — JHU handle `1774.2/66902` (Derrida recordings).
