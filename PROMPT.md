@@ -831,3 +831,9 @@ decisions for the owner.
 ## 2026-12-29 — Label the unverified Robotics links on the page
 
 > Also the links that block scripts, if they are worth it list them, but mention in the brackets that they could not be verified instead of adding them in the backlog(if they are really worth it).
+
+---
+
+## 2026-12-29 — Make the unverified-link rule site-wide
+
+> Yes, the rule can be made that unverified links can be kept if they are really worth it. Rest can go to backlog.

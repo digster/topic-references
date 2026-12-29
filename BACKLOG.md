@@ -23,6 +23,9 @@ file points at them instead of copying them.
   Generative AI is the first: 75 rows a page, 30 in Papers, where its audio, video and 3D papers
   are back. Robotics is the second (2026-12-29): 61 rows, for ORB-SLAM3, Drake and the Arduino
   documentation. Other pages near a ceiling are not candidates unless the same test applies.
+- [x] **Links that block every script?** Decided 2026-12-29: keep one that is really worth it, labelled
+  `(link could not be verified)` in its source line; the rest wait under *Needs a real browser*. The
+  rule is in `CLAUDE.md` (*Unverified links*). Pages take it up when they are next refreshed.
 - [ ] **Two links fail every sweep** for known reasons — the Sokal page on `physics.nyu.edu`
   (certificate chain) and the ImageNet PDF on `image-net.org`. Replace them with equivalents that
   verify, or accept them as standing exceptions (`SITE-17`).

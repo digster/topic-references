@@ -98,8 +98,8 @@ Most of it is about one problem: **proving a link is right, not just alive.**
   for existence and `raw.githubusercontent.com` for file contents.
 - **Cloudflare, Akamai and similar** block curl and Python differently: a host can pass curl and
   fail `urllib` (otexts.com, nature.com), or the reverse. When both fail, `WebFetch` sometimes
-  gets through (it verified the SEC and OCC pages). If nothing verifies a host, leave the
-  resource out and record it for a browser retry. Never ship on a guess.
+  gets through (it verified the SEC and OCC pages). If nothing verifies a host, label the
+  row or leave it out (`CLAUDE.md`, *Unverified links*). Never ship on a guess.
 - **Some publishers block every client here** — MIT Press, Packt, IEEE Xplore (a `202`
   challenge), `science.org`, `direct.mit.edu` and Springer book pages refuse curl, `urllib` *and*
   `WebFetch`. For a paper, confirm the DOI through Crossref and link where `https://doi.org/<doi>`
