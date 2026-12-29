@@ -807,3 +807,9 @@ decisions for the owner.
 ## 2026-12-28 — Act on the whole content review
 
 > Okay, work on everything.
+
+---
+
+## 2026-12-29 — Plan a Robotics topic (plan only)
+
+> plan to add a topic on robotics and wait for my word.

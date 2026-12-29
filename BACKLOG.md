@@ -131,6 +131,7 @@ Links that cannot be verified from a cloud session.
 Ranked by how much the existing pages already point at each (editorial review, `NEW-01` to
 `NEW-08`).
 
+- [ ] Robotics — asked for by the owner and planned (`memory/2026-12-29.md`); waiting for the go-ahead
 - [ ] AI Safety and Alignment
 - [ ] Mechanistic Interpretability
 - [ ] Cryptography
