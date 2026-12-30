@@ -15,9 +15,8 @@ file points at them instead of copying them.
 - [ ] **Which new topics next?** (`D-7`) — see *Topic ideas* below.
 - [ ] **Genetic Algorithms and Genetic Programming: retitle or split?** Slugs are now permanent,
   so a split would mean new pages beside the existing one. Editor's view: keep one page.
-- [ ] **Add the six left-out resources that fill a gap?** (2026-12-30) DreamBooth (Generative AI); DAgger and
-  Weng's exploration post (RL); Depth Anything V2 and RAFT (Computer Vision); Boykis on embeddings (LLMs).
-  None needs a higher ceiling. Reasons in `memory/2026-12-30.md`.
+- [x] **Add the six left-out resources that fill a gap?** Approved and done 2026-12-30: DreamBooth, DAgger,
+  Weng's exploration post, Depth Anything V2, RAFT and Boykis on embeddings. No ceiling was raised.
 - [ ] **A line or two about the reader** for `CLAUDE.md` (`CD-9`): what you already know, whether
   you prefer books to video, how much paid material you want. Every level judgement is made
   without it today.

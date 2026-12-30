@@ -843,3 +843,9 @@ decisions for the owner.
 ## 2026-12-30 — Which resources did the 60-row limit keep out? (advice)
 
 > Can you go through the topics and look for the resources that were worth adding but were not added because of the 60 resources limit?
+
+---
+
+## 2026-12-30 — Add the six left-out resources
+
+> Yes, add all six to their pages
