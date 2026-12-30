@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Computer Vision</h1>
-      <p class="last-updated">Last updated: 2026-12-28</p>
+      <p class="last-updated">Last updated: 2026-12-30</p>
     </div>
 
     <section class="description">
@@ -178,7 +178,7 @@
           <a class="res-title" href="https://arxiv.org/abs/2304.07193" target="_blank" rel="noopener">DINOv2: Learning Robust Visual Features without Supervision</a>
           <span class="res-source">— Oquab et al., Meta AI / TMLR (2024)</span>
           <span class="level" data-level="advanced">Advanced</span>
-          <p class="resource-note">Self-supervised pretraining gives all-purpose features that work across tasks without fine-tuning; depth models such as <a href="https://arxiv.org/abs/2401.10891" target="_blank" rel="noopener">Depth Anything</a> (2024) start from its encoder. <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener">DINOv3</a> (2025) scales the recipe further.</p>
+          <p class="resource-note">Self-supervised pretraining gives all-purpose features that work across tasks without fine-tuning; depth models such as Depth Anything, under Further Reading, start from its encoder. <a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener">DINOv3</a> (2025) scales the recipe further.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener">Segment Anything</a>
@@ -388,6 +388,18 @@
           <span class="res-source">— Zhengxia Zou, Keyan Chen, Zhenwei Shi, Yuhong Guo &amp; Jieping Ye, Proceedings of the IEEE (2023)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">From Viola–Jones through the R-CNN and YOLO families to transformers, with the datasets and metrics each generation was judged on.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2406.09414" target="_blank" rel="noopener">Depth Anything V2</a>
+          <span class="res-source">— Yang et al., HKU &amp; TikTok / NeurIPS (2024)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">Depth from a single photo, with no second view to triangulate from. Read it for the training recipe: synthetic images give exact labels, then a large teacher labels real photos for smaller models. <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener">Depth Anything 3</a> (2025) takes any number of views.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/2003.12039" target="_blank" rel="noopener">RAFT: Recurrent All-Pairs Field Transforms for Optical Flow</a>
+          <span class="res-source">— Zachary Teed &amp; Jia Deng, ECCV (2020)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">Optical flow: how far each pixel moves between two video frames. RAFT compares every pair of pixels, then refines one estimate step by step, like a classical optimiser that has been learned. <a href="https://arxiv.org/abs/2405.14793" target="_blank" rel="noopener">SEA-RAFT</a> (2024) is the simpler, faster version to run.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener">Visual Instruction Tuning (LLaVA)</a>

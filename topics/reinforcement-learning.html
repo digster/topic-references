@@ -21,7 +21,7 @@
 
     <div class="topic-header">
       <h1>Reinforcement Learning</h1>
-      <p class="last-updated">Last updated: 2026-12-28</p>
+      <p class="last-updated">Last updated: 2026-12-30</p>
     </div>
 
     <section class="description">
@@ -178,6 +178,12 @@
           <p class="resource-note">Swift, trained with deep RL in simulation plus real-world data, beat three human champions in head-to-head races. DeepMind's <a href="https://www.nature.com/articles/s41586-021-04301-9" target="_blank" rel="noopener">tokamak controller</a> (2022), which shaped fusion plasmas, is the other landmark of RL leaving the simulator. Open access.</p>
         </li>
         <li class="resource-item">
+          <a class="res-title" href="https://arxiv.org/abs/1011.0686" target="_blank" rel="noopener">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning (DAgger)</a>
+          <span class="res-source">— Stéphane Ross, Geoffrey J. Gordon &amp; J. Andrew Bagnell, AISTATS (2011)</span>
+          <span class="level" data-level="advanced">Advanced</span>
+          <p class="resource-note">For when you have an expert instead of a reward. A policy that only copies demonstrations drifts into states the expert never showed; DAgger lets it act, asks the expert what to do there, and retrains on everything so far.</p>
+        </li>
+        <li class="resource-item">
           <a class="res-title" href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">Deep reinforcement learning from human preferences</a>
           <span class="res-source">— Christiano, Leike, Brown, Martic, Legg &amp; Amodei, NeurIPS (2017)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
@@ -230,6 +236,12 @@
           <span class="res-source">— Alex Irpan (2018)</span>
           <span class="level" data-level="intermediate">Intermediate</span>
           <p class="resource-note">The sceptic's field guide: sample inefficiency, rewards that are hard to design, local optima, policies that overfit their environment and runs that won't reproduce. Read it to see which problems the later papers above were trying to fix.</p>
+        </li>
+        <li class="resource-item">
+          <a class="res-title" href="https://lilianweng.github.io/posts/2020-06-07-exploration-drl/" target="_blank" rel="noopener">Exploration Strategies in Deep Reinforcement Learning</a>
+          <span class="res-source">— Lilian Weng (2020)</span>
+          <span class="level" data-level="intermediate">Intermediate</span>
+          <p class="resource-note">What to do when reward almost never arrives, as in <em>Montezuma's Revenge</em>: curiosity bonuses, random network distillation and Go-Explore side by side, with the traps, such as an agent transfixed by a noisy television.</p>
         </li>
         <li class="resource-item">
           <a class="res-title" href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/" target="_blank" rel="noopener">Reward Hacking in Reinforcement Learning</a>
